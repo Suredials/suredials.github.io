@@ -6,35 +6,37 @@ const date = (month: string) => new Intl.DateTimeFormat('es', {
   month: 'short', year: 'numeric', timeZone: 'UTC',
 }).format(new Date(month + '-01'));
 ---
-<section id="experiencia" class="scene" aria-labelledby="experience-title">
-  <h2 id="experience-title">Experiencia</h2>
-  <ol>
-    {companies.map(company => (
-      <li>
-        <h3>{company}</h3>
-        {profile.experience.filter(job => job.company === company).map(job => (
-          <div class="position">
-            <div>
-              <p>{job.role}</p>
-              {'schedule' in job && <small>{job.schedule}</small>}
+<section id="experiencia" class="scene" tabindex="0" aria-labelledby="experience-title">
+  <div class="experience-content">
+    <h2 id="experience-title">Experiencia</h2>
+    <ol>
+      {companies.map(company => (
+        <li>
+          <h3>{company}</h3>
+          {profile.experience.filter(job => job.company === company).map(job => (
+            <div class="position">
+              <div>
+                <p>{job.role}</p>
+                {'schedule' in job && <small>{job.schedule}</small>}
+              </div>
+              <p class="dates">
+                <time datetime={job.start}>{date(job.start)}</time>
+                <span>—</span>
+                {job.end ? <time datetime={job.end}>{date(job.end)}</time> : <span>Actualidad</span>}
+              </p>
+              {job.duties.length > 0 && (
+                <details>
+                  <summary>Ver funciones<span class="sr-only"> en {company}, {date(job.start)}</span></summary>
+                  <ul>{job.duties.map(duty => <li>{duty}</li>)}</ul>
+                </details>
+              )}
             </div>
-            <p class="dates">
-              <time datetime={job.start}>{date(job.start)}</time>
-              <span>—</span>
-              {job.end ? <time datetime={job.end}>{date(job.end)}</time> : <span>Actualidad</span>}
-            </p>
-            {job.duties.length > 0 && (
-              <details>
-                <summary>Ver funciones<span class="sr-only"> en {company}, {date(job.start)}</span></summary>
-                <ul>{job.duties.map(duty => <li>{duty}</li>)}</ul>
-              </details>
-            )}
-          </div>
-        ))}
-      </li>
-    ))}
-  </ol>
-  <SceneArrow to="competiciones" />
+          ))}
+        </li>
+      ))}
+    </ol>
+    <SceneArrow to="competiciones" />
+  </div>
 </section>
 
 <style>

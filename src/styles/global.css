@@ -76,7 +76,7 @@ h1 { font-size: min(8.3vw, 9rem); line-height: 1.1; letter-spacing: -.045em; fon
   color: var(--background);
 }
 .scroll-cue:focus-visible {
-  outline: 3px solid var(--primary);
+  outline: 3px solid var(--accent);
   outline-offset: 5px;
 }
 @media (prefers-reduced-motion: no-preference) {
@@ -174,9 +174,9 @@ footer { position:absolute; bottom:2rem; inset-inline:6%; text-align:center; }
 [data-theme=light] .day { opacity:1; }
 [data-theme=light] :is(.night,.stars) { opacity:0; }
 [data-theme=light] .scroll-cue { background:var(--surface); color:#122d50; border-color:#122d50; box-shadow:0 3px #122d50; }
-[data-theme=light] .scroll-cue:hover {background:var(--primary);}
+[data-theme=light] .scroll-cue:hover {background:var(--accent);color:var(--surface)}
 
-[data-theme=light] #proyectos svg {stroke:var(--accent);}
+
 .sleep {position:relative;}
 .sleep {width:min(100%,560px);margin:auto}
 .sleep img,.laptop {filter:brightness(.91)}
@@ -240,7 +240,7 @@ footer { position:absolute; bottom:2rem; inset-inline:6%; text-align:center; }
 
 /* El pie de cada escena queda fuera de la zona de lectura táctil. */
 @media (max-width:900px), (pointer:coarse) {
-  .scene {min-height:100svh}
+  .scene {min-height:100dvh}
   section.scene, #sobre-mi {align-content:start;padding-top:clamp(76px,9svh,96px)}
   section.scene {padding-bottom:calc(var(--cue-offset) + 84px)}
   #contacto {align-content:center}
@@ -255,25 +255,32 @@ footer { position:absolute; bottom:2rem; inset-inline:6%; text-align:center; }
 
 #formacion, #formacion .cue-bar {background:color-mix(in srgb,var(--surface) 42%,var(--background))}
 @media(prefers-reduced-motion:no-preference) {
-  .scene-page.reading {scroll-snap-type:none}
+  #experiencia {
+    display:block;
+    height:100dvh;
+    padding:0;
+    overflow-y:auto;
+    scrollbar-width:none;
+    scroll-padding-top:72px;
+  }
+  #experiencia::-webkit-scrollbar {display:none}
+  #experiencia .experience-content {
+    position:relative;
+    min-height:100%;
+    padding:clamp(76px,9svh,104px) max(6vw,(100% - 1280px)/2) calc(var(--cue-offset) + 84px);
+  }
+  @media(max-width:760px) {
+    #experiencia .experience-content {padding-inline:clamp(16px,5vw,24px)}
+  }
 }
 @media(max-width:900px) {
   #competiciones, #sobre-mi {padding-bottom:calc(var(--cue-offset) + 62px)}
 }
 
-:root {--button-edge:color-mix(in srgb,var(--text) 55%,var(--border))}
-:is(nav button,nav summary,#experiencia summary,#competiciones fieldset > label) {
-  box-shadow:0 3px 0 var(--button-edge);
-  border:1px solid var(--border);
-  background-color:var(--surface);
-}
-nav summary,#experiencia summary {padding-inline:.8rem;border-radius:.7rem}
-#experiencia summary {margin-bottom:6px}
-:is(nav button,nav summary,#experiencia summary,#competiciones fieldset > label,.scroll-cue):active {
-  transform:translateY(2px);box-shadow:0 1px var(--button-edge)
-}
+.scroll-cue:active {transform:translateY(2px)}
 @media(max-width:540px) {
   #sobre-mi p {line-height:1.42}
-  .laptop {width:min(68vw,34svh);margin-block:.6rem 0}
+  .laptop {width:min(68vw,34svh);margin-block:1.15rem 0}
   .education li {font-size:.94rem;padding:.63rem 0}
 }
+html:has(#formacion.current) nav {background-color:color-mix(in srgb,var(--surface) 42%,var(--background))}

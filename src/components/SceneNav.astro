@@ -29,6 +29,7 @@ import { scenes } from '../data/scenes';
     z-index: 2;
     display: flex;
     justify-content: end;
+    align-items:center;
     gap: clamp(1rem, 3vw, 3rem);
     padding: clamp(4px, 1.5svh, 18px) max(6vw, (100% - 1280px) / 2);
     background: var(--background);
@@ -61,7 +62,7 @@ import { scenes } from '../data/scenes';
     a { transition: color 180ms ease; }
     a::after { transition: opacity 180ms ease, transform 200ms ease; }
   }
-  a:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
+  a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
   details { display:none; pointer-events:auto; }
   nav > div { display:flex; gap:clamp(1rem, 3vw, 3rem); }
   summary { display:none; }
@@ -152,20 +153,6 @@ import { scenes } from '../data/scenes';
       else link.removeAttribute('aria-current');
     }
   }
-  // Cambiar el ajuste solo en reposo. Hacerlo durante un salto nativo
-  // puede cancelar el destino y devolver la página al ancla anterior.
-  function settleScene() {
-    document.documentElement.classList.toggle('reading', current === 'experiencia');
-  }
-  if ('onscrollend' in document) {
-    document.addEventListener('scrollend', settleScene);
-  } else {
-    let pending: number;
-    window.addEventListener('scroll', () => {
-      clearTimeout(pending);
-      pending = window.setTimeout(settleScene, 180);
-    }, { passive: true });
-  }
   let reminder: number;
   function resetReminder() {
     clearTimeout(reminder);
@@ -177,7 +164,13 @@ import { scenes } from '../data/scenes';
   }
   resetReminder();
   markCurrent();
-  settleScene();
+  experience?.addEventListener('scroll', resetReminder, { passive:true });
+  // Un enlace explícito a Experiencia siempre abre el inicio de la lista.
+  document.querySelectorAll('a[href="#experiencia"]').forEach(link => {
+    link.addEventListener('click', () => {
+      if (experience) experience.scrollTop = 0;
+    });
+  });
   window.addEventListener('scroll', markCurrent, { passive: true });
   window.addEventListener('resize', markCurrent);
 </script>

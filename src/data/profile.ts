@@ -70,9 +70,9 @@ export const profile = {
     },
   ],
   education: [
-    ['Máster en Ciberseguridad y Ciberdefensa', 'UAGRM', 'En curso'],
-    ['Ingeniería de Sistemas', 'Univalle', '2025'],
-    ['Posgrado en Ethical Hacking y Ciberseguridad', 'Univalle', '2022'],
+    ['Máster en Ciberseguridad y Ciberdefensa', 'Universidad Gabriel René Moreno (UAGRM)', 'En curso'],
+    ['Ingeniería de Sistemas', 'Universidad Privada del Valle (UNIVALLE)', '2025'],
+    ['Posgrado en Ethical Hacking y Ciberseguridad', 'Universidad Privada del Valle (UNIVALLE)', '2022'],
   ],
   competitions: [
     { city: 'Buenos Aires', year: 2026, event: 'Ekoparty', results: [
