@@ -121,12 +121,10 @@ section.scene h2 {
 
 .cue-track {
   position: absolute;
-  inset: 0;
+  inset: auto 0 0;
   pointer-events: none;
 }
 .cue-bar {
-  position: sticky;
-  top: calc(100dvh - var(--cue-offset) - 58px);
   padding-block: 10px var(--cue-offset);
   background: var(--background);
 }
@@ -241,8 +239,6 @@ footer { position:absolute; bottom:2rem; inset-inline:6%; text-align:center; }
 /* El pie de cada escena queda fuera de la zona de lectura táctil. */
 @media (max-width:900px), (pointer:coarse) {
   .scene {min-height:100dvh}
-  .cue-track {inset:auto 0 0}
-  .cue-track .cue-bar {position:static}
   section.scene, #sobre-mi {align-content:start;padding-top:clamp(76px,9svh,96px)}
   section.scene {padding-bottom:calc(var(--cue-offset) + 84px)}
   #contacto {align-content:center}
@@ -251,6 +247,14 @@ footer { position:absolute; bottom:2rem; inset-inline:6%; text-align:center; }
   .hero {--lift:10.666vw;padding-bottom:0}
   .hero .intro {padding-top:max(60px,min(21svh,45vw))}
   .hero h1 {font-size:15vw}
-  .laptop {width:min(53vw,24svh);margin-block:.75rem 0}
+  .laptop {width:min(71vw,36svh);margin-block:.75rem 0}
   #sobre-mi p {font-size:clamp(1rem,3.9vw,1.05rem);line-height:1.46;margin-top:.75rem}
+}
+
+#formacion, #formacion .cue-bar {background:color-mix(in srgb,var(--surface) 42%,var(--background))}
+@media(prefers-reduced-motion:no-preference) {
+  .scene-page:has(#experiencia.current) {scroll-snap-type:none}
+}
+@media(max-width:900px) {
+  #competiciones, #sobre-mi {padding-bottom:calc(var(--cue-offset) + 62px)}
 }

@@ -1,5 +1,4 @@
 ---
-import Companion from "../components/Companion.astro";
 import outfit from '@fontsource-variable/outfit/files/outfit-latin-wght-normal.woff2?url';
 import Library from '../components/Library.astro';
 import Competitions from '../components/Competitions.astro';
@@ -85,9 +84,8 @@ import { profile } from '../data/profile';
           <p>Gracias por llegar hasta aquí.</p>
           <small>Los canales de contacto aún no están disponibles.</small>
         </div>
-        <div class="sleep" role="img" aria-label="Kernel duerme con su pequeña compañera sobre la nariz.">
+        <div class="sleep" role="img" aria-label="Kernel duerme acurrucado.">
           <img src="/images/kernel-sleep.webp" width="1672" height="941" fetchpriority="low" alt="" />
-          <Companion resting />
         </div>
         <SceneArrow to="inicio" />
         <footer>© {new Date().getFullYear()} {profile.name}</footer>
