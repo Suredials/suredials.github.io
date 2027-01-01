@@ -68,11 +68,6 @@ const locations = [
   :global([data-theme=light]) .map::before {background-image:url('/images/america-dia.svg')}
 
 
-  .map::after {
-    content:"";position:absolute;inset:-3%;z-index:-1;border-radius:50%;
-    background:repeating-radial-gradient(ellipse 50% 100%,transparent 0 15%,currentColor 15% 15.5%),repeating-linear-gradient(transparent 0 14%,currentColor 14% 14.5%);
-    opacity:.32;border:1px solid;background-color:var(--surface);
-  }
   .map label {position:absolute;translate:-50% -50%;color:#fff}
   /* La punta está en y=22 del viewBox de 24, a 10 unidades del centro. */
   .map svg {width:21px}

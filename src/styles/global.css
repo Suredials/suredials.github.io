@@ -350,9 +350,9 @@ footer { position:absolute; bottom:2rem; inset-inline:6%; text-align:center; }
 .illustration img,#contacto .illustration img {display:block;width:100%;height:auto}
 .illustration::after {content:"";position:absolute;inset:0;background:center/cover var(--day-art);opacity:0}
 [data-theme=light] .illustration::after {opacity:1}
-.laptop {--day-art:url('/images/terraza-dia.webp')}
-.reading {--day-art:url('/images/muelle-lectura-dia.webp')}
-.sleep {--day-art:url('/images/balcon-dia.webp')}
+.laptop {--day-art:url('/images/terraza-dia.webp?v=2')}
+.reading {--day-art:url('/images/muelle-lectura-dia.webp?v=2')}
+.sleep {--day-art:url('/images/balcon-dia.webp?v=2')}
 @media(prefers-reduced-motion:no-preference) {
   .illustration::after {transition:opacity .42s ease}
 }
@@ -360,22 +360,23 @@ footer { position:absolute; bottom:2rem; inset-inline:6%; text-align:center; }
 :is(#sobre-mi,#blog,#contacto) .illustration {
   position:absolute;bottom:0;right:0;margin:0;
   width:min(49vw,100svh);
-  mask-image:linear-gradient(transparent,#000 21%,#000 88%,transparent),linear-gradient(90deg,transparent,#000 16%);
+  mask-image:linear-gradient(transparent 3%,#000 23%,#000 85%,transparent),linear-gradient(90deg,transparent,#000 16%);
   mask-composite:intersect;
 }
 #sobre-mi .laptop {grid-area:auto}
 @media(max-width:959px) {
   #sobre-mi,#blog,#contacto {
-    --art-height:min(74vw,44svh);
+    --art-height:min(74.0234375vw,62svh);
     grid-template-columns:minmax(0,1fr);overflow-x:clip;
     padding-bottom:var(--art-height);
   }
-  #sobre-mi {--art-height:min(74vw,36svh)}
+  #sobre-mi p {margin-top:.55rem}
+  #sobre-mi {padding-bottom:calc(var(--art-height) * .87)}
   #contacto {gap:1rem}
   #contacto footer {position:static}
   :is(#sobre-mi,#blog,#contacto) .illustration {
-    width:100%;height:var(--art-height);
-    mask-image:linear-gradient(transparent,#000 21%,#000 88%,transparent);
+    width:min(100%,83.75svh);height:auto;inset-inline:0;margin-inline:auto;
+    mask-image:linear-gradient(transparent 3%,#000 23%,#000 85%,transparent);
   }
 
 }
@@ -384,23 +385,9 @@ footer { position:absolute; bottom:2rem; inset-inline:6%; text-align:center; }
   #sobre-mi .laptop {width:min(45vw,100svh)}
   #contacto footer {right:52%}
 }
-@media(max-width:959px) {
-  .laptop {--night-art:url('/images/terraza.webp')}
-  .reading {--night-art:url('/images/muelle-lectura.webp')}
-  .sleep {--night-art:url('/images/balcon.webp')}
+@media(max-width:959px) and (min-aspect-ratio: 84/100) {
   :is(#sobre-mi,#blog,#contacto) .illustration {
-    --ground:calc(var(--cue-offset) + 24px);
-    height:calc(var(--art-height) + var(--ground));
-    mask-image:linear-gradient(transparent,#000 18%,#000 calc(100% - var(--ground) - 28px),#0009 calc(100% - var(--ground)),transparent);
+    mask-image:linear-gradient(transparent 3%,#000 23%,#000 85%,transparent),linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);
+    mask-composite:intersect;
   }
-  .illustration img,#contacto .illustration img {height:var(--art-height);object-fit:fill}
-  .illustration::before,.illustration::after {
-    content:"";position:absolute;inset:0;
-    background:var(--art) center top / 100% var(--art-height) no-repeat,
-      var(--art) center bottom / 100% 1200% no-repeat;
-  }
-  .illustration::before {--art:var(--night-art)}
-  .illustration::after {--art:var(--day-art)}
-  #sobre-mi {--art-height:min(74vw,31svh)}
-  #sobre-mi p {margin-top:.55rem}
 }

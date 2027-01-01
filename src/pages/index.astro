@@ -69,7 +69,7 @@ import { profile } from '../data/profile';
         <div class="bio">
           {profile.description.es.split('\n\n').map(paragraph => <p>{paragraph}</p>)}
         </div>
-        <div class="laptop illustration"><img src="/images/terraza.webp" width="1024" height="758" loading="lazy" alt="Kernel frente a su portátil." /></div>
+        <div class="laptop illustration"><img src="/images/terraza.webp?v=2" width="1024" height="758" loading="lazy" alt="Kernel frente a su portátil." /></div>
         <SceneArrow to="formacion" />
       </section>
       <section class="scene" id="formacion" aria-labelledby="study-title">
@@ -96,7 +96,7 @@ import { profile } from '../data/profile';
           <small>Los canales de contacto aún no están disponibles.</small>
         </div>
         <div class="sleep illustration" role="img" aria-label="Kernel duerme acurrucado.">
-          <img src="/images/balcon.webp" width="1024" height="758" fetchpriority="low" alt="" />
+          <img src="/images/balcon.webp?v=2" width="1024" height="758" fetchpriority="low" alt="" />
         </div>
         <SceneArrow to="inicio" />
         <footer>© {new Date().getFullYear()} {profile.name}</footer>
