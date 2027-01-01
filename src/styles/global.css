@@ -3,6 +3,8 @@
 :root {
   --background: #081632;
   --background-secondary: #0D1D3B;
+  --blog-bg:color-mix(in srgb,var(--background) 84%,#387587);
+  --contact-bg:color-mix(in srgb,var(--background) 82%,#5a4581);
   --surface: #132849;
   --cue-offset: max(clamp(36px, 6svh, 80px), env(safe-area-inset-bottom));
   --primary: #FFD34E;
@@ -164,6 +166,8 @@ footer { position:absolute; bottom:2rem; inset-inline:6%; text-align:center; }
   color-scheme:light;
   --background:#97d5ff;
   --background-secondary:#a6ddff;
+  --blog-bg:#8ecdef;
+  --contact-bg:#b1e4fa;
   --surface:#b5e5ff;
   --text:#122d50;
   --text-secondary:#203c59;
@@ -301,8 +305,6 @@ footer { position:absolute; bottom:2rem; inset-inline:6%; text-align:center; }
 html:has(#formacion.current) nav {background-color:color-mix(in srgb,var(--surface) 42%,var(--background))}
 
 #competiciones {background-color:var(--background)}
-:is(#proyectos,html:has(#proyectos.current) nav) {background-color:var(--background-secondary)}
-:is(#blog,html:has(#blog.current) nav) {background-color:color-mix(in srgb,var(--background) 84%,#387587)}
-:is(#contacto,html:has(#contacto.current) nav) {background-color:color-mix(in srgb,var(--background) 82%,#5a4581)}
-[data-theme=light] #blog,html[data-theme=light]:has(#blog.current) nav {background-color:#8ecdef}
-[data-theme=light] #contacto,html[data-theme=light]:has(#contacto.current) nav {background-color:#b1e4fa}
+#proyectos, html:has(#proyectos.current) nav {background-color:var(--background-secondary)}
+#blog, html:has(#blog.current) nav {background-color:var(--blog-bg)}
+#contacto, html:has(#contacto.current) nav {background-color:var(--contact-bg)}

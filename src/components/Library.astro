@@ -6,6 +6,7 @@ import SceneArrow from './SceneArrow.astro';
     <h2>Proyectos</h2>
     <p>Aún no hay proyectos publicados.</p>
   </article>
+  <img src="/images/taller.webp" alt="" width="1536" height="1024" loading="lazy" decoding="async" fetchpriority="low" />
   <SceneArrow to="blog" />
 </section>
 <section class="scene" id="blog" aria-label="Blog">
@@ -13,9 +14,24 @@ import SceneArrow from './SceneArrow.astro';
     <h2>Blog</h2>
     <p>Aún no hay artículos publicados.</p>
   </article>
+  <img src="/images/muelle.webp" alt="" width="1536" height="1024" loading="lazy" decoding="async" fetchpriority="low" />
   <SceneArrow to="contacto" />
 </section>
 <style>
-  section.scene {align-content:start}
+  section.scene {align-content:start;grid-template-rows:auto 1fr;row-gap:1.25rem}
+  img {
+    width:min(100%, 84svh, 860px);
+    align-self:center;
+    justify-self:center;
+    filter:brightness(.9);
+  }
+  :global([data-theme=light]) img {filter:brightness(1.06)}
+  @media(min-width:960px) {
+    section.scene {grid-template-columns:36% 1fr;grid-template-rows:1fr;align-items:center}
+    img {width:min(100%, 97svh)}
+  }
+  @media(prefers-reduced-motion:no-preference) {
+    img {transition:filter .32s ease-out}
+  }
   p { font:400 1.125rem/1.6 'DM Sans Variable',sans-serif; color:var(--text-secondary); margin-top:.75rem; }
 </style>
