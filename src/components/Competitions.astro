@@ -48,7 +48,7 @@ const locations = [
   <SceneArrow to="blog" />
 </section>
 <style>
-  fieldset { --map-color:#296689; --land-filter:brightness(1.28); margin-top: 1.5rem; display:flex; flex-wrap:wrap; gap:.5rem; position:relative; padding-left:46%; min-height:min(38vw,510px); align-content:start;min-width:0; font:500 1rem/1.5 'DM Sans Variable',sans-serif; }
+  fieldset { --marker:var(--selection); --marker-ink:var(--background); --map-color:var(--marker-ink); --land-filter:brightness(1.28); margin-top: 1.5rem; display:flex; flex-wrap:wrap; gap:.5rem; position:relative; padding-left:46%; min-height:min(38vw,510px); align-content:start;min-width:0; font:500 1rem/1.5 'DM Sans Variable',sans-serif; }
   input { position:absolute; clip-path:inset(50%); width:1px; height:1px; }
   label { cursor:pointer; display:grid; place-items:center; min-height:44px; min-width:44px; }
   fieldset > label { text-align:center; border:1px solid var(--border); background:var(--surface);font:600 1rem "Outfit Variable",sans-serif;border-radius:.65rem;padding:.45rem .75rem; }
@@ -64,17 +64,17 @@ const locations = [
     content:"";position:absolute;inset:0;background:url('/images/america.svg') center/contain no-repeat;
     filter:var(--land-filter);
   }
-  :global([data-theme=light]) fieldset {--map-color:var(--text);--land-filter:none}
+  :global([data-theme=light]) fieldset {--marker:#fff;--marker-ink:#103959;--map-color:var(--text);--land-filter:none}
   :global([data-theme=light]) .map::before {background-image:url('/images/america-dia.svg')}
 
 
-  .map label {position:absolute;translate:-50% -50%;color:#fff}
+  .map label {position:absolute;translate:-50% -50%;color:var(--marker)}
   /* La punta está en y=22 del viewBox de 24, a 10 unidades del centro. */
   .map svg {width:21px}
   .map label:not(:last-child) {translate:-50% calc(-50% - 8.75px)}
-  .map label:not(:last-child) svg {stroke:#103959;stroke-width:1.2}
-  .map label:last-child svg {color:#103959;width:28px;padding:4px;border-radius:50%;filter:none}
-  .map label:last-child::before {content:"";position:absolute;inset:8px;border-radius:50%;background:#fff;color:#103959;box-shadow:0 3px #102747;z-index:-1}
+  .map label:not(:last-child) svg {stroke:var(--marker-ink);stroke-width:1.2}
+  .map label:last-child svg {color:var(--marker-ink);width:28px;padding:4px;border-radius:50%;filter:none}
+  .map label:last-child::before {content:"";position:absolute;inset:8px;border-radius:50%;background:var(--marker);box-shadow:0 3px #102747;z-index:-1}
   fieldset > label:hover {border-color:var(--selection)}
   @media(max-width:900px){
     fieldset {padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:.5rem;}

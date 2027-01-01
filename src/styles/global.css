@@ -351,7 +351,7 @@ footer { position:absolute; bottom:2rem; inset-inline:6%; text-align:center; }
 .illustration::after {content:"";position:absolute;inset:0;background:center/cover var(--day-art);opacity:0}
 [data-theme=light] .illustration::after {opacity:1}
 .laptop {--day-art:url('/images/terraza-dia.webp?v=2')}
-.reading {--day-art:url('/images/muelle-lectura-dia.webp?v=2')}
+.reading {--day-art:url('/images/muelle-lectura-dia.webp?v=3')}
 .sleep {--day-art:url('/images/balcon-dia.webp?v=2')}
 @media(prefers-reduced-motion:no-preference) {
   .illustration::after {transition:opacity .42s ease}
