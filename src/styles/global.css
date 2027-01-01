@@ -3,13 +3,13 @@
 :root {
   --background: #081632;
   --background-secondary: #0D1D3B;
-  --about-bg:#09162e;
-  --study-bg:#0a162b;
-  --work-bg:#091529;
-  --map-bg:#081426;
-  --projects-bg:#081222;
+  --sobre-mi-bg:#09162e;
+  --formacion-bg:#0a162b;
+  --experiencia-bg:#091529;
+  --competiciones-bg:#081426;
+  --proyectos-bg:#081222;
   --blog-bg:#070f1e;
-  --contact-bg:#050c19;
+  --contacto-bg:#050c19;
   --surface: #132849;
   --cue-offset: max(clamp(36px, 6svh, 80px), env(safe-area-inset-bottom));
   --primary: #FFD34E;
@@ -24,7 +24,8 @@
 }
 body {
   color: var(--text);
-  background: var(--background);
+  --inicio-bg:var(--background);
+  background:var(--scene-color,var(--background));
   font: 600 clamp(1rem, 2.2vw, 2rem)/1.4 'Outfit Variable', sans-serif;
 }
 .scene-page { scrollbar-width: none; }
@@ -147,7 +148,6 @@ section.scene h2 {
   #sobre-mi p { font-size: 1.1rem; }
 }
 .hero .cue-bar { background:transparent; }
-#experiencia .cue-bar { background:var(--background-secondary); }
 .education {margin-top:1.5rem;max-width:48rem}
 .education h3 {font-size:clamp(1.2rem,2vw,1.6rem);margin-bottom:.5rem}
 .education li {display:grid;grid-template-columns:1fr auto;align-items:center;gap:.75rem;padding:.8rem 0;border-bottom:1px solid var(--border);font:500 1rem/1.35 'DM Sans Variable',sans-serif}
@@ -171,13 +171,13 @@ footer { position:absolute; bottom:2rem; inset-inline:6%; text-align:center; }
   color-scheme:light;
   --background:#97d5ff;
   --background-secondary:#a6ddff;
-  --about-bg:#94d2fa;
-  --study-bg:#8dcef5;
-  --work-bg:#88c9f0;
-  --map-bg:#82c4ed;
-  --projects-bg:#80bde9;
+  --sobre-mi-bg:#94d2fa;
+  --formacion-bg:#8dcef5;
+  --experiencia-bg:#88c9f0;
+  --competiciones-bg:#82c4ed;
+  --proyectos-bg:#80bde9;
   --blog-bg:#7eb6e3;
-  --contact-bg:#7cafe0;
+  --contacto-bg:#7cafe0;
   --text-secondary:#142f4d;
   --accent:#123e65;
   --surface:#b5e5ff;
@@ -220,7 +220,9 @@ footer { position:absolute; bottom:2rem; inset-inline:6%; text-align:center; }
 }
 @media(prefers-reduced-motion:no-preference) {
   .day,.night,.stars,.face-glow {transition:opacity .42s ease-out;}
-  body,.scene,.cue-bar,.scene li,.scene p,.scene small,summary,.intro span,nav {transition:background-color .4s ease-in-out,color .28s ease-out,border-color .4s ease-in-out;}
+  body {transition:color .28s ease-out}
+  .theme-changing body {transition:background-color .4s ease-in-out,color .28s ease-out}
+  .scene,.cue-bar,.scene li,.scene p,.scene small,summary,.intro span {transition:background-color .4s ease-in-out,color .28s ease-out,border-color .4s ease-in-out;}
   .scene.current .scroll-cue svg {animation:guide-down 4.8s ease-in-out infinite;}
   .scene.current.idle .scroll-cue svg {animation:reminder 4s ease-in-out infinite;}
   @keyframes reminder {
@@ -312,14 +314,6 @@ footer { position:absolute; bottom:2rem; inset-inline:6%; text-align:center; }
   .laptop {width:min(68vw,34svh);margin-block:1.15rem 0}
   .education li {font-size:.94rem;padding:.63rem 0}
 }
-#sobre-mi, nav[data-scene="sobre-mi"] {background-color:var(--about-bg)}
-#formacion, nav[data-scene="formacion"] {background-color:var(--study-bg)}
-#experiencia, nav[data-scene="experiencia"] {background-color:var(--work-bg)}
-#competiciones, nav[data-scene="competiciones"] {background-color:var(--map-bg)}
-#proyectos, nav[data-scene="proyectos"] {background-color:var(--projects-bg)}
-#blog, nav[data-scene="blog"] {background-color:var(--blog-bg)}
-#contacto, nav[data-scene="contacto"] {background-color:var(--contact-bg)}
-
 @media(prefers-reduced-motion:no-preference) {
   .hero .cue-track {animation:arrive .36s ease-out .55s backwards}
   .scene :is(.dates,.education span,article svg) {transition:color .32s,background-color .4s,stroke .4s}

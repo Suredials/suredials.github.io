@@ -2,7 +2,6 @@
 import { scenes } from '../data/scenes';
 ---
 <nav aria-label="Principal">
-  <a href="#inicio" class="brand" aria-label="Suredials, volver al inicio">Suredials<span>.</span></a>
   <details>
     <summary>Menú <i aria-hidden="true"></i></summary>
   </details>
@@ -33,20 +32,9 @@ import { scenes } from '../data/scenes';
     align-items:center;
     gap: clamp(1rem, 3vw, 3rem);
     padding: clamp(4px, 1.5svh, 18px) max(6vw, (100% - 1280px) / 2);
-    background: var(--background);
+    background-color: inherit;
     font: 600 clamp(.925rem, 1.3vw, 1.125rem)/1.2 'DM Sans Variable', sans-serif;
     pointer-events: none;
-  }
-  .brand {
-    display:flex; margin-right:auto; padding:0; letter-spacing:-.045em;
-    font:800 clamp(1.3rem,2vw,1.7rem)/1 'Outfit Variable',sans-serif;
-    visibility:hidden;opacity:0;transform:translateY(-4px);
-  }
-  .brand::after {display:none}
-  .brand span {color:var(--accent)}
-  nav[data-scene]:not([data-scene=inicio]) .brand {visibility:visible;opacity:1;transform:none}
-  @media(prefers-reduced-motion:no-preference) {
-    .brand {transition:opacity .24s,transform .3s,visibility .24s,color .25s}
   }
   a {
     display: grid;
@@ -76,7 +64,7 @@ import { scenes } from '../data/scenes';
   nav > div { display:flex; gap:clamp(1rem, 2vw, 2rem); }
   summary { display:none; }
 
-  @media(max-width:1240px) {
+  @media(max-width:1080px) {
     nav { padding-block:4px; }
     details { display:block; }
     summary { display:flex; gap:10px; align-items:center; height:44px; cursor:pointer; }
@@ -85,7 +73,7 @@ import { scenes } from '../data/scenes';
     i::before,i::after {content:"";height:2px;background:currentColor;border-radius:2px}
     [open] i::before {transform:translateY(3.5px) rotate(45deg)}
     [open] i::after {transform:translateY(-3.5px) rotate(-45deg)}
-    nav > div { position:absolute; top:100%; right:5vw; width:min(90vw,19rem); background:var(--background); padding:.5rem; display:grid; gap:2px; border:1px solid var(--border);border-radius:18px;box-shadow:0 14px 34px #020b2338;max-height:calc(100svh - 68px);overflow-y:auto;pointer-events:auto}
+    nav > div { position:absolute; top:100%; right:5vw; width:min(90vw,19rem); background-color:inherit; padding:.5rem; display:grid; gap:2px; border:1px solid var(--border);border-radius:18px;box-shadow:0 14px 34px #020b2338;max-height:calc(100svh - 68px);overflow-y:auto;pointer-events:auto}
     a {justify-items:start;padding-inline:1rem;border-radius:10px}
     a::after {display:none}
     a[aria-current],a:hover {background:var(--surface)}
@@ -100,7 +88,7 @@ import { scenes } from '../data/scenes';
 <script>
   const nav = document.querySelector('nav');
   const menu = nav?.querySelector('details');
-  const compact = matchMedia('(max-width: 1240px)');
+  const compact = matchMedia('(max-width: 1080px)');
   compact.addEventListener('change', () => { if (menu) menu.open = false; });
   function dismiss(event: Event) {
     if (menu?.open && event.target instanceof Node && !nav?.contains(event.target)) menu.open = false;
@@ -141,19 +129,28 @@ import { scenes } from '../data/scenes';
   const main = document.querySelector('main');
   const experience = document.getElementById('experiencia');
   const links = document.querySelectorAll<HTMLAnchorElement>('nav > div a');
-  const sections = document.querySelectorAll('.scene');
+  const sections = Array.from(document.querySelectorAll<HTMLElement>('.scene'));
   let current: string | undefined;
   function markCurrent() {
-    const middle = window.innerHeight / 2;
-    const active = Array.from(sections).find(section => {
-      const rect = section.getBoundingClientRect();
-      return rect.top <= middle && rect.bottom > middle;
-    });
+    // El color sigue la proporción visible, incluso al invertir el gesto.
+    const height = main && main.clientHeight <= window.innerHeight
+      ? main.clientHeight : window.innerHeight;
+    const visible = sections.map(section => {
+      const { top, bottom } = section.getBoundingClientRect();
+      return { section, pixels: Math.min(height, bottom) - Math.max(0, top) };
+    }).filter(item => item.pixels > 0);
+    if (!visible.length) return;
+    const [first, second] = visible;
+    const active = second && second.pixels > first.pixels ? second.section : first.section;
+    const start = 'var(--' + first.section.id + '-bg)';
+    const color = second
+      ? `color-mix(in srgb, ${start} ${(first.pixels / height * 100).toFixed(2)}%, var(--${second.section.id}-bg))`
+      : start;
+    document.body.style.setProperty('--scene-color', color);
     if (current === active?.id) return;
     document.querySelector('.scene.current')?.classList.remove('current');
     active?.classList.add('current');
     current = active?.id;
-    if (nav && current) nav.dataset.scene = current;
     for (const link of links) {
       if (link.hash === '#' + active?.id) link.setAttribute('aria-current', 'location');
       else link.removeAttribute('aria-current');

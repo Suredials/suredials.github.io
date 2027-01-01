@@ -112,7 +112,7 @@ import { profile } from '../data/profile';
             reveal.unobserve(entry.target);
             if (motion.matches) continue;
             const items = entry.target.querySelectorAll(
-              ':scope > :not(.cue-track,.experience-content,footer), :scope > .experience-content > :not(.cue-track)'
+              ':scope > :not(.cue-track,footer)'
             );
             items.forEach((item, i) => {
               item.animate([{opacity:.25,translate:'0 8px'}, {opacity:1,translate:'0 0'}], {
@@ -121,7 +121,7 @@ import { profile } from '../data/profile';
             });
           }
         }, {rootMargin:'0px 0px -12% 0px'});
-        document.querySelectorAll('section.scene').forEach(section => reveal.observe(section));
+        document.querySelectorAll('section.scene:not(#experiencia)').forEach(section => reveal.observe(section));
       }
       const hero = document.querySelector(".hero");
       if (hero && "IntersectionObserver" in window) {
