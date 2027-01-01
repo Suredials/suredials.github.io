@@ -1,0 +1,98 @@
+---
+import Library from '../components/Library.astro';
+import Competitions from '../components/Competitions.astro';
+import SceneArrow from '../components/SceneArrow.astro';
+import Certifications from '../components/Certifications.astro';
+import SceneNav from '../components/SceneNav.astro';
+import Experience from '../components/Experience.astro';
+import HeroCat from '../components/HeroCat.astro';
+import HeroLandscape from '../components/HeroLandscape.astro';
+import '@fontsource-variable/outfit';
+import '@fontsource-variable/dm-sans';
+import '../styles/global.css';
+import { profile } from '../data/profile';
+---
+<!doctype html>
+<html lang="es" class="scene-page">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <script is:inline>
+      try { if (localStorage.getItem('theme') === 'light') document.documentElement.dataset.theme = 'light'; } catch {}
+    </script>
+    <title>{profile.alias} — {profile.title}</title>
+    <meta name="description" content={profile.description.es} />
+  </head>
+  <body>
+    <SceneNav />
+    <main>
+      <div id="inicio" class="hero scene">
+        <script is:inline>
+          const scene = document.currentScript.parentElement;
+          scene.classList.add('preparing');
+          const reveal = () => scene.classList.remove('preparing');
+          const fallback = setTimeout(reveal, 3000);
+          document.addEventListener('DOMContentLoaded', async () => {
+            const layers = Array.from(scene.querySelectorAll('img'));
+            await Promise.allSettled(layers.map(image => image.decode()));
+            clearTimeout(fallback);
+            reveal();
+          }, { once: true });
+        </script>
+        <HeroLandscape />
+        <HeroCat />
+        <div class="intro">
+          <h1>{profile.alias}<span>.</span></h1>
+          <p>{profile.name}</p>
+          <p>{profile.title}</p>
+        </div>
+        <SceneArrow to="sobre-mi" />
+      </div>
+      <section class="scene" id="sobre-mi" tabindex="-1" aria-labelledby="about-title">
+        <h2 id="about-title">Sobre mí</h2>
+        <div class="bio">
+          {profile.description.es.split('\n\n').map(paragraph => <p>{paragraph}</p>)}
+        </div>
+        <img class="laptop" src="/images/kernel.webp" width="1536" height="1024" loading="lazy" alt="Kernel frente a su portátil." />
+        <Certifications />
+        <details class="education">
+          <summary>Formación académica</summary>
+          <ul>{profile.education.map(([title,school,date])=><li>{title} · {school} · {date}</li>)}</ul>
+        </details>
+        <SceneArrow to="experiencia" />
+      </section>
+      <Experience />
+      <Competitions />
+      <Library />
+      <section class="scene" id="contacto" aria-labelledby="contact-title">
+        <div>
+          <h2 id="contact-title">Contacto</h2>
+          <p>Gracias por llegar hasta aquí.</p>
+          <small>Los canales de contacto aún no están disponibles.</small>
+        </div>
+        <div class="sleep" role="img" aria-label="Kernel duerme con su pequeña compañera sobre la nariz.">
+          <img src="/images/dormido.webp" width="1672" height="941" loading="lazy" alt="" />
+          <img class="day" src="/images/dormido-dia.webp" width="1671" height="941" loading="lazy" alt="" />
+        </div>
+        <SceneArrow to="inicio" />
+        <footer>© {new Date().getFullYear()} {profile.name}</footer>
+      </section>
+    </main>
+    <script>
+      const hero = document.querySelector(".hero");
+      if (hero && "IntersectionObserver" in window) {
+        const observer = new IntersectionObserver(([entry]) => {
+          hero.classList.toggle("offscreen", entry.intersectionRatio < .001);
+        }, { threshold: .001 });
+        observer.observe(hero);
+      }
+      const about = document.querySelector('#sobre-mi');
+      if (about && 'IntersectionObserver' in window) {
+        const reveal = new IntersectionObserver(([entry]) => {
+          about.classList.toggle('waiting', !entry.isIntersecting);
+        }, { rootMargin: '0px 0px -80px 0px' });
+        reveal.observe(about);
+      }
+    </script>
+  </body>
+</html>

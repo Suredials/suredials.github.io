@@ -1,0 +1,282 @@
+<div class="cat" role="img" aria-label="Un gato blanco y negro mira a una luciérnaga junto al lago.">
+  <img class="tail" src="/images/gato-cola.webp" width="1086" height="1448" alt="" />
+  <img class="body" src="/images/gato-cuerpo.webp" width="1254" height="1254"
+    alt="" />
+  <svg class="eyes" viewBox="0 0 1254 1254" aria-hidden="true">
+    <defs>
+      <radialGradient id="iris" cx=".4" cy=".85" r=".8">
+        <stop stop-color="#ffdb44" />
+        <stop offset=".65" stop-color="#f5a600" />
+        <stop offset="1" stop-color="#9d4e04" />
+      </radialGradient>
+      <clipPath id="gaze">
+        <path d="M351 244C352 221 377 201 395 211C414 230 389 253 363 256Q350 257 351 244Z"/>
+        <path d="M473 286C476 246 530 241 545 284C555 324 484 325 473 286Z"/>
+      </clipPath>
+    </defs>
+    <g clip-path="url(#gaze)">
+      <rect x="340" y="200" width="220" height="125" fill="#a05b08" />
+      <g class="gaze-unit" transform="translate(-7 -6)">
+        <ellipse cx="378" cy="233" rx="36" ry="33" fill="url(#iris)" />
+        <ellipse cx="378" cy="233" rx="15" ry="19" fill="#100e10" transform="rotate(40 378 233)" />
+        <circle cx="375" cy="225" r="5" fill="white" />
+      </g>
+      <g class="gaze-unit" transform="translate(-9 -8)">
+        <ellipse cx="509" cy="284" rx="49" ry="41" fill="url(#iris)" />
+        <ellipse cx="509" cy="284" rx="20" ry="22" fill="#100e10" transform="rotate(23 509 284)" />
+        <circle cx="505" cy="274" r="6" fill="white" />
+      </g>
+    </g>
+  </svg>
+  <svg class="lids" viewBox="0 0 1254 1254" aria-hidden="true">
+    <g fill="#161522" stroke="#090910" stroke-width="6" stroke-linecap="round">
+      <path d="M346 246 Q354 204 389 205 Q418 216 394 244 Q375 262 351 258 Z" />
+      <path d="M467 286 Q475 244 514 250 Q555 257 550 300 Q508 340 467 286" />
+    </g>
+    <path d="M348 251 Q377 245 402 221 M469 286 Q510 305 549 296"
+      fill="none" stroke="#050510" stroke-width="9" stroke-linecap="round" />
+  </svg>
+  <div class="face-glow" aria-hidden="true"></div>
+  <svg class="firefly" viewBox="-32 -32 64 64" aria-hidden="true">
+    <defs>
+      <radialGradient id="lantern">
+        <stop stop-color="#fffef2"/>
+        <stop offset=".55" stop-color="#fff78c"/>
+        <stop offset="1" stop-color="#ffb72e"/>
+      </radialGradient>
+      <linearGradient id="wing" x2="0" y2="1">
+        <stop stop-color="#fff9cb" stop-opacity=".92"/>
+        <stop offset="1" stop-color="#ffcd65" stop-opacity=".25"/>
+      </linearGradient>
+    </defs>
+    <g class="butterfly day" stroke="#42232b" stroke-width="2">
+      <g class="wings" fill="#ff9837">
+        <path d="M0 1C-34-31-30 3-16 5C-25 23-4 24 0 1ZM0 1C34-31 30 3 16 5C25 23 4 24 0 1Z"/>
+        <path d="M-18-7 0 2 18-7M-12 12 0 2 12 12" fill="none"/>
+      </g>
+      <path d="M0 12V-5L-6-12M0-5 6-12" fill="none" stroke-linecap="round"/>
+    </g>
+    <g class="night" transform="rotate(38)">
+      <path d="M-2-14Q-3-20-8-21M2-14Q3-20 8-21" stroke="#ffd982" stroke-width="1.4" fill="none"/>
+      <ellipse cy="-10" rx="4.5" ry="7" fill="#402413" stroke="#ffc05b"/>
+      <g class="wings" stroke="#ffecaa" fill="url(#wing)">
+        <path d="M-1-6C-32-6-21-33-1-6Z"/>
+        <path d="M1-6C32-6 21-33 1-6Z"/>
+      </g>
+      <ellipse rx="6" ry="8" fill="url(#lantern)" />
+    </g>
+  </svg>
+  <button type="button" hidden class="invite" aria-label="Acercar la luciérnaga al gato"></button>
+</div>
+
+<style>
+  .cat {
+    position: absolute;
+    width: min(max(32vw, 44svh), 44vw, 58svh, 720px);
+    right: max(clamp(4vw, 12vw - 77px, 7vw), (100% - 1440px) / 2);
+    bottom: min(8%, clamp(4vw, 12svh - 2vw, 6vw));
+    pointer-events: none;
+  }
+  .invite {
+    position: absolute;
+    inset: 5% 5% 3% 12%;
+    border-radius: 40%;
+    cursor: pointer;
+    pointer-events: auto;
+  }
+  .invite:focus-visible {
+    outline: 3px solid var(--primary);
+    outline-offset: 4px;
+  }
+  .cat::before {
+    content: "";
+    position: absolute;
+    inset: 92% -5% -3% 10%;
+    background:
+      radial-gradient(ellipse 38% 32% at 36% 47%, #010714 20%, transparent),
+      radial-gradient(ellipse 54% 43% at 54% 55%, #010817de 20%, transparent);
+    transform: rotate(3deg);
+  }
+  .body {
+    position: relative;
+    width: 100%;
+  }
+  .body, .tail {
+    filter: brightness(var(--exposure, .80));
+  }
+  .tail {
+    position: absolute;
+    width: 49%;
+    left: 49%;
+    bottom: 3%;
+    transform-origin: 22% 90%;
+  }
+  .eyes, .face-glow {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  .face-glow {
+    mask: url('/images/gato-cuerpo.webp') center / contain no-repeat;
+    overflow: hidden;
+  }
+  /* La zona iluminada es fija para que solo la distancia cambie su intensidad. */
+  .face-glow::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 36% 33% at 26% 18%, #ffcb68, transparent);
+    opacity: calc((var(--exposure, .80) - .70) * .4);
+  }
+  .lids {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    opacity: 0;
+  }
+  .wings { transform-box: fill-box; transform-origin: center bottom; }
+  :global([data-theme=light]) .firefly { filter: drop-shadow(0 2px 2px #45251633); }
+  :global([data-theme=light]) .body, :global([data-theme=light]) .tail { filter:brightness(1); }
+  .firefly {
+    position: absolute;
+    width: clamp(32px, 11%, 76px);
+    left: 0;
+    top: 0;
+    translate: -50% -50%;
+    overflow: visible;
+    filter: drop-shadow(0 0 3px #ffb524) drop-shadow(0 0 9px #ffac16);
+  }
+  @media (orientation: portrait) {
+    .cat {
+      width: min(44vw, 44svh);
+      right: 4%;
+      bottom: min(8%, 6vw);
+    }
+  }
+  @media (max-width: 540px) and (orientation: portrait) {
+    .cat {
+      width: min(49vw, 41svh);
+      right: 4%;
+      bottom: min(7%, 10vw);
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .tail { animation: sway 5.6s ease-in-out infinite; }
+    .lids { animation: blink 6.8s linear infinite; }
+    .wings { animation: flutter 140ms ease-in-out infinite alternate; }
+    @keyframes sway {
+      0%, 100% { rotate: -3deg; }
+      48% { rotate: 7deg; }
+      75% { rotate: 1deg; }
+    }
+    @keyframes blink {
+      0%, 41%, 45%, 100% { opacity: 0; clip-path: inset(0 0 84%); }
+      42.5%, 43.5% { opacity: 1; clip-path: inset(0 0 73%); }
+    }
+    @keyframes flutter { to { transform: scaleX(.55); } }
+  }
+</style>
+
+<script>
+  const cat = document.querySelector<HTMLElement>('.cat');
+  const fly = cat?.querySelector<SVGSVGElement>('.firefly');
+  const eyes = cat?.querySelectorAll<SVGGElement>('.gaze-unit');
+  if (cat && fly && eyes) {
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+    let visible = false;
+    let frame = 0;
+    let last = 0;
+    let time = 0;
+    let size = cat.offsetWidth;
+    let visitStart = -Infinity;
+    let close = false;
+    const invite = cat.querySelector('button');
+
+    // Distancia al centro de los ojos como fracción del ancho del gato.
+    // Mesetas estables con una transición corta en cada límite.
+    const levels = [.90, .85, .80, .75, .70];
+    const boundaries = [.305, .355, .405, .455];
+    function exposureAt(distance: number) {
+      const margin = .009;
+      for (const [i, limit] of boundaries.entries()) {
+        if (distance <= limit - margin) return levels[i];
+        if (distance < limit + margin) {
+          const t = (distance - limit + margin) / (2 * margin);
+          return levels[i] + (levels[i + 1] - levels[i]) * t * t * (3 - 2 * t);
+        }
+      }
+      return levels[levels.length - 1];
+    }
+
+    // La luz y cada pupila apuntan al abdomen luminoso, origen del SVG.
+    const draw = (t: number) => {
+      const phase = t * Math.PI / 6;
+      const orbitX = .056 + .127 * Math.sin(phase);
+      const orbitY = -.023 - .074 * Math.cos(phase) - .026 * Math.sin(phase);
+      // La órbita sigue avanzando durante la visita para evitar saltos al volver.
+      const elapsed = t - visitStart;
+      const ramp = Math.max(0, Math.min(1, elapsed / 1.25, (3.6 - elapsed) / 1.65));
+      const visit = close ? 1 : ramp * ramp * (3 - 2 * ramp);
+      const x = orbitX + (.137 - orbitX) * visit - .19 * visit * (1 - visit);
+      const y = orbitY + (.215 - orbitY) * visit;
+      fly.style.transform = `translate(${x * size}px, ${y * size}px) rotate(${12 * Math.cos(phase)}deg)`;
+      // Usar el centro de cada abertura en el mismo espacio que el abdomen luminoso.
+      eyes.forEach((eye, i) => {
+        const [cx, cy, travel] = i === 0 ? [378, 233, 11] : [509, 284, 15];
+        const dx = x * 1254 - cx;
+        const dy = y * 1254 - cy;
+        const factor = travel / Math.hypot(dx, dy);
+        eye.setAttribute('transform', `translate(${dx * factor} ${dy * factor})`);
+      });
+      const distance = Math.hypot(443.5 / 1254 - x, 258.5 / 1254 - y);
+      cat.style.setProperty('--exposure', exposureAt(distance).toFixed(4));
+    };
+
+    if (invite) {
+      cat.setAttribute('role', 'group');
+      invite.hidden = false;
+      invite.addEventListener('click', () => {
+        if (reduced.matches) {
+          close = !close;
+          invite.setAttribute('aria-pressed', String(close));
+          draw(0);
+        } else if (time - visitStart >= 3.6) {
+          visitStart = time;
+        }
+      });
+    }
+
+    new ResizeObserver(([entry]) => {
+      size = entry.contentRect.width;
+      draw(reduced.matches ? 0 : time);
+    }).observe(cat);
+
+    const animate = (now: number) => {
+      time += last ? Math.min(now - last, 50) / 1000 : 0;
+      last = now;
+      draw(time);
+      frame = requestAnimationFrame(animate);
+    };
+    function sync() {
+      cancelAnimationFrame(frame);
+      last = 0;
+      if (reduced.matches) draw(0);
+      else if (visible && !document.hidden) frame = requestAnimationFrame(animate);
+    }
+    new IntersectionObserver(([entry]) => {
+      visible = entry.intersectionRatio >= .001;
+      sync();
+    }, { threshold: .001 }).observe(cat);
+    function resetVisit() {
+      close = false;
+      visitStart = -Infinity;
+      if (reduced.matches) invite?.setAttribute('aria-pressed', 'false');
+      else invite?.removeAttribute('aria-pressed');
+      sync();
+    }
+    resetVisit();
+    reduced.addEventListener('change', resetVisit);
+    document.addEventListener('visibilitychange', sync);
+  }
+</script>

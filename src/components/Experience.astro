@@ -1,0 +1,106 @@
+---
+import SceneArrow from './SceneArrow.astro';
+import { profile } from '../data/profile';
+const companies = [...new Set(profile.experience.map(job => job.company))];
+const date = (month: string) => new Intl.DateTimeFormat('es', {
+  month: 'short', year: 'numeric', timeZone: 'UTC',
+}).format(new Date(month + '-01'));
+---
+<section id="experiencia" class="scene" aria-labelledby="experience-title">
+  <h2 id="experience-title">Experiencia</h2>
+  <ol>
+    {companies.map(company => (
+      <li>
+        <h3>{company}</h3>
+        {profile.experience.filter(job => job.company === company).map(job => (
+          <div class="position">
+            <div>
+              <p>{job.role}</p>
+              {'schedule' in job && <small>{job.schedule}</small>}
+            </div>
+            <p class="dates">
+              <time datetime={job.start}>{date(job.start)}</time>
+              <span>—</span>
+              {job.end ? <time datetime={job.end}>{date(job.end)}</time> : <span>Actualidad</span>}
+            </p>
+            {job.duties.length > 0 && (
+              <details>
+                <summary>Ver funciones<span class="sr-only"> en {company}, {date(job.start)}</span></summary>
+                <ul>{job.duties.map(duty => <li>{duty}</li>)}</ul>
+              </details>
+            )}
+          </div>
+        ))}
+      </li>
+    ))}
+  </ol>
+  <SceneArrow to="competiciones" />
+</section>
+
+<style>
+  section { background: var(--background-secondary); }
+  ol { margin-block: 1rem 0; }
+  ol > li {
+    position: relative;
+    padding: 0 0 .65rem 1.6rem;
+    border-left: 2px solid var(--border);
+  }
+  ol > li:last-child { padding-bottom: 0; border-color: transparent; }
+  ol > li::before {
+    content: '';
+    position: absolute;
+    top: .8rem;
+    left: -7px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+  h3 { font-size: clamp(1.2rem, 2vw, 1.8rem); }
+  .position {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 16rem;
+    align-items: baseline;
+    gap: .25rem 1rem;
+    margin-top: .5rem;
+    font: 500 clamp(1rem, 1.35vw, 1.2rem)/1.5 'DM Sans Variable', sans-serif;
+    color: var(--text-secondary);
+  }
+  small { display: block; font-size: .925rem; margin-top: .15rem; }
+  .dates {
+    display: grid;
+    grid-template-columns: 5.25rem 2rem 6rem;
+    justify-content: center;
+    text-align: left;
+    font-variant-numeric: tabular-nums;
+    font-size: 1rem;
+    color: var(--accent);
+  }
+  .dates > :nth-child(2) { text-align: center; }
+  .dates > :last-child { padding-left: .5rem; }
+  details { grid-column: 1 / -1; font-size: 1rem; }
+  summary {
+    cursor: pointer;
+    width: fit-content;
+    min-height: 44px;
+    padding-block: 10px;
+    color: var(--accent);
+    font-size: 1rem;
+    font-weight: 600;
+  }
+  summary:hover { text-decoration: underline; }
+  ul { list-style: disc; padding-left: 1.25rem; max-width: 78ch; margin-bottom: 1rem; }
+  ul li + li { margin-top: .6rem; }
+  @media (max-width: 760px) {
+    .position { grid-template-columns: 1fr; }
+    .dates { width: min(100%, 13.25rem); margin-block: .5rem; font-size: .925rem; }
+  }
+  @media(min-width: 900px) {
+    h3 {font-size:clamp(1.15rem,1.45vw,1.45rem);}
+    .position {grid-template-columns:minmax(0,1fr) 14rem 10rem; gap:.5rem;margin-top:.25rem;font-size:1rem;}
+    details {display:contents;}
+    details::details-content {grid-column:1 / -1;}
+    summary {justify-self:end;}
+    ul {grid-column:1 / -1;}
+  }
+</style>

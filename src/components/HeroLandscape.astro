@@ -1,0 +1,110 @@
+---
+/* Posiciones en porcentajes del cielo. El lado izquierdo queda libre para el título. */
+const stars = [
+  [5, 12], [14, 5], [28, 14], [36, 6], [45, 18], [53, 9], [67, 14],
+  [76, 6], [87, 15], [96, 8], [56, 29], [63, 23], [72, 34], [84, 25],
+  [91, 38], [98, 30], [48, 46], [59, 41], [65, 51], [78, 46], [88, 55],
+  [4, 68], [12, 81], [19, 70], [32, 79], [42, 69], [51, 83], [55, 62],
+  [68, 76], [74, 65], [82, 88], [94, 73], [97, 55], [39, 93], [7, 94],
+];
+---
+<div class="landscape" aria-hidden="true">
+  <picture class="night">
+    <source
+      media="(max-width: 540px) and (orientation: portrait)"
+      sizes="100vw"
+      srcset="/images/lago-movil.webp 1086w, /images/lago-movil-1620.webp 1620w"
+    />
+    <source
+      media="(max-width: 960px), (orientation: portrait)"
+      sizes="100vw"
+      srcset="/images/lago-tablet.webp 1402w, /images/lago-tablet-2048.webp 2048w, /images/lago-tablet-2560.webp 2560w"
+    />
+    <img
+      src="/images/lago.webp"
+      sizes="100vw"
+      srcset="/images/lago.webp 1837w, /images/lago-2560.webp 2560w, /images/lago-3840.webp 3840w"
+      alt=""
+      fetchpriority="high"
+    />
+  </picture>
+  <picture class="day">
+    <source media="(max-width: 540px) and (orientation: portrait)" srcset="/images/dia-movil.webp" />
+    <source media="(max-width: 960px), (orientation: portrait)" srcset="/images/dia-tablet.webp" />
+    <img src="/images/dia.webp" alt="" />
+  </picture>
+  <div class="stars">
+    {stars.map(([x, y]) => <i style={{ left: `${x}%`, top: `${y}%` }} />)}
+  </div>
+</div>
+
+<style>
+  .landscape {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+  }
+  .landscape::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0;
+    height: min(15%, 7vw);
+    background: linear-gradient(transparent, color-mix(in srgb, var(--background) 35%, transparent) 45%, var(--background) 99%);
+  }
+  picture, img {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+  picture {
+    position: absolute;
+    bottom: 0;
+    max-height: 46.6vw;
+    mask-image: linear-gradient(transparent, black 19%);
+  }
+  @media (max-width: 960px), (orientation: portrait) {
+    picture { max-height: 80vw; }
+  }
+  @media (max-width: 540px) and (orientation: portrait) {
+    picture { max-height: 133.33vw; }
+  }
+  img {
+    object-fit: cover;
+    /* Mantener la luna y el reflejo en el mismo eje al recortar. */
+    object-position: 28% bottom;
+  }
+  @media (max-width: 960px), (orientation: portrait) {
+    .landscape::after { height: min(15%, 14vw); }
+  }
+  .stars {
+    position: absolute;
+    inset: 0 0 40%;
+  }
+  .stars i {
+    position: absolute;
+    width: clamp(1.5px, .15vw, 3px);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: #cfebff;
+    opacity: .58;
+  }
+  .stars i:nth-child(3n) {
+    opacity: .9;
+    background: #fff2cc;
+    box-shadow: 0 0 5px #ffda8599;
+  }
+  .stars i:nth-child(5n) {
+    transform: scale(1.6);
+    box-shadow: 0 0 6px #9ddaff;
+  }
+  @media (max-width: 960px), (orientation: portrait) {
+    .stars i:nth-child(n+11):nth-child(-n+21) { display: none; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .stars i:nth-child(3n) { animation: shimmer 3.8s ease-in-out infinite alternate; }
+    .stars i:nth-child(6n) { animation-delay: -3s; }
+    .stars i:nth-child(9n) { animation-duration: 2.4s; }
+    @keyframes shimmer { to { opacity: .32; } }
+  }
+</style>

@@ -1,0 +1,147 @@
+---
+import { scenes } from '../data/scenes';
+---
+<nav aria-label="Principal">
+  <details>
+    <summary>Menú ☰</summary>
+  </details>
+  <div>{Object.entries(scenes).map(([id,name])=><a href={'#'+id}>{name}</a>)}</div>
+  <button hidden type="button" aria-label="Tema claro" aria-pressed="false">
+    <svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+      <g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g>
+      <path class="moon" d="M20 15A9 9 0 0 1 9 3a9 9 0 1 0 11 12Z"/>
+    </svg>
+  </button>
+</nav>
+
+<style>
+  button { pointer-events:auto; width:44px; height:44px; cursor:pointer; border-radius:50%; }
+  button svg { margin:auto; }
+  button:hover { color:var(--accent); }
+  button[aria-pressed=true] .sun, button[aria-pressed=false] .moon { display:none; }
+  nav {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 2;
+    display: flex;
+    justify-content: end;
+    gap: clamp(1rem, 3vw, 3rem);
+    padding: clamp(4px, 1.5svh, 18px) max(6vw, (100% - 1280px) / 2);
+    background: var(--background);
+    font: 600 clamp(.925rem, 1.3vw, 1.125rem)/1.2 'DM Sans Variable', sans-serif;
+    pointer-events: none;
+  }
+  nav {
+    background-color: color-mix(in srgb, var(--background-secondary) var(--experience, 0%), var(--background));
+  }
+  a {
+    display: grid;
+    place-items: center;
+    min-height: 44px;
+    min-width: 44px;
+    pointer-events: auto;
+    position: relative;
+  }
+  a::after {
+    content: '';
+    position: absolute;
+    inset: auto 0 4px;
+    height: 2px;
+    background: currentColor;
+    opacity: 0;
+    transform: scaleX(.5);
+  }
+  a[aria-current], a:hover { color: var(--accent); }
+  a[aria-current]::after, a:hover::after { opacity: 1; transform: scaleX(1); }
+  @media (prefers-reduced-motion: no-preference) {
+    a { transition: color 180ms ease; }
+    a::after { transition: opacity 180ms ease, transform 200ms ease; }
+  }
+  a:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
+  details { display:none; pointer-events:auto; }
+  nav > div { display:flex; gap:clamp(1rem, 3vw, 3rem); }
+  summary { display:none; }
+
+  @media(max-width:900px) {
+    nav { padding-block:4px; }
+    details { display:block; }
+    summary { display:grid; align-items:center; height:44px; cursor:pointer; }
+    nav > div { position:absolute; top:100%; left:0; right:0; background:var(--background); padding:1rem; display:grid; grid-template-columns:1fr 1fr; gap:.5rem; }
+    details:not([open]) + div {display:none;}
+  }
+</style>
+
+<script>
+  const nav = document.querySelector('nav');
+  const menu = nav?.querySelector('details');
+  const compact = matchMedia('(max-width: 900px)');
+  compact.addEventListener('change', () => { if (menu) menu.open = false; });
+  nav?.addEventListener('click', event => {
+    if (compact.matches && event.target instanceof HTMLAnchorElement && menu) menu.open = false;
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && compact.matches && menu?.open) {
+      menu.open = false;
+      menu.querySelector('summary')?.focus();
+    }
+  });
+  const theme = nav?.querySelector('button');
+  if (theme) {
+    const root = document.documentElement;
+    const apply = (light: boolean) => {
+      root.dataset.theme = light ? 'light' : 'dark';
+      theme.setAttribute('aria-pressed', String(light));
+      const insect = light ? 'mariposa' : 'luciérnaga';
+      document.querySelector('.invite')?.setAttribute('aria-label', 'Acercar la ' + insect + ' a Kernel');
+      document.querySelector('.cat')?.setAttribute('aria-label', 'Kernel sigue a una ' + insect + ' junto al lago.');
+    };
+    apply(root.dataset.theme === 'light');
+    theme.hidden = false;
+    theme.addEventListener('click', () => {
+      const change = () => {
+        apply(root.dataset.theme !== 'light');
+        try { localStorage.setItem('theme', root.dataset.theme!); } catch {}
+      };
+      if (document.startViewTransition && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        document.startViewTransition(change);
+      } else change();
+    });
+  }
+  const experience = document.getElementById('experiencia');
+  const links = document.querySelectorAll<HTMLAnchorElement>('nav a');
+  const sections = document.querySelectorAll('.scene');
+  let current: string | undefined;
+  function markCurrent() {
+    if (experience && nav) {
+      const rect = experience.getBoundingClientRect();
+      const visible = Math.min(window.innerHeight - rect.top, rect.bottom) / window.innerHeight;
+      nav.style.setProperty('--experience', Math.min(100, Math.max(0, visible * 100)) + '%');
+    }
+    const middle = window.innerHeight / 2;
+    const active = Array.from(sections).find(section => {
+      const rect = section.getBoundingClientRect();
+      return rect.top <= middle && rect.bottom > middle;
+    });
+    if (current === active?.id) return;
+    document.querySelector('.scene.current')?.classList.remove('current');
+    active?.classList.add('current');
+    current = active?.id;
+    for (const link of links) {
+      if (link.hash === '#' + active?.id) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    }
+  }
+  let reminder: number;
+  function resetReminder() {
+    clearTimeout(reminder);
+    document.querySelector('.scene.idle')?.classList.remove('idle');
+    reminder = window.setTimeout(() => document.querySelector('.scene.current')?.classList.add('idle'), 8000);
+  }
+  for (const event of ['scroll', 'keydown', 'pointerdown']) {
+    window.addEventListener(event, resetReminder, { passive: true });
+  }
+  resetReminder();
+  markCurrent();
+  window.addEventListener('scroll', markCurrent, { passive: true });
+  window.addEventListener('resize', markCurrent);
+</script>

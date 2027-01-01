@@ -1,0 +1,30 @@
+---
+import { profile } from '../data/profile';
+---
+<div>
+  <h3>Certificaciones destacadas</h3>
+  <ul>
+    {profile.certifications.map(item => <li>{item}</li>)}
+    <li><span aria-hidden="true">...</span><span class="sr-only">Más certificaciones</span></li>
+  </ul>
+</div>
+<style>
+  h3 { margin-block: 2rem 1rem; font-size: clamp(1.2rem, 2vw, 1.6rem); }
+  ul { display: flex; flex-wrap: wrap; gap: .75rem; }
+  li {
+    width: 5rem;
+    text-align: center;
+    padding: .45rem .25rem;
+    border: 1px solid var(--border);
+    border-radius: .65rem;
+    background: var(--surface);
+    font-size: 1rem;
+  }
+  @media (hover: hover) {
+    li:not(:last-child):hover { border-color: var(--accent); color: var(--accent); }
+  }
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    li { transition: transform 200ms ease, border-color 200ms ease, color 200ms ease; }
+    li:not(:last-child):hover { transform: translateY(-2px); }
+  }
+</style>
