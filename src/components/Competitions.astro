@@ -7,7 +7,7 @@ const locations = [
   { city: 'Buenos Aires', x: 67.53, y: 72.48 },
   { city: 'La Paz', x: 57.81, y: 54.48 },
   { city: 'Ciudad de México', x: 26.99, y: 18.73 },
-  { city: null, x: 78, y: 32 },
+  { city: null, x: 24, y: 59 },
 ];
 ---
 <section class="scene" id="competiciones" aria-labelledby="ctf-title">
@@ -53,6 +53,11 @@ const locations = [
   li { display:flex; gap:1rem; padding:.5rem 0; border-bottom:1px solid var(--border); }
   strong { color:var(--accent); }
   .map { position:absolute; left:0; top:50%; translate:0 -50%; width:min(43%,510px); aspect-ratio:1; background:url('/images/america.svg') center/contain no-repeat,radial-gradient(var(--surface),transparent 70%); mask-image:radial-gradient(black 59%,transparent 72%); }
+  :global([data-theme=light]) .map {background:transparent}
+  :global([data-theme=light]) .map::before {
+    content:"";position:absolute;inset:0;background:url('/images/america.svg') center/contain no-repeat;
+    filter:brightness(1.9) hue-rotate(-25deg) saturate(.82);
+  }
   .map label { position:absolute; translate:-50% -50%; color:var(--text); }
   .map span { font-size:1.15rem; }
   .map label::before {content:"";position:absolute;inset:6px;border-radius:50%;background:#102747;border:1px solid currentColor;z-index:-1}

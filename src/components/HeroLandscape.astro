@@ -9,7 +9,8 @@ const stars = [
 ];
 ---
 <div class="landscape" aria-hidden="true">
-  <picture class="night">
+  {[false, true].map(ground => <>
+  <picture class:list={["night",{ground}]}>
     <source
       media="(max-width: 540px) and (orientation: portrait)"
       sizes="100vw"
@@ -28,11 +29,12 @@ const stars = [
       fetchpriority="high"
     />
   </picture>
-  <picture class="day">
+  <picture class:list={["day",{ground}]}>
     <source media="(max-width: 540px) and (orientation: portrait)" srcset="/images/dia-movil.webp" />
     <source media="(max-width: 960px), (orientation: portrait)" srcset="/images/dia-tablet.webp" />
     <img src="/images/dia.webp" alt="" />
   </picture>
+  </>)}
   <div class="stars">
     {stars.map(([x, y]) => <i style={{ left: `${x}%`, top: `${y}%` }} />)}
   </div>
@@ -42,11 +44,12 @@ const stars = [
   .landscape {
     position: absolute;
     inset: 0;
-    bottom:var(--lift,0px);
+
     z-index: -1;
     overflow: hidden;
     mask-image:linear-gradient(black calc(100% - min(15%,7vw)), transparent);
   }
+  .ground {display:none}
   picture, img {
     display: block;
     width: 100%;
@@ -62,7 +65,11 @@ const stars = [
     picture { max-height: 80vw; }
   }
   @media (max-width: 540px) and (orientation: portrait) {
-    picture { max-height: 133.33vw; }
+    /* Estirar solo el último décimo del suelo, preservando el horizonte. */
+    picture {max-height:none;height:133.33vw;bottom:var(--lift);clip-path:inset(0 0 9.9%)}
+    .ground {display:block;bottom:0;transform-origin:bottom;transform:scaleY(1.8);clip-path:inset(90% 0 0)}
+    .landscape {mask-image:linear-gradient(black 96%,transparent)}
+    picture img {object-fit:fill}
   }
   img {
     object-fit: cover;

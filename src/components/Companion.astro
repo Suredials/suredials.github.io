@@ -1,0 +1,60 @@
+---
+const { resting = false } = Astro.props;
+const prefix = resting ? 'sleep-' : 'hero-';
+---
+  <svg class:list={["firefly", { resting }]} viewBox="-32 -32 64 64" aria-hidden="true">
+    <defs>
+      <radialGradient id={prefix+"lantern"}>
+        <stop stop-color="#fffef2"/>
+        <stop offset=".55" stop-color="#fff78c"/>
+        <stop offset="1" stop-color="#ffb72e"/>
+      </radialGradient>
+      <linearGradient id={prefix+"wing"} x2="0" y2="1">
+        <stop stop-color="#fff9cb" stop-opacity=".92"/>
+        <stop offset="1" stop-color="#ffcd65" stop-opacity=".25"/>
+      </linearGradient>
+      <radialGradient id={prefix+"amber"} cx=".5" cy=".6" r=".6">
+        <stop stop-color="#fff6ad"/><stop offset=".65" stop-color="#ffbb47"/><stop offset="1" stop-color="#e87828"/>
+      </radialGradient>
+    </defs>
+    <g class="butterfly day" stroke="#643317" stroke-width="1.4">
+      <g class="wings" fill={`url(#${prefix}amber)`}>
+        {[-1,1].map(side => <g transform={`scale(${side} 1)`}>
+          <path d="M1 2C7-15 25-25 23-12Q22-1 12 3C25 15 6 24 1 2Z"/>
+          <path d="M19-11Q9-6 1 2L12 3M1 2L11 12" stroke="#a84d21" stroke-width=".9" fill="none"/>
+          <path d="M14-12L18-15M15-8L20-11" stroke="#fff4c0" stroke-linecap="round"/>
+        </g>)}
+      </g>
+      <path d="M0-4Q1-12 6-13M0-4Q-1-12-6-13" fill="none" stroke-linecap="round"/>
+      <ellipse rx="2" ry="8" fill="#542c1d"/>
+    </g>
+    <g class="night" transform="rotate(38)">
+      <path d="M-2-14Q-3-20-8-21M2-14Q3-20 8-21" stroke="#ffd982" stroke-width="1.4" fill="none"/>
+      <ellipse cy="-10" rx="4.5" ry="7" fill="#402413" stroke="#ffc05b"/>
+      <g class="wings" stroke="#ffecaa" fill={`url(#${prefix}wing)`}>
+        <path d="M-1-6C-32-6-21-33-1-6Z"/>
+        <path d="M1-6C32-6 21-33 1-6Z"/>
+      </g>
+      <ellipse rx="6" ry="8" fill={`url(#${prefix}lantern)`} />
+    </g>
+  </svg>
+<style>
+  .firefly {
+    position: absolute;
+    width: clamp(42px, 15%, 92px);
+    left: 0;
+    top: 0;
+    translate: -50% -50%;
+    overflow: visible;
+    filter: drop-shadow(0 0 3px #ffb524) drop-shadow(0 0 9px #ffac16);
+  }
+  .resting {width:14%;left:25%;top:43%;pointer-events:none;filter:none}
+  .wings { transform-box: fill-box; transform-origin: center bottom; }
+  :global([data-theme=light]) .firefly { filter: drop-shadow(0 2px 2px #45251633); }
+  @media(prefers-reduced-motion:no-preference) {
+    .firefly {transition:filter .7s ease}
+    .wings {animation:flutter 140ms ease-in-out infinite alternate}
+    .butterfly .wings {animation-duration:310ms}
+    @keyframes flutter {to {transform:scaleX(.55)}}
+   }
+</style>
