@@ -64,7 +64,10 @@ const locations = [
     content:"";position:absolute;inset:0;background:url('/images/america.svg') center/contain no-repeat;
     filter:var(--land-filter);
   }
-  :global([data-theme=light]) fieldset {--map-color:var(--map-blue);--land-filter:brightness(1.41) hue-rotate(18deg) saturate(.95)}
+  :global([data-theme=light]) fieldset {--map-color:var(--text);--land-filter:none}
+  :global([data-theme=light]) .map::before {background-image:url('/images/america-dia.svg')}
+  :global([data-theme=light]) .map label:last-child::before {background:var(--surface)}
+  :global([data-theme=light]) .map label:last-child {color:var(--text)}
   .map::after {
     content:"";position:absolute;inset:-3%;z-index:-1;border-radius:50%;
     background:repeating-radial-gradient(ellipse 50% 100%,transparent 0 15%,currentColor 15% 15.5%),repeating-linear-gradient(transparent 0 14%,currentColor 14% 14.5%);

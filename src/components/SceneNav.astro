@@ -129,7 +129,6 @@ import { scenes } from '../data/scenes';
     });
   }
   const main = document.querySelector('main');
-  const experience = document.getElementById('experiencia');
   const links = document.querySelectorAll<HTMLAnchorElement>('nav > div a');
   const sections = Array.from(document.querySelectorAll<HTMLElement>('.scene'));
   let current: string | undefined;
@@ -152,13 +151,6 @@ import { scenes } from '../data/scenes';
     if (root.style.getPropertyValue('--scene-color') !== color) {
       root.style.setProperty('--scene-color', color);
     }
-    // Desde Formación debe entrar primero el título. Desde Competiciones
-    // conservamos el final para que el lector pueda volver sobre sus pasos.
-    if (experience) {
-      const below = experience.getBoundingClientRect().top > 1;
-      experience.classList.toggle('below-start', below);
-      if (below && active?.id === 'formacion' && experience.scrollTop > 0) experience.scrollTop = 0;
-    }
     if (current === active?.id) return;
     document.querySelector('.scene.current')?.classList.remove('current');
     active?.classList.add('current');
@@ -179,84 +171,16 @@ import { scenes } from '../data/scenes';
   }
   resetReminder();
   markCurrent();
-  if (experience) {
-    // Mantener la inercia en la lista hasta que termine el gesto. En los
-    // extremos, el gesto siguiente puede pasar a la escena contigua.
-    let idleTimer: number;
-    let previous = experience.scrollTop;
-    let settleTimer: number;
-    function updateBoundary() {
-      if (!experience) return;
-      clearTimeout(idleTimer);
-      const remaining = experience.scrollHeight - experience.clientHeight - experience.scrollTop;
-      experience.style.overscrollBehaviorY = 'contain';
-      // La rueda y el trackpad pueden enviar varios impulsos después del último scroll.
-      if (remaining <= 1 || experience.scrollTop <= 1) {
-        idleTimer = window.setTimeout(() => {
-          experience.style.overscrollBehaviorY = 'auto';
-        }, 240);
-      }
-    }
-    experience.addEventListener('scroll', () => {
-      resetReminder();
-      updateBoundary();
-      const down = experience.scrollTop > previous;
-      previous = experience.scrollTop;
-      clearTimeout(settleTimer);
-      // Completar el primer gesto sin saltar texto de funciones desplegadas.
-      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        settleTimer = window.setTimeout(() => {
-          const end = experience.scrollHeight - experience.clientHeight;
-          if (current === 'experiencia' && end <= experience.clientHeight &&
-              Math.abs((down ? end : 0) - experience.scrollTop) > 1 && !experience.querySelector('details[open]')) {
-            experience.scrollTo({top:down ? end : 0, behavior:'smooth'});
-          }
-        }, 100);
-      }
-    }, { passive:true });
-    const content = experience.querySelector('.experience-content');
-    if (content) new ResizeObserver(updateBoundary).observe(content);
-  }
   // Solo la acción predeterminada del enlace inicia un desplazamiento suave.
   document.querySelectorAll<HTMLAnchorElement>('nav a, .scroll-cue').forEach(link => {
     link.addEventListener('click', event => {
       if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-      if (experience && link.hash === '#experiencia') experience.scrollTop = 0;
       const root = document.documentElement;
       root.classList.add('follow-link');
       requestAnimationFrame(() => root.classList.remove('follow-link'));
     });
   });
-  // Un lanzamiento rápido puede rebasar la parada nativa de Competiciones.
-  // Limitar solo su inercia, sin cancelar el gesto ni alterar los enlaces.
-  let touchLimit = Infinity;
-  let touchFloor = -Infinity;
-  window.addEventListener('touchstart', () => {
-    clearTimeout(releaseTimer);
-    releaseLimit();
-    if (!main || !experience || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const start = main.scrollTop + experience.getBoundingClientRect().top;
-    if (current === 'competiciones') touchFloor = start;
-    if (current !== 'experiencia') return;
-    touchFloor = experience.scrollTop > 1 ? start :
-      main.scrollTop + document.getElementById('formacion')!.getBoundingClientRect().top;
-    touchLimit = experience.scrollHeight - experience.clientHeight - experience.scrollTop > 1
-      ? start : start + experience.offsetHeight;
-  }, { passive:true });
-  const releaseLimit = () => { touchLimit = Infinity; touchFloor = -Infinity; };
-  let releaseTimer: number;
-  main?.addEventListener('scrollend', () => {
-    clearTimeout(releaseTimer);
-    releaseTimer = window.setTimeout(releaseLimit, 160);
-  });
-  window.addEventListener('click', releaseLimit, true);
-  window.addEventListener('keydown', releaseLimit);
-  window.addEventListener('wheel', releaseLimit, { passive:true });
   main?.addEventListener('scroll', () => {
-    if (main.scrollTop < touchFloor - 1) main.scrollTo({top:touchFloor, behavior:"instant"});
-    if (main.scrollTop > touchLimit + 1) {
-      main.scrollTo({top:touchLimit, behavior:'instant'});
-    }
     markCurrent();
     resetReminder();
   }, { passive:true });

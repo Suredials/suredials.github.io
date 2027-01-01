@@ -186,7 +186,7 @@ footer { position:absolute; bottom:2rem; inset-inline:6%; text-align:center; }
 
   --blog-bg:#7eb6e3;
   --contacto-bg:#7cafe0;
-  --map-blue:#315994;
+  --map-blue:var(--surface);
   --text-secondary:#142f4d;
   --accent:#123e65;
   --surface:#b5e5ff;
@@ -202,10 +202,10 @@ footer { position:absolute; bottom:2rem; inset-inline:6%; text-align:center; }
 
 .sleep {position:relative;}
 .sleep {width:min(100%,560px);margin:auto}
-.illustration img {filter:brightness(.91)}
-[data-theme=light] .illustration img {filter:brightness(1.03)}
+
+
 @media(prefers-reduced-motion:no-preference) {
-  .illustration img {transition:filter .32s ease-out}
+
 }
 #contacto footer {bottom:calc(var(--cue-offset) + 68px);}
 #contacto {padding-bottom:calc(var(--cue-offset) + 130px);}
@@ -250,7 +250,7 @@ footer { position:absolute; bottom:2rem; inset-inline:6%; text-align:center; }
 }
 
 [data-theme=light] .intro {color:#122d50}
-[data-theme=light] .intro :is(span,p:first-of-type) {color:var(--map-blue)}
+[data-theme=light] .intro :is(span,p:first-of-type) {color:var(--map-blue);paint-order:stroke fill;-webkit-text-stroke:.105em #21496b}
 @media (prefers-reduced-motion:no-preference) {
   .intro {transition:color .32s ease-out}
   .intro > * {animation:arrive .38s cubic-bezier(.22,.8,.3,1) backwards}
@@ -279,7 +279,7 @@ footer { position:absolute; bottom:2rem; inset-inline:6%; text-align:center; }
   @media(prefers-reduced-motion:no-preference) {
     main {scroll-snap-type:y mandatory}
     .scene-page.follow-link main {scroll-behavior:smooth}
-    main #experiencia {height:100%}
+
   }
   section.scene, #sobre-mi {align-content:start;padding-top:clamp(62px,7.5svh,84px)}
   section.scene {padding-bottom:calc(var(--cue-offset) + 84px)}
@@ -297,11 +297,19 @@ footer { position:absolute; bottom:2rem; inset-inline:6%; text-align:center; }
 @media(prefers-reduced-motion:no-preference) {
   #experiencia {
     display:block;
-    height:100svh;
     padding:0;
-    overflow-y:auto;
-    scrollbar-width:none;
-    scroll-padding-top:72px;
+    min-height:100dvh;
+  }
+  /* Dos paradas en el mismo documento. Con detalles abiertos la sección
+     alta recupera la lectura nativa entre sus extremos. */
+  #experiencia:not(:has(details[open])) {scroll-snap-align:none}
+  #experiencia:not(:has(details[open])) .experience-content::before,
+  #experiencia:not(:has(details[open])) .experience-content::after {
+    content:"";position:absolute;inset:0 0 auto;height:1px;pointer-events:none;
+    scroll-snap-align:start;scroll-snap-stop:always;
+  }
+  #experiencia:not(:has(details[open])) .experience-content::after {
+    inset:auto 0 0;scroll-snap-align:end;
   }
   @media(max-width:900px),(pointer:coarse) {
     main #experiencia .experience-content {padding-top:clamp(62px,7.5svh,84px)}
@@ -309,7 +317,7 @@ footer { position:absolute; bottom:2rem; inset-inline:6%; text-align:center; }
   #experiencia::-webkit-scrollbar {display:none}
   #experiencia .experience-content {
     position:relative;
-    min-height:100%;
+    min-height:100dvh;
     padding:clamp(70px,8svh,96px) max(6vw,(100% - 1280px)/2) calc(var(--cue-offset) + 84px);
   }
   @media(max-width:760px) {
@@ -334,31 +342,27 @@ footer { position:absolute; bottom:2rem; inset-inline:6%; text-align:center; }
 /* El foco de teclado se ve dentro del título, sin enmarcar todo el panel. */
 #experiencia:focus, #sobre-mi:focus {outline:none}
 :is(#experiencia,#sobre-mi):focus-visible h2 {text-decoration:underline var(--accent);text-underline-offset:.18em}
-@media(prefers-reduced-motion:no-preference) {
-  #experiencia.below-start {overflow-y:hidden}
-}
 
-
-.illustration {position:relative;isolation:isolate;--fade:radial-gradient(ellipse 50% 50%,#000 68%,transparent 100%)}
-.illustration img {width:100%;height:auto}
-.laptop {--night:url('/images/estudio.webp');--day:url('/images/estudio-dia.webp')}
-.sleep {--night:url('/images/alfombra.webp');--day:url('/images/alfombra-dia.webp')}
-.illustration.reading::before,.illustration.reading::after {inset:0;background-size:cover;background-position:center top}
-.reading {--night:url('/images/lago.webp');--day:url('/images/dia.webp')}
-.illustration::before,.illustration::after {
-  content:"";position:absolute;inset:-5% -4% -32%;z-index:-1;
-  background:center / 100% 100% no-repeat var(--night);
-  mask-image:var(--fade);
+.illustration {
+  position:relative;isolation:isolate;aspect-ratio:1024/758;
+  mask-image:linear-gradient(transparent,#000 26%,#000 88%,transparent);
 }
-.illustration::after {background-image:var(--day);opacity:0}
+.illustration img,#contacto .illustration img {display:block;width:100%;height:auto}
+.illustration::after {content:"";position:absolute;inset:0;background:center/cover var(--day-art);opacity:0}
 [data-theme=light] .illustration::after {opacity:1}
-[data-theme=light] .illustration::before {opacity:0}
-.illustration:not(.reading) img,#contacto .sleep img {width:76%;margin:auto;position:relative;transform:translateY(14%);filter:drop-shadow(0 4px 3px #07112180)}
-#contacto .sleep img {width:69%;transform:translateY(17%)}
-.reading img {mask-image:var(--fade);filter:brightness(.87)}
-[data-theme=light] .reading img {filter:brightness(1.19) saturate(.85)}
-.reading span {position:absolute;inset:0;background:radial-gradient(ellipse 26% 31% at 73% 58%,#ffab3866,transparent),radial-gradient(ellipse 18% 24% at 58% 55%,#ffd78952,transparent);mix-blend-mode:screen}
-[data-theme=light] .reading span {opacity:0}
+.laptop {--day-art:url('/images/terraza-dia.webp')}
+.reading {--day-art:url('/images/muelle-lectura-dia.webp')}
+.sleep {--day-art:url('/images/balcon-dia.webp')}
 @media(prefers-reduced-motion:no-preference) {
-  .illustration::before,.illustration::after,.reading span {transition:opacity .45s ease}
+  .illustration::after {transition:opacity .42s ease}
+}
+@media(max-width:760px) {
+  #sobre-mi .laptop,#contacto .sleep,#blog .reading {width:100vw;justify-self:center;margin-inline:0}
+  #sobre-mi .laptop {margin-top:0;height:min(74vw,27svh);overflow:clip}
+  #sobre-mi .laptop img {height:100%;object-fit:cover;object-position:center 80%}
+  #sobre-mi .laptop::after {background-position:center 80%}
+  #sobre-mi,#blog,#contacto {grid-template-columns:minmax(0,1fr);overflow-x:clip}
+}
+@media(min-width:761px) {
+  .illustration {mask-image:linear-gradient(transparent,#000 26%,#000 88%,transparent),linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-composite:intersect}
 }
