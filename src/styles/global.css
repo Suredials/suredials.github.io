@@ -172,7 +172,7 @@ footer { position:absolute; bottom:2rem; inset-inline:6%; text-align:center; }
 }
 .day { opacity:0; }
 [data-theme=light] .day { opacity:1; }
-[data-theme=light] :is(.night,.stars,.face-glow) { opacity:0; }
+[data-theme=light] :is(.night,.stars) { opacity:0; }
 [data-theme=light] .scroll-cue { background:var(--surface); color:#092d49; border-color:#092d49; box-shadow:0 3px #092d49; }
 [data-theme=light] .scroll-cue:hover {background:var(--primary);}
 

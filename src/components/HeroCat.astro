@@ -2,6 +2,21 @@
 import Companion from './Companion.astro';
 ---
 <div class="cat" role="img" aria-label="Un gato blanco y negro mira a una luciérnaga junto al lago.">
+  <svg width="0" height="0" aria-hidden="true" style="position:absolute">
+    <defs>
+      <filter id="kernel-rim" color-interpolation-filters="sRGB">
+        <!-- Seleccionar el dorado pintado sin teñir los blancos ni el pelaje negro. -->
+        <feColorMatrix in="SourceGraphic" type="matrix" values="
+          0 0 0 0 0
+          0 0 0 0 0
+          0 0 0 0 0
+          1.35 0 -1.35 0 -.18" result="warm"/>
+        <feFlood class="rim-color" />
+        <feComposite in2="warm" operator="in"/>
+        <feComposite in2="SourceGraphic" operator="atop"/>
+      </filter>
+    </defs>
+  </svg>
   <img class="tail" src="/images/gato-cola.webp" width="1086" height="1448" alt="" />
   <img class="body" src="/images/gato-cuerpo.webp" width="1254" height="1254"
     alt="" />
@@ -79,8 +94,14 @@ import Companion from './Companion.astro';
   @media (prefers-reduced-motion: no-preference) {
     :global(.theme-changing) .body, :global(.theme-changing) .tail { transition: filter .55s ease; }
   }
+  .cat { --rim:#ffed9a; }
+  :global([data-theme=light]) .cat { --rim:#ffae58; }
+  .rim-color {flood-color:var(--rim);flood-opacity:.82}
+  @media (prefers-reduced-motion:no-preference) {
+    .rim-color {transition:flood-color .7s ease}
+  }
   .body, .tail {
-    filter: brightness(var(--exposure, .80));
+    filter: url(#kernel-rim) brightness(var(--exposure, .80));
   }
   .tail {
     position: absolute;
@@ -104,16 +125,17 @@ import Companion from './Companion.astro';
     content: "";
     position: absolute;
     inset: 0;
-    background: radial-gradient(ellipse 36% 33% at 26% 18%, #ffcb68, transparent);
+    background: radial-gradient(ellipse 36% 33% at 26% 18%, var(--rim), transparent);
     opacity: calc((var(--exposure, .80) - .70) * .4);
   }
+  :global([data-theme=light]) .face-glow::before {opacity:.12}
   .lids {
     position: absolute;
     inset: 0;
     width: 100%;
     opacity: 0;
   }
-  :global([data-theme=light]) .body, :global([data-theme=light]) .tail { filter: brightness(1.03) saturate(.96); }
+  :global([data-theme=light]) .body, :global([data-theme=light]) .tail { filter: url(#kernel-rim) brightness(1.03); }
   @media (orientation: portrait) {
     .cat {
       width: min(44vw, 44svh);
@@ -130,7 +152,8 @@ import Companion from './Companion.astro';
   }
   @media (prefers-reduced-motion: no-preference) {
     .tail { animation: sway 5.6s ease-in-out infinite; }
-    .lids { animation: blink 6.8s linear infinite; }
+    :global([data-theme=light]) .face-glow::before {opacity:.12}
+  .lids { animation: blink 6.8s linear infinite; }
     @keyframes sway {
       0%, 100% { rotate: -3deg; }
       48% { rotate: 7deg; }
