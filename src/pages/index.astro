@@ -36,6 +36,8 @@ import { profile } from '../data/profile';
             const show = async (part, selector, after) => {
               const images = [...heroScene.querySelectorAll(selector)];
               await Promise.allSettled([...images.map(img => img.decode()), after]);
+              // Aplicar el primer encuadre y la mirada antes del fundido.
+              await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
               heroScene.classList.remove('loading-' + part);
             };
             const sky = show('sky', document.documentElement.dataset.theme === 'light' ? '.day img' : '.night img');

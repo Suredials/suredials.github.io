@@ -61,6 +61,7 @@ import Companion from './Companion.astro';
 
 <style>
   .cat {
+    aspect-ratio:1;
     position: absolute;
     width: min(max(32vw, 44svh), 44vw, 58svh, 720px);
     right: max(clamp(4vw, 12vw - 77px, 7vw), (100% - 1440px) / 2);
@@ -88,7 +89,9 @@ import Companion from './Companion.astro';
     transform: rotate(3deg);
   }
   .body {
-    position: relative;
+    position: absolute;
+    inset:0;
+    height:100%;
     width: 100%;
   }
   @media (prefers-reduced-motion: no-preference) {

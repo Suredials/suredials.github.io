@@ -129,6 +129,7 @@ import { scenes } from '../data/scenes';
       try { localStorage.setItem('theme', root.dataset.theme!); } catch {}
     });
   }
+  const main = document.querySelector('main');
   const experience = document.getElementById('experiencia');
   const links = document.querySelectorAll<HTMLAnchorElement>('nav a');
   const sections = document.querySelectorAll('.scene');
@@ -175,6 +176,10 @@ import { scenes } from '../data/scenes';
       requestAnimationFrame(() => root.classList.remove('follow-link'));
     });
   });
+  main?.addEventListener('scroll', () => {
+    markCurrent();
+    resetReminder();
+  }, { passive:true });
   window.addEventListener('scroll', markCurrent, { passive: true });
   window.addEventListener('resize', markCurrent);
 </script>

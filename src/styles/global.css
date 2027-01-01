@@ -126,7 +126,7 @@ section.scene h2 {
 }
 .cue-bar {
   padding-block: 10px var(--cue-offset);
-  background: var(--background);
+  background: transparent;
 }
 .cue-bar .scroll-cue {
   position: relative;
@@ -240,7 +240,22 @@ footer { position:absolute; bottom:2rem; inset-inline:6%; text-align:center; }
 
 /* El pie de cada escena queda fuera de la zona de lectura táctil. */
 @media (max-width:900px), (pointer:coarse) {
-  #contacto {min-height:100dvh}
+  /* Un único marco para el gesto y para calcular los destinos. */
+  .scene-page {overflow:hidden;scroll-snap-type:none}
+  main {
+    height:100vh;
+    height:100dvh;
+    overflow-y:auto;
+    scrollbar-width:none;
+    overflow-anchor:none;
+  }
+  main::-webkit-scrollbar {display:none}
+  .scene {min-height:100%}
+  @media(prefers-reduced-motion:no-preference) {
+    main {scroll-snap-type:y mandatory}
+    .scene-page.follow-link main {scroll-behavior:smooth}
+    main #experiencia {height:100%}
+  }
   section.scene, #sobre-mi {align-content:start;padding-top:clamp(76px,9svh,96px)}
   section.scene {padding-bottom:calc(var(--cue-offset) + 84px)}
   #contacto {align-content:center}
@@ -284,3 +299,10 @@ footer { position:absolute; bottom:2rem; inset-inline:6%; text-align:center; }
   .education li {font-size:.94rem;padding:.63rem 0}
 }
 html:has(#formacion.current) nav {background-color:color-mix(in srgb,var(--surface) 42%,var(--background))}
+
+#competiciones {background-color:var(--background)}
+:is(#proyectos,html:has(#proyectos.current) nav) {background-color:var(--background-secondary)}
+:is(#blog,html:has(#blog.current) nav) {background-color:color-mix(in srgb,var(--background) 84%,#387587)}
+:is(#contacto,html:has(#contacto.current) nav) {background-color:color-mix(in srgb,var(--background) 82%,#5a4581)}
+[data-theme=light] #blog,html[data-theme=light]:has(#blog.current) nav {background-color:#8ecdef}
+[data-theme=light] #contacto,html[data-theme=light]:has(#contacto.current) nav {background-color:#b1e4fa}
