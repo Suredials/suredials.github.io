@@ -9,10 +9,10 @@ import { profile } from '../data/profile';
   </ul>
 </div>
 <style>
-  h3 { margin-block: 2rem 1rem; font-size: clamp(1.2rem, 2vw, 1.6rem); }
-  ul { display: flex; flex-wrap: wrap; gap: .75rem; }
+  h3 { margin-block: 1.25rem .8rem; font-size: clamp(1.2rem, 2vw, 1.6rem); }
+  ul { display:grid;grid-template-columns:repeat(4,minmax(0,1fr));max-width:25rem; gap: .75rem; }
   li {
-    width: 5rem;
+    width:auto;
     text-align: center;
     padding: .45rem .25rem;
     border: 1px solid var(--border);

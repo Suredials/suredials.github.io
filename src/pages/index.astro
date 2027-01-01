@@ -69,10 +69,15 @@ import { profile } from '../data/profile';
       <section class="scene" id="formacion" aria-labelledby="study-title">
         <h2 id="study-title">Formación</h2>
         <Certifications />
-        <details class="education" open>
-          <summary>Formación académica</summary>
-          <ul>{profile.education.map(([title,school,date])=><li>{title} · {school} · {date}</li>)}</ul>
-        </details>
+        <div class="education">
+          <h3>Formación académica</h3>
+          <ul>{profile.education.map(([title,school,date])=>(
+            <li>
+              <div><strong>{title}</strong><small>{school}</small></div>
+              <span>{date}</span>
+            </li>
+          ))}</ul>
+        </div>
         <SceneArrow to="experiencia" />
       </section>
       <Experience />

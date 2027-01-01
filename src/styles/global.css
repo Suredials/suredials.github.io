@@ -141,9 +141,11 @@ section.scene h2 {
 }
 .hero .cue-bar { background:transparent; }
 #experiencia .cue-bar { background:var(--background-secondary); }
-.education { margin-top:1rem; font:500 1rem/1.6 'DM Sans Variable',sans-serif; }
-.education summary { color:var(--accent); padding-block:10px; cursor:pointer; width:fit-content; }
-.education li { padding:.45rem 0; color:var(--text-secondary); }
+.education {margin-top:1.5rem;max-width:48rem}
+.education h3 {font-size:clamp(1.2rem,2vw,1.6rem);margin-bottom:.5rem}
+.education li {display:grid;grid-template-columns:1fr auto;align-items:center;gap:.75rem;padding:.8rem 0;border-bottom:1px solid var(--border);font:500 1rem/1.35 'DM Sans Variable',sans-serif}
+.education small {display:block;color:var(--text-secondary);margin-top:.2rem;font-size:.9rem}
+.education span {font-size:.875rem;color:var(--accent);background:var(--surface);padding:.3rem .55rem;border-radius:.55rem}
 #contacto {
   grid-template-columns: 1fr 1fr;
   align-items:center;
@@ -154,7 +156,7 @@ section.scene h2 {
 #contacto small, footer { font:400 1rem/1.6 'DM Sans Variable',sans-serif; color:var(--text-secondary); }
 footer { position:absolute; bottom:2rem; inset-inline:6%; text-align:center; }
 @media(max-width:760px) {
-  #contacto {grid-template-columns:1fr;}
+  #contacto {grid-template-columns:1fr;text-align:center;}
   #contacto img {width:min(100%,420px);margin:auto;}
 }
 
@@ -177,8 +179,8 @@ footer { position:absolute; bottom:2rem; inset-inline:6%; text-align:center; }
 [data-theme=light] #proyectos svg {stroke:var(--accent);}
 .sleep {position:relative;}
 .sleep {width:min(100%,560px);margin:auto}
-.sleep img,.laptop {filter:brightness(.76) saturate(.85)}
-[data-theme=light] :is(.sleep img,.laptop) {filter:brightness(.97)}
+.sleep img,.laptop {filter:brightness(.91)}
+[data-theme=light] :is(.sleep img,.laptop) {filter:brightness(1.03)}
 @media(prefers-reduced-motion:no-preference) {
   .sleep img,.laptop {transition:filter .32s ease-out}
 }
@@ -238,7 +240,7 @@ footer { position:absolute; bottom:2rem; inset-inline:6%; text-align:center; }
 
 /* El pie de cada escena queda fuera de la zona de lectura táctil. */
 @media (max-width:900px), (pointer:coarse) {
-  .scene {min-height:100dvh}
+  .scene {min-height:100svh}
   section.scene, #sobre-mi {align-content:start;padding-top:clamp(76px,9svh,96px)}
   section.scene {padding-bottom:calc(var(--cue-offset) + 84px)}
   #contacto {align-content:center}
@@ -253,8 +255,25 @@ footer { position:absolute; bottom:2rem; inset-inline:6%; text-align:center; }
 
 #formacion, #formacion .cue-bar {background:color-mix(in srgb,var(--surface) 42%,var(--background))}
 @media(prefers-reduced-motion:no-preference) {
-  .scene-page:has(#experiencia.current) {scroll-snap-type:none}
+  .scene-page.reading {scroll-snap-type:none}
 }
 @media(max-width:900px) {
   #competiciones, #sobre-mi {padding-bottom:calc(var(--cue-offset) + 62px)}
+}
+
+:root {--button-edge:color-mix(in srgb,var(--text) 55%,var(--border))}
+:is(nav button,nav summary,#experiencia summary,#competiciones fieldset > label) {
+  box-shadow:0 3px 0 var(--button-edge);
+  border:1px solid var(--border);
+  background-color:var(--surface);
+}
+nav summary,#experiencia summary {padding-inline:.8rem;border-radius:.7rem}
+#experiencia summary {margin-bottom:6px}
+:is(nav button,nav summary,#experiencia summary,#competiciones fieldset > label,.scroll-cue):active {
+  transform:translateY(2px);box-shadow:0 1px var(--button-edge)
+}
+@media(max-width:540px) {
+  #sobre-mi p {line-height:1.42}
+  .laptop {width:min(68vw,34svh);margin-block:.6rem 0}
+  .education li {font-size:.94rem;padding:.63rem 0}
 }

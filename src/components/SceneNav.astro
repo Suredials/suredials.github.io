@@ -152,6 +152,20 @@ import { scenes } from '../data/scenes';
       else link.removeAttribute('aria-current');
     }
   }
+  // Cambiar el ajuste solo en reposo. Hacerlo durante un salto nativo
+  // puede cancelar el destino y devolver la página al ancla anterior.
+  function settleScene() {
+    document.documentElement.classList.toggle('reading', current === 'experiencia');
+  }
+  if ('onscrollend' in document) {
+    document.addEventListener('scrollend', settleScene);
+  } else {
+    let pending: number;
+    window.addEventListener('scroll', () => {
+      clearTimeout(pending);
+      pending = window.setTimeout(settleScene, 180);
+    }, { passive: true });
+  }
   let reminder: number;
   function resetReminder() {
     clearTimeout(reminder);
@@ -163,6 +177,7 @@ import { scenes } from '../data/scenes';
   }
   resetReminder();
   markCurrent();
+  settleScene();
   window.addEventListener('scroll', markCurrent, { passive: true });
   window.addEventListener('resize', markCurrent);
 </script>

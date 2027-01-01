@@ -6,9 +6,9 @@ export const profile = {
     es: 'Me apasiona la ciberseguridad, en especial las operaciones de Red Team y las pruebas de penetración en redes internas. Tengo experiencia en identificar y explotar rutas de ataque complejas, incluidas la escalada de privilegios y el movimiento lateral en entornos empresariales.\n\nEvalúo vulnerabilidades, simulo escenarios de ataque reales y propongo medidas concretas para mejorar las defensas.\n\nParticipo activamente en competiciones CTF, en las que he alcanzado los primeros puestos a nivel mundial. Sigo desarrollando mis habilidades técnicas mediante la práctica, la investigación en seguridad y la resolución de desafíos reales.',
     en: 'Cybersecurity enthusiast with a strong focus on Red Team operations and internal penetration testing. Experienced in identifying and exploiting complex attack paths, including privilege escalation and lateral movement in enterprise environments. Skilled in assessing security weaknesses, simulating real-world attack scenarios, and providing actionable recommendations to improve defensive posture. Actively participates in CTF competitions, achieving top global rankings, and continuously develops technical skills through hands-on practice, security research, and real-world challenges.',
   },
-  certifications: ['OSEP', 'OSWE', 'OSWA', 'CRTO', 'CRTE', 'CRTP'],
+  certifications: ['OSEP', 'OSWE', 'OSWA', 'CRTO', 'CRTE', 'CRTP', 'eWPT'],
   moreCertifications: [
-    'eJPT', 'eWPT', 'RTOD I', 'RTOD II', 'CESP-ADCS', 'CAISP',
+    'eJPT', 'RTOD I', 'RTOD II', 'CESP-ADCS', 'CAISP',
     'First CVSS v4.0 Certificate', 'CRTeamer', 'C-AI/MLPen', 'CSCRB', 'CNSP', 'Secure Code Review',
     'Offensive Phishing Operations', 'Developing Secure Software (LFD121)',
     'Malware Development', 'Ransomware Internals, Simulation and Detection',
