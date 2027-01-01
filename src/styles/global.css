@@ -16,7 +16,7 @@
   --formacion-bg:#0a162b;
   --experiencia-bg:#091529;
   --competiciones-bg:#081426;
-  --proyectos-bg:#081222;
+
   --blog-bg:#070f1e;
   --contacto-bg:#050c19;
   --surface: #132849;
@@ -183,7 +183,7 @@ footer { position:absolute; bottom:2rem; inset-inline:6%; text-align:center; }
   --formacion-bg:#8dcef5;
   --experiencia-bg:#88c9f0;
   --competiciones-bg:#82c4ed;
-  --proyectos-bg:#80bde9;
+
   --blog-bg:#7eb6e3;
   --contacto-bg:#7cafe0;
   --text-secondary:#142f4d;
@@ -201,10 +201,10 @@ footer { position:absolute; bottom:2rem; inset-inline:6%; text-align:center; }
 
 .sleep {position:relative;}
 .sleep {width:min(100%,560px);margin:auto}
-.sleep img,.laptop {filter:brightness(.91)}
-[data-theme=light] :is(.sleep img,.laptop) {filter:brightness(1.03)}
+.illustration img {filter:brightness(.91)}
+[data-theme=light] .illustration img {filter:brightness(1.03)}
 @media(prefers-reduced-motion:no-preference) {
-  .sleep img,.laptop {transition:filter .32s ease-out}
+  .illustration img {transition:filter .32s ease-out}
 }
 #contacto footer {bottom:calc(var(--cue-offset) + 68px);}
 #contacto {padding-bottom:calc(var(--cue-offset) + 130px);}
@@ -249,7 +249,7 @@ footer { position:absolute; bottom:2rem; inset-inline:6%; text-align:center; }
 }
 
 [data-theme=light] .intro {color:#122d50}
-[data-theme=light] .intro :is(span,p:first-of-type) {color:var(--accent)}
+[data-theme=light] .intro :is(span,p:first-of-type) {color:#484288}
 @media (prefers-reduced-motion:no-preference) {
   .intro {transition:color .32s ease-out}
   .intro > * {animation:arrive .38s cubic-bezier(.22,.8,.3,1) backwards}
@@ -335,4 +335,27 @@ footer { position:absolute; bottom:2rem; inset-inline:6%; text-align:center; }
 :is(#experiencia,#sobre-mi):focus-visible h2 {text-decoration:underline var(--accent);text-underline-offset:.18em}
 @media(prefers-reduced-motion:no-preference) {
   #experiencia.below-start {overflow-y:hidden}
+}
+
+/* El cielo y la orilla cambian detrás de las poses, sin duplicar a Kernel. */
+.illustration {position:relative;isolation:isolate}
+.illustration img {width:100%;height:auto}
+.illustration::before,.illustration::after {
+  content:"";position:absolute;inset:-8% -12% 0;z-index:-1;
+  background:center bottom / 100% 155% no-repeat url('/images/lago.webp');
+  mask-image:radial-gradient(ellipse 50% 50%,#000 68%,transparent 100%);
+}
+.illustration::after {background-image:url('/images/dia.webp');opacity:0}
+[data-theme=light] .illustration::after {opacity:1}
+.illustration:not(.reading) img {width:90%;margin:auto;position:relative;top:0;transform:translateY(8%)}
+.sleep::before,.sleep::after {inset:-12% -5% 0}
+.reading::before,.reading::after {inset:-9% 0 20%;background-size:cover}
+@media(prefers-reduced-motion:no-preference) {
+  .illustration::before,.illustration::after {transition:opacity .45s ease}
+}
+[data-theme=light] .illustration::before {opacity:0}
+[data-theme=light] .reading img {filter:brightness(1.15) saturate(.88)}
+#contacto .sleep img {width:90%}
+@media(prefers-reduced-motion:no-preference) {
+  .reading img {transition:filter .45s ease}
 }

@@ -45,7 +45,7 @@ const locations = [
       ))}
     </div>
   </fieldset>
-  <SceneArrow to="proyectos" />
+  <SceneArrow to="blog" />
 </section>
 <style>
   fieldset { --map-color:#296689; --land-filter:brightness(1.28); margin-top: 1.5rem; display:flex; flex-wrap:wrap; gap:.5rem; position:relative; padding-left:46%; min-height:min(38vw,510px); align-content:start;min-width:0; font:500 1rem/1.5 'DM Sans Variable',sans-serif; }
@@ -64,7 +64,7 @@ const locations = [
     content:"";position:absolute;inset:0;background:url('/images/america.svg') center/contain no-repeat;
     filter:var(--land-filter);
   }
-  :global([data-theme=light]) fieldset {--map-color:#22677a;--land-filter:brightness(1.85) hue-rotate(-23deg) saturate(.85)}
+  :global([data-theme=light]) fieldset {--map-color:#315994;--land-filter:brightness(1.41) hue-rotate(18deg) saturate(.95)}
   .map label {position:absolute;translate:-50% -50%;color:#a3c3df}
   /* La punta está en y=22 del viewBox de 24, a 10 unidades del centro. */
   .map svg {width:21px}
@@ -83,8 +83,8 @@ const locations = [
     .results,.map {grid-column:1/-1}
     .results {min-height:14rem}
     h3 {margin:.75rem 0 .25rem;font-size:1.18rem}
-    li {padding:.19rem 0;gap:.65rem;font-size:.95rem}
-    .map {position:relative;translate:none;top:auto;width:min(62vw,25svh,330px);order:-1;margin-inline:auto;}
+    li {padding:.12rem 0;gap:.65rem;font-size:.95rem}
+    .map {position:relative;translate:none;top:auto;width:min(60vw,23svh,330px);order:-1;margin-inline:auto;}
     fieldset > label {font-size:clamp(.84rem,3.7vw,1rem);padding:.4rem .15rem;}
   }
   strong {white-space:nowrap}

@@ -183,6 +183,8 @@ import { scenes } from '../data/scenes';
     // Mantener la inercia en la lista hasta que termine el gesto. En los
     // extremos, el gesto siguiente puede pasar a la escena contigua.
     let idleTimer: number;
+    let previous = experience.scrollTop;
+    let settleTimer: number;
     function updateBoundary() {
       if (!experience) return;
       clearTimeout(idleTimer);
@@ -202,6 +204,19 @@ import { scenes } from '../data/scenes';
     experience.addEventListener('scroll', () => {
       resetReminder();
       updateBoundary();
+      const down = experience.scrollTop > previous;
+      previous = experience.scrollTop;
+      clearTimeout(settleTimer);
+      // Completar el primer descenso sin saltar texto de funciones desplegadas.
+      if (down && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        settleTimer = window.setTimeout(() => {
+          const end = experience.scrollHeight - experience.clientHeight;
+          if (current === 'experiencia' && end <= experience.clientHeight &&
+              end - experience.scrollTop > 1 && !experience.querySelector('details[open]')) {
+            experience.scrollTo({top:end, behavior:'smooth'});
+          }
+        }, 100);
+      }
     }, { passive:true });
     const content = experience.querySelector('.experience-content');
     if (content) new ResizeObserver(updateBoundary).observe(content);
@@ -216,7 +231,30 @@ import { scenes } from '../data/scenes';
       requestAnimationFrame(() => root.classList.remove('follow-link'));
     });
   });
+  // Un lanzamiento rápido puede rebasar la parada nativa de Competiciones.
+  // Limitar solo su inercia, sin cancelar el gesto ni alterar los enlaces.
+  let touchLimit = Infinity;
+  main?.addEventListener('touchstart', () => {
+    clearTimeout(releaseTimer);
+    touchLimit = current === 'experiencia' && experience &&
+      experience.scrollHeight - experience.clientHeight - experience.scrollTop <= 1 &&
+      !matchMedia('(prefers-reduced-motion: reduce)').matches
+      ? main.scrollTop + document.getElementById('competiciones')!.getBoundingClientRect().top
+      : Infinity;
+  }, { passive:true });
+  const releaseLimit = () => { touchLimit = Infinity; };
+  let releaseTimer: number;
+  main?.addEventListener('scrollend', () => {
+    clearTimeout(releaseTimer);
+    releaseTimer = window.setTimeout(releaseLimit, 160);
+  });
+  window.addEventListener('click', releaseLimit, true);
+  window.addEventListener('keydown', releaseLimit);
+  window.addEventListener('wheel', releaseLimit, { passive:true });
   main?.addEventListener('scroll', () => {
+    if (main.scrollTop > touchLimit + 1) {
+      main.scrollTo({top:touchLimit, behavior:'instant'});
+    }
     markCurrent();
     resetReminder();
   }, { passive:true });

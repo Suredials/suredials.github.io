@@ -4,7 +4,6 @@ export const scenes = {
   formacion: 'Formación',
   experiencia: 'Experiencia',
   competiciones: 'Competiciones',
-  proyectos: 'Proyectos',
   blog: 'Blog',
   contacto: 'Contacto',
 } as const;

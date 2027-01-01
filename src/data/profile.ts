@@ -76,13 +76,14 @@ export const profile = {
   ],
   competitions: [
     { city: 'Buenos Aires', year: 2026, event: 'Ekoparty', results: [
-      ['Cloud Space CTF', 1], ['Kulkan CTF', 1], ['XSec.sh Code Review', 1], ['XSec.sh Privilege Escalation', 1],
+      ['MalwareSpace CTF', 1], ['Cloud Space CTF', 1], ['Kulkan CTF', 1], ['XSec.sh Code Review', 1], ['XSec.sh Privilege Escalation', 1],
     ] },
     { city: 'La Paz', year: 2025, event: 'CITC', results: [['CITC CTF', 2]] },
     { city: 'Buenos Aires', year: 2025, event: 'Ekoparty', results: [['Faraday CTF', 2], ['MalwareSpace CTF', 3]] },
-    { city: 'Ciudad de México', year: 2025, event: 'HackMex', results: [['HackMex CTF', 4]] },
+    { city: 'Ciudad de México', year: 2026, event: 'HackMex', results: [['Clasificatorio', 1]] },
+    { city: 'Ciudad de México', year: 2025, event: 'HackMex', results: [['Clasificatorio', 2], ['Presencial', 3]] },
     { city: null, year: 2026, event: 'Online', results: [
-      ['OffSec The Gauntlet — Arctic Howl', 1], ['HTB GCSB — Project Nightfall', 1], ['HTB Cyber Apocalypse — The Salt Crown', 3],
+      ['OffSec The Gauntlet — Arctic Howl', 1], ['HTB GSCB (Global CyberSecurity Benchmark) — Project Nightfall', 1], ['HTB Cyber Apocalypse — The Salt Crown', 3],
     ] },
   ],
 } as const;
