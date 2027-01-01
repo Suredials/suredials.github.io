@@ -28,16 +28,17 @@ import { profile } from '../data/profile';
     <main>
       <div id="inicio" class="hero scene">
         <script is:inline>
-          const scene = document.currentScript.parentElement;
-          scene.classList.add('preparing');
-          const reveal = () => scene.classList.remove('preparing');
-          const fallback = setTimeout(reveal, 3000);
-          document.addEventListener('DOMContentLoaded', async () => {
-            const layers = Array.from(scene.querySelectorAll('img'));
-            await Promise.allSettled(layers.map(image => image.decode()));
-            clearTimeout(fallback);
-            reveal();
-          }, { once: true });
+          const heroScene = document.currentScript.parentElement;
+          heroScene.classList.add('loading-cat', 'loading-sky');
+          document.addEventListener('DOMContentLoaded', () => {
+            const show = (part, selector) => {
+              const images = [...heroScene.querySelectorAll(selector)];
+              Promise.allSettled(images.map(img => img.decode())).then(() =>
+                heroScene.classList.remove('loading-' + part));
+            };
+            show('cat', '.cat img');
+            show('sky', document.documentElement.dataset.theme === 'light' ? '.day img' : '.night img');
+          }, {once:true});
         </script>
         <HeroLandscape />
         <HeroCat />
@@ -85,13 +86,6 @@ import { profile } from '../data/profile';
           hero.classList.toggle("offscreen", entry.intersectionRatio < .001);
         }, { threshold: .001 });
         observer.observe(hero);
-      }
-      const about = document.querySelector('#sobre-mi');
-      if (about && 'IntersectionObserver' in window) {
-        const reveal = new IntersectionObserver(([entry]) => {
-          about.classList.toggle('waiting', !entry.isIntersecting);
-        }, { rootMargin: '0px 0px -80px 0px' });
-        reveal.observe(about);
       }
     </script>
   </body>

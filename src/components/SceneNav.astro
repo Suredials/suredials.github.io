@@ -3,7 +3,7 @@ import { scenes } from '../data/scenes';
 ---
 <nav aria-label="Principal">
   <details>
-    <summary>Menú ☰</summary>
+    <summary>Menú <i aria-hidden="true"></i></summary>
   </details>
   <div>{Object.entries(scenes).map(([id,name])=><a href={'#'+id}>{name}</a>)}</div>
   <button hidden type="button" aria-label="Tema claro" aria-pressed="false">
@@ -18,7 +18,11 @@ import { scenes } from '../data/scenes';
   button { pointer-events:auto; width:44px; height:44px; cursor:pointer; border-radius:50%; }
   button svg { margin:auto; }
   button:hover { color:var(--accent); }
-  button[aria-pressed=true] .sun, button[aria-pressed=false] .moon { display:none; }
+  button[aria-pressed=true] .sun, button[aria-pressed=false] .moon { opacity:0; transform:rotate(-45deg) scale(.65); }
+  button svg > * { transform-origin:center; }
+  @media(prefers-reduced-motion:no-preference) {
+    button svg > * {transition:opacity .35s,transform .45s;}
+  }
   nav {
     position: fixed;
     inset: 0 0 auto;
@@ -65,9 +69,21 @@ import { scenes } from '../data/scenes';
   @media(max-width:900px) {
     nav { padding-block:4px; }
     details { display:block; }
-    summary { display:grid; align-items:center; height:44px; cursor:pointer; }
-    nav > div { position:absolute; top:100%; left:0; right:0; background:var(--background); padding:1rem; display:grid; grid-template-columns:1fr 1fr; gap:.5rem; }
-    details:not([open]) + div {display:none;}
+    summary { display:flex; gap:10px; align-items:center; height:44px; cursor:pointer; }
+    summary::-webkit-details-marker {display:none}
+    i {width:18px;display:grid;gap:5px}
+    i::before,i::after {content:"";height:2px;background:currentColor;border-radius:2px}
+    [open] i::before {transform:translateY(3.5px) rotate(45deg)}
+    [open] i::after {transform:translateY(-3.5px) rotate(-45deg)}
+    nav > div { position:absolute; top:100%; right:5vw; width:min(90vw,19rem); background:var(--background); padding:.5rem; display:grid; gap:2px; border:1px solid var(--border);border-radius:18px;box-shadow:0 14px 34px #020b2338;max-height:calc(100svh - 68px);overflow-y:auto;pointer-events:auto}
+    a {justify-items:start;padding-inline:1rem;border-radius:10px}
+    a::after {display:none}
+    a[aria-current],a:hover {background:var(--surface)}
+    details:not([open]) + div {visibility:hidden;opacity:0;transform:translateY(-8px)}
+    @media(prefers-reduced-motion:no-preference) {
+      nav > div {transition:opacity .22s,transform .25s,visibility .25s}
+      i::before,i::after {transition:transform .25s}
+    }
   }
 </style>
 
@@ -76,6 +92,11 @@ import { scenes } from '../data/scenes';
   const menu = nav?.querySelector('details');
   const compact = matchMedia('(max-width: 900px)');
   compact.addEventListener('change', () => { if (menu) menu.open = false; });
+  function dismiss(event: Event) {
+    if (menu?.open && event.target instanceof Node && !nav?.contains(event.target)) menu.open = false;
+  }
+  document.addEventListener('pointerdown', dismiss);
+  document.addEventListener('focusin', dismiss);
   nav?.addEventListener('click', event => {
     if (compact.matches && event.target instanceof HTMLAnchorElement && menu) menu.open = false;
   });
@@ -102,13 +123,9 @@ import { scenes } from '../data/scenes';
       root.classList.add('theme-changing');
       clearTimeout(themeTimer);
       themeTimer = window.setTimeout(() => root.classList.remove('theme-changing'), 650);
-      const change = () => {
-        apply(root.dataset.theme !== 'light');
-        try { localStorage.setItem('theme', root.dataset.theme!); } catch {}
-      };
-      if (document.startViewTransition && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        document.startViewTransition(change);
-      } else change();
+      if (menu) menu.open = false;
+      apply(root.dataset.theme !== 'light');
+      try { localStorage.setItem('theme', root.dataset.theme!); } catch {}
     });
   }
   const experience = document.getElementById('experiencia');

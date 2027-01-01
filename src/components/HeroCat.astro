@@ -48,13 +48,20 @@
         <stop stop-color="#fff9cb" stop-opacity=".92"/>
         <stop offset="1" stop-color="#ffcd65" stop-opacity=".25"/>
       </linearGradient>
+      <radialGradient id="amber" cx=".5" cy=".6" r=".6">
+        <stop stop-color="#fff6ad"/><stop offset=".65" stop-color="#ffbb47"/><stop offset="1" stop-color="#e87828"/>
+      </radialGradient>
     </defs>
-    <g class="butterfly day" stroke="#42232b" stroke-width="2">
-      <g class="wings" fill="#ff9837">
-        <path d="M0 1C-34-31-30 3-16 5C-25 23-4 24 0 1ZM0 1C34-31 30 3 16 5C25 23 4 24 0 1Z"/>
-        <path d="M-18-7 0 2 18-7M-12 12 0 2 12 12" fill="none"/>
+    <g class="butterfly day" stroke="#643317" stroke-width="1.4">
+      <g class="wings" fill="url(#amber)">
+        {[-1,1].map(side => <g transform={`scale(${side} 1)`}>
+          <path d="M1 2C7-15 25-25 23-12Q22-1 12 3C25 15 6 24 1 2Z"/>
+          <path d="M19-11Q9-6 1 2L12 3M1 2L11 12" stroke="#a84d21" stroke-width=".9" fill="none"/>
+          <path d="M14-12L18-15M15-8L20-11" stroke="#fff4c0" stroke-linecap="round"/>
+        </g>)}
       </g>
-      <path d="M0 12V-5L-6-12M0-5 6-12" fill="none" stroke-linecap="round"/>
+      <path d="M0-4Q1-12 6-13M0-4Q-1-12-6-13" fill="none" stroke-linecap="round"/>
+      <ellipse rx="2" ry="8" fill="#542c1d"/>
     </g>
     <g class="night" transform="rotate(38)">
       <path d="M-2-14Q-3-20-8-21M2-14Q3-20 8-21" stroke="#ffd982" stroke-width="1.4" fill="none"/>
@@ -159,12 +166,14 @@
   }
   @media (max-width: 540px) and (orientation: portrait) {
     .cat {
-      width: min(49vw, 41svh);
+      width: min(57vw, 35svh);
       right: 4%;
-      bottom: min(7%, 10vw);
+      bottom: calc(var(--lift) + 10vw);
     }
   }
   @media (prefers-reduced-motion: no-preference) {
+    .firefly { transition:filter .7s ease; }
+    .butterfly .wings {animation-duration:310ms;}
     .tail { animation: sway 5.6s ease-in-out infinite; }
     .lids { animation: blink 6.8s linear infinite; }
     .wings { animation: flutter 140ms ease-in-out infinite alternate; }

@@ -112,17 +112,6 @@ section.scene h2 {
 
 .hero.offscreen * { animation-play-state: paused !important; }
 
-.hero.preparing :is(.landscape, .cat, .intro) { opacity: 0; }
-@media (prefers-reduced-motion: no-preference) {
-  .hero :is(.landscape, .cat, .intro), #sobre-mi > * {
-    transition: opacity 550ms ease-out;
-  }
-  #sobre-mi.waiting > * { opacity: 0; }
-  #sobre-mi:not(.waiting) .bio { transition-delay: 90ms; }
-}
-
-
-
 @media (prefers-reduced-motion: no-preference) {
   @keyframes guide-down {
     0%, 45%, 100% { transform: translateY(0); }
@@ -161,7 +150,7 @@ section.scene h2 {
   grid-template-columns: 1fr 1fr;
   align-items:center;
   gap:2rem;
-  background:radial-gradient(ellipse at 75% 60%,#142c4b,transparent 55%);
+
 }
 #contacto p { color:var(--accent); margin-block:1rem; }
 #contacto small, footer { font:400 1rem/1.6 'DM Sans Variable',sans-serif; color:var(--text-secondary); }
@@ -173,20 +162,20 @@ footer { position:absolute; bottom:2rem; inset-inline:6%; text-align:center; }
 
 :root[data-theme=light] {
   color-scheme:light;
-  --background:#e0f3ff;
+  --background:#e6f5fc;
   --background-secondary:#f6fbff;
   --surface:#fff;
-  --text:#102747;
-  --text-secondary:#304862;
-  --accent:#05665f;
+  --text:#18294d;
+  --text-secondary:#364866;
+  --accent:#135676;
   --border:#a1c4d4;
 }
 .day { opacity:0; }
 [data-theme=light] .day { opacity:1; }
 [data-theme=light] :is(.night,.stars,.face-glow,.sleep img:first-child) { opacity:0; }
-[data-theme=light] .scroll-cue { background:#fff; color:#102747; border-color:#102747; box-shadow:0 3px #102747; }
+[data-theme=light] .scroll-cue { background:#fff; color:#18294d; border-color:#18294d; box-shadow:0 3px #18294d; }
 [data-theme=light] .scroll-cue:hover {background:var(--primary);}
-[data-theme=light] #contacto {background:radial-gradient(ellipse at 75% 60%,#fff9d6,transparent 60%);}
+
 [data-theme=light] #proyectos svg {stroke:var(--accent);}
 .sleep {position:relative;}
 .sleep .day {position:absolute;inset:0;}
@@ -212,7 +201,7 @@ footer { position:absolute; bottom:2rem; inset-inline:6%; text-align:center; }
 }
 @media(prefers-reduced-motion:no-preference) {
   .day,.night,.stars,.sleep img,.face-glow {transition:opacity .75s ease;}
-  body,.scene,.cue-bar,.scene li,.scene p,.scene small,summary {transition:background-color .45s ease,color .45s ease,border-color .45s ease;}
+  body,.scene,.cue-bar,.scene li,.scene p,.scene small,summary,.intro span,nav {transition:background-color .7s ease,color .7s ease,border-color .7s ease;}
   .scene.current .scroll-cue svg {animation:guide-down 4.8s ease-in-out infinite;}
   .scene.current.idle .scroll-cue svg {animation:reminder 4s ease-in-out infinite;}
   @keyframes reminder {
@@ -229,16 +218,33 @@ footer { position:absolute; bottom:2rem; inset-inline:6%; text-align:center; }
   .hero h1 {font-size:min(9vw,16svh);}
   :root {--cue-offset:14px;}
 }
+
+[data-theme=light] .intro {color:#1e315b}
+[data-theme=light] .intro :is(span,p:first-of-type) {color:#963f29}
 @media (prefers-reduced-motion:no-preference) {
-  ::view-transition-group(root) {animation-duration:.55s;}
-  .hero .body,.hero .tail {transition:opacity .4s;}
+  .intro {transition:color .7s ease}
+  .intro > * {animation:arrive .65s cubic-bezier(.2,.7,.3,1) backwards}
+  .intro p:first-of-type {animation-delay:90ms}
+  .intro p:last-child {animation-delay:160ms}
+  .hero :is(.cat,.landscape) {transition:opacity .65s ease-out}
+  .loading-cat .cat,.loading-sky .landscape {opacity:0}
+  @keyframes arrive {from {opacity:0;transform:translateY(9px)}}
+
 }
 
-/* Kernel queda por debajo de las luces del cielo incluso en el pelaje blanco. */
-.laptop { filter: brightness(.81) saturate(.9); }
-.sleep img { filter: brightness(.76) saturate(.88); }
-[data-theme=light] .laptop { filter: brightness(.93) saturate(.96); }
-[data-theme=light] .sleep img { filter: brightness(.91) saturate(.94); }
-@media (prefers-reduced-motion:no-preference) {
-  .laptop, .sleep img { transition: opacity .75s ease, filter .65s ease; }
+/* El pie de cada escena queda fuera de la zona de lectura táctil. */
+@media (max-width:900px), (pointer:coarse) {
+  .scene-page {scroll-snap-type:none}
+  .scene {min-height:100svh;scroll-snap-align:none;scroll-snap-stop:normal}
+  .cue-track {inset:auto 0 0}
+  .cue-track .cue-bar {position:static}
+  section.scene, #sobre-mi {align-content:start;padding-top:clamp(76px,9svh,96px)}
+  section.scene {padding-bottom:calc(var(--cue-offset) + 84px)}
+  #contacto, #proyectos {align-content:center}
+}
+@media(max-width:540px) and (orientation:portrait) {
+  .hero {--lift:clamp(40px,8svh,90px);padding-bottom:0}
+  .hero .intro {padding-top:max(60px,min(21svh,45vw))}
+  .hero h1 {font-size:15vw}
+  .laptop {width:min(59vw,260px)}
 }
