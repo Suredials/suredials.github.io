@@ -165,10 +165,14 @@ import { scenes } from '../data/scenes';
   resetReminder();
   markCurrent();
   experience?.addEventListener('scroll', resetReminder, { passive:true });
-  // Un enlace explícito a Experiencia siempre abre el inicio de la lista.
-  document.querySelectorAll('a[href="#experiencia"]').forEach(link => {
-    link.addEventListener('click', () => {
-      if (experience) experience.scrollTop = 0;
+  // Solo la acción predeterminada del enlace inicia un desplazamiento suave.
+  document.querySelectorAll<HTMLAnchorElement>('nav a, .scroll-cue').forEach(link => {
+    link.addEventListener('click', event => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      if (experience && link.hash === '#experiencia') experience.scrollTop = 0;
+      const root = document.documentElement;
+      root.classList.add('follow-link');
+      requestAnimationFrame(() => root.classList.remove('follow-link'));
     });
   });
   window.addEventListener('scroll', markCurrent, { passive: true });

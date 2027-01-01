@@ -25,7 +25,7 @@ body {
 
 .scene {
   min-height: 100vh;
-  min-height: 100dvh;
+  min-height: 100svh;
   scroll-snap-align: start;
   scroll-snap-stop: always;
 }
@@ -80,8 +80,8 @@ h1 { font-size: min(8.3vw, 9rem); line-height: 1.1; letter-spacing: -.045em; fon
   outline-offset: 5px;
 }
 @media (prefers-reduced-motion: no-preference) {
+  .scene-page.follow-link {scroll-behavior:smooth}
   .scene-page {
-    scroll-behavior: smooth;
     scroll-snap-type: y mandatory;
   }
 }
@@ -240,7 +240,7 @@ footer { position:absolute; bottom:2rem; inset-inline:6%; text-align:center; }
 
 /* El pie de cada escena queda fuera de la zona de lectura táctil. */
 @media (max-width:900px), (pointer:coarse) {
-  .scene {min-height:100dvh}
+  #contacto {min-height:100dvh}
   section.scene, #sobre-mi {align-content:start;padding-top:clamp(76px,9svh,96px)}
   section.scene {padding-bottom:calc(var(--cue-offset) + 84px)}
   #contacto {align-content:center}
@@ -257,7 +257,7 @@ footer { position:absolute; bottom:2rem; inset-inline:6%; text-align:center; }
 @media(prefers-reduced-motion:no-preference) {
   #experiencia {
     display:block;
-    height:100dvh;
+    height:100svh;
     padding:0;
     overflow-y:auto;
     scrollbar-width:none;
