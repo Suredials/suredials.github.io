@@ -77,6 +77,17 @@ const stars = [
   @media (max-width: 960px), (orientation: portrait) {
     .landscape::after { height: min(15%, 14vw); }
   }
+  /* Compensar las posiciones pintadas del sol respecto a la base del lago. */
+  picture.day img {
+    transform-origin: left bottom;
+    transform: scale(1.007, 1.057);
+  }
+  @media (max-width: 960px), (orientation: portrait) {
+    picture.day img { transform: scale(1.002, 1.026); }
+  }
+  @media (max-width: 540px) and (orientation: portrait) {
+    picture.day img { transform: scale(1.004, 1.002); }
+  }
   .stars {
     position: absolute;
     inset: 0 0 40%;

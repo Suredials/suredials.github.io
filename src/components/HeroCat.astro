@@ -101,6 +101,9 @@
     position: relative;
     width: 100%;
   }
+  @media (prefers-reduced-motion: no-preference) {
+    :global(.theme-changing) .body, :global(.theme-changing) .tail { transition: filter .55s ease; }
+  }
   .body, .tail {
     filter: brightness(var(--exposure, .80));
   }
@@ -137,7 +140,7 @@
   }
   .wings { transform-box: fill-box; transform-origin: center bottom; }
   :global([data-theme=light]) .firefly { filter: drop-shadow(0 2px 2px #45251633); }
-  :global([data-theme=light]) .body, :global([data-theme=light]) .tail { filter:brightness(1); }
+  :global([data-theme=light]) .body, :global([data-theme=light]) .tail { filter: brightness(.94) saturate(.94); }
   .firefly {
     position: absolute;
     width: clamp(32px, 11%, 76px);

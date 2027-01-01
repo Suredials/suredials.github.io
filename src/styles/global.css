@@ -233,3 +233,12 @@ footer { position:absolute; bottom:2rem; inset-inline:6%; text-align:center; }
   ::view-transition-group(root) {animation-duration:.55s;}
   .hero .body,.hero .tail {transition:opacity .4s;}
 }
+
+/* Kernel queda por debajo de las luces del cielo incluso en el pelaje blanco. */
+.laptop { filter: brightness(.81) saturate(.9); }
+.sleep img { filter: brightness(.76) saturate(.88); }
+[data-theme=light] .laptop { filter: brightness(.93) saturate(.96); }
+[data-theme=light] .sleep img { filter: brightness(.91) saturate(.94); }
+@media (prefers-reduced-motion:no-preference) {
+  .laptop, .sleep img { transition: opacity .75s ease, filter .65s ease; }
+}
