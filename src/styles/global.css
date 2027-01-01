@@ -3,8 +3,13 @@
 :root {
   --background: #081632;
   --background-secondary: #0D1D3B;
-  --blog-bg:color-mix(in srgb,var(--background) 84%,#387587);
-  --contact-bg:color-mix(in srgb,var(--background) 82%,#5a4581);
+  --about-bg:#09162e;
+  --study-bg:#0a162b;
+  --work-bg:#091529;
+  --map-bg:#081426;
+  --projects-bg:#081222;
+  --blog-bg:#070f1e;
+  --contact-bg:#050c19;
   --surface: #132849;
   --cue-offset: max(clamp(36px, 6svh, 80px), env(safe-area-inset-bottom));
   --primary: #FFD34E;
@@ -166,12 +171,17 @@ footer { position:absolute; bottom:2rem; inset-inline:6%; text-align:center; }
   color-scheme:light;
   --background:#97d5ff;
   --background-secondary:#a6ddff;
-  --blog-bg:#8ecdef;
-  --contact-bg:#b1e4fa;
+  --about-bg:#94d2fa;
+  --study-bg:#8dcef5;
+  --work-bg:#88c9f0;
+  --map-bg:#82c4ed;
+  --projects-bg:#80bde9;
+  --blog-bg:#7eb6e3;
+  --contact-bg:#7cafe0;
+  --text-secondary:#142f4d;
+  --accent:#123e65;
   --surface:#b5e5ff;
   --text:#122d50;
-  --text-secondary:#203c59;
-  --accent:#174a78;
   --border:#639fbe;
 }
 .day { opacity:0; }
@@ -210,7 +220,7 @@ footer { position:absolute; bottom:2rem; inset-inline:6%; text-align:center; }
 }
 @media(prefers-reduced-motion:no-preference) {
   .day,.night,.stars,.face-glow {transition:opacity .42s ease-out;}
-  body,.scene,.cue-bar,.scene li,.scene p,.scene small,summary,.intro span,nav {transition:background-color .32s ease-out,color .32s ease-out,border-color .32s ease-out;}
+  body,.scene,.cue-bar,.scene li,.scene p,.scene small,summary,.intro span,nav {transition:background-color .4s ease-in-out,color .28s ease-out,border-color .4s ease-in-out;}
   .scene.current .scroll-cue svg {animation:guide-down 4.8s ease-in-out infinite;}
   .scene.current.idle .scroll-cue svg {animation:reminder 4s ease-in-out infinite;}
   @keyframes reminder {
@@ -233,8 +243,8 @@ footer { position:absolute; bottom:2rem; inset-inline:6%; text-align:center; }
 @media (prefers-reduced-motion:no-preference) {
   .intro {transition:color .32s ease-out}
   .intro > * {animation:arrive .38s cubic-bezier(.22,.8,.3,1) backwards}
-  .intro p:first-of-type {animation-delay:45ms}
-  .intro p:last-child {animation-delay:85ms}
+  .intro p:first-of-type {animation-delay:65ms}
+  .intro p:last-child {animation-delay:120ms}
   .intro p {transition:color .32s ease-out}
   .hero :is(.cat,.landscape) {transition:opacity .42s ease-out}
   .loading-cat .cat,.loading-sky .landscape {opacity:0}
@@ -272,7 +282,7 @@ footer { position:absolute; bottom:2rem; inset-inline:6%; text-align:center; }
   #sobre-mi p {font-size:clamp(1rem,3.9vw,1.05rem);line-height:1.46;margin-top:.75rem}
 }
 
-#formacion, #formacion .cue-bar {background:color-mix(in srgb,var(--surface) 42%,var(--background))}
+
 @media(prefers-reduced-motion:no-preference) {
   #experiencia {
     display:block;
@@ -302,9 +312,15 @@ footer { position:absolute; bottom:2rem; inset-inline:6%; text-align:center; }
   .laptop {width:min(68vw,34svh);margin-block:1.15rem 0}
   .education li {font-size:.94rem;padding:.63rem 0}
 }
-html:has(#formacion.current) nav {background-color:color-mix(in srgb,var(--surface) 42%,var(--background))}
+#sobre-mi, nav[data-scene="sobre-mi"] {background-color:var(--about-bg)}
+#formacion, nav[data-scene="formacion"] {background-color:var(--study-bg)}
+#experiencia, nav[data-scene="experiencia"] {background-color:var(--work-bg)}
+#competiciones, nav[data-scene="competiciones"] {background-color:var(--map-bg)}
+#proyectos, nav[data-scene="proyectos"] {background-color:var(--projects-bg)}
+#blog, nav[data-scene="blog"] {background-color:var(--blog-bg)}
+#contacto, nav[data-scene="contacto"] {background-color:var(--contact-bg)}
 
-#competiciones {background-color:var(--background)}
-#proyectos, html:has(#proyectos.current) nav {background-color:var(--background-secondary)}
-#blog, html:has(#blog.current) nav {background-color:var(--blog-bg)}
-#contacto, html:has(#contacto.current) nav {background-color:var(--contact-bg)}
+@media(prefers-reduced-motion:no-preference) {
+  .hero .cue-track {animation:arrive .36s ease-out .55s backwards}
+  .scene :is(.dates,.education span,article svg) {transition:color .32s,background-color .4s,stroke .4s}
+}

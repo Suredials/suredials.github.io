@@ -17,6 +17,9 @@ import { profile } from '../data/profile';
 <html lang="es" class="scene-page">
   <head>
     <meta charset="utf-8" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/kernel-icon.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="preload" href={outfit} as="font" type="font/woff2" crossorigin="anonymous" />
     <meta name="viewport" content="width=device-width" />
     <script is:inline>
@@ -42,7 +45,8 @@ import { profile } from '../data/profile';
             };
             const sky = show('sky', document.documentElement.dataset.theme === 'light' ? '.day img' : '.night img');
             const delay = ms => new Promise(resolve => setTimeout(resolve, ms));
-            show('cat', '.cat img', Promise.race([sky.then(() => delay(100)), delay(1200)]));
+            // El título se lee de inmediato. Dar tiempo al cielo sin bloquear a Kernel.
+            show('cat', '.cat img', Promise.race([sky.then(() => delay(180)), delay(1200)]));
           }, {once:true});
         </script>
         <HeroLandscape />
@@ -99,6 +103,26 @@ import { profile } from '../data/profile';
       </section>
     </main>
     <script>
+      // Animar una vez, sin ocultar el contenido mientras se descarga el script.
+      const motion = matchMedia('(prefers-reduced-motion: reduce)');
+      if ('IntersectionObserver' in window && !motion.matches) {
+        const reveal = new IntersectionObserver(entries => {
+          for (const entry of entries) {
+            if (!entry.isIntersecting) continue;
+            reveal.unobserve(entry.target);
+            if (motion.matches) continue;
+            const items = entry.target.querySelectorAll(
+              ':scope > :not(.cue-track,.experience-content,footer), :scope > .experience-content > :not(.cue-track)'
+            );
+            items.forEach((item, i) => {
+              item.animate([{opacity:.25,translate:'0 8px'}, {opacity:1,translate:'0 0'}], {
+                duration:360, delay:Math.min(i,3)*55, easing:'cubic-bezier(.2,.75,.3,1)', fill:'backwards'
+              });
+            });
+          }
+        }, {rootMargin:'0px 0px -12% 0px'});
+        document.querySelectorAll('section.scene').forEach(section => reveal.observe(section));
+      }
       const hero = document.querySelector(".hero");
       if (hero && "IntersectionObserver" in window) {
         const observer = new IntersectionObserver(([entry]) => {
