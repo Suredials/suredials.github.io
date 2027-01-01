@@ -157,7 +157,7 @@ import { scenes } from '../data/scenes';
     if (experience) {
       const below = experience.getBoundingClientRect().top > 1;
       experience.classList.toggle('below-start', below);
-      if (below && experience.scrollTop > 0) experience.scrollTop = 0;
+      if (below && active?.id === 'formacion' && experience.scrollTop > 0) experience.scrollTop = 0;
     }
     if (current === active?.id) return;
     document.querySelector('.scene.current')?.classList.remove('current');
@@ -189,13 +189,9 @@ import { scenes } from '../data/scenes';
       if (!experience) return;
       clearTimeout(idleTimer);
       const remaining = experience.scrollHeight - experience.clientHeight - experience.scrollTop;
-      if (experience.scrollTop <= 1) {
-        experience.style.overscrollBehaviorY = 'auto';
-        return;
-      }
       experience.style.overscrollBehaviorY = 'contain';
       // La rueda y el trackpad pueden enviar varios impulsos después del último scroll.
-      if (remaining <= 1) {
+      if (remaining <= 1 || experience.scrollTop <= 1) {
         idleTimer = window.setTimeout(() => {
           experience.style.overscrollBehaviorY = 'auto';
         }, 240);
@@ -207,13 +203,13 @@ import { scenes } from '../data/scenes';
       const down = experience.scrollTop > previous;
       previous = experience.scrollTop;
       clearTimeout(settleTimer);
-      // Completar el primer descenso sin saltar texto de funciones desplegadas.
-      if (down && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      // Completar el primer gesto sin saltar texto de funciones desplegadas.
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
         settleTimer = window.setTimeout(() => {
           const end = experience.scrollHeight - experience.clientHeight;
           if (current === 'experiencia' && end <= experience.clientHeight &&
-              end - experience.scrollTop > 1 && !experience.querySelector('details[open]')) {
-            experience.scrollTo({top:end, behavior:'smooth'});
+              Math.abs((down ? end : 0) - experience.scrollTop) > 1 && !experience.querySelector('details[open]')) {
+            experience.scrollTo({top:down ? end : 0, behavior:'smooth'});
           }
         }, 100);
       }
@@ -234,15 +230,20 @@ import { scenes } from '../data/scenes';
   // Un lanzamiento rápido puede rebasar la parada nativa de Competiciones.
   // Limitar solo su inercia, sin cancelar el gesto ni alterar los enlaces.
   let touchLimit = Infinity;
-  main?.addEventListener('touchstart', () => {
+  let touchFloor = -Infinity;
+  window.addEventListener('touchstart', () => {
     clearTimeout(releaseTimer);
-    touchLimit = current === 'experiencia' && experience &&
-      experience.scrollHeight - experience.clientHeight - experience.scrollTop <= 1 &&
-      !matchMedia('(prefers-reduced-motion: reduce)').matches
-      ? main.scrollTop + document.getElementById('competiciones')!.getBoundingClientRect().top
-      : Infinity;
+    releaseLimit();
+    if (!main || !experience || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const start = main.scrollTop + experience.getBoundingClientRect().top;
+    if (current === 'competiciones') touchFloor = start;
+    if (current !== 'experiencia') return;
+    touchFloor = experience.scrollTop > 1 ? start :
+      main.scrollTop + document.getElementById('formacion')!.getBoundingClientRect().top;
+    touchLimit = experience.scrollHeight - experience.clientHeight - experience.scrollTop > 1
+      ? start : start + experience.offsetHeight;
   }, { passive:true });
-  const releaseLimit = () => { touchLimit = Infinity; };
+  const releaseLimit = () => { touchLimit = Infinity; touchFloor = -Infinity; };
   let releaseTimer: number;
   main?.addEventListener('scrollend', () => {
     clearTimeout(releaseTimer);
@@ -252,6 +253,7 @@ import { scenes } from '../data/scenes';
   window.addEventListener('keydown', releaseLimit);
   window.addEventListener('wheel', releaseLimit, { passive:true });
   main?.addEventListener('scroll', () => {
+    if (main.scrollTop < touchFloor - 1) main.scrollTo({top:touchFloor, behavior:"instant"});
     if (main.scrollTop > touchLimit + 1) {
       main.scrollTo({top:touchLimit, behavior:'instant'});
     }
