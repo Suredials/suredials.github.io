@@ -1,17 +1,25 @@
 @import "tailwindcss";
 
+@property --page-fill {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #081632;
+}
 :root {
+  --inicio-bg:var(--background);
+  --page-fill:var(--scene-color,var(--background));
+  background-color:var(--page-fill);
   --background: #081632;
   --background-secondary: #0D1D3B;
-  --sobre-mi-bg:#09162e;
-  --formacion-bg:#0a162b;
-  --experiencia-bg:#091529;
-  --competiciones-bg:#081426;
-  --proyectos-bg:#081222;
-  --blog-bg:#070f1e;
-  --contacto-bg:#050c19;
+  --sobre-mi-bg:#0d203d;
+  --formacion-bg:#102944;
+  --experiencia-bg:#0b1c37;
+  --competiciones-bg:#0c263e;
+  --proyectos-bg:#10213d;
+  --blog-bg:#0a2337;
+  --contacto-bg:#0c1933;
   --surface: #132849;
-  --cue-offset: max(clamp(36px, 6svh, 80px), env(safe-area-inset-bottom));
+  --cue-offset: max(clamp(46px, 7svh, 88px), env(safe-area-inset-bottom));
   --primary: #FFD34E;
   --accent: #73DACA;
   --sky: #7DCFFF;
@@ -24,8 +32,7 @@
 }
 body {
   color: var(--text);
-  --inicio-bg:var(--background);
-  background:var(--scene-color,var(--background));
+  background-color:var(--page-fill);
   font: 600 clamp(1rem, 2.2vw, 2rem)/1.4 'Outfit Variable', sans-serif;
 }
 .scene-page { scrollbar-width: none; }
@@ -44,7 +51,7 @@ body {
   padding-bottom: min(18vw, 20svh);
 }
 .intro { width: min(88%, 1280px); margin-inline: auto; }
-.intro { padding-top: max(58px, min(9vw, 15svh)); }
+.intro { padding-top: max(58px, min(8vw, 14svh)); }
 h1 { font-size: min(8.3vw, 9rem); line-height: 1.1; letter-spacing: -.045em; font-weight: 800; }
 .intro span, .intro p:first-of-type { color: var(--accent); }
 
@@ -74,14 +81,13 @@ h1 { font-size: min(8.3vw, 9rem); line-height: 1.1; letter-spacing: -.045em; fon
   height: 48px;
   border-radius: 50%;
   border: 2px solid #fff;
-  background: var(--background);
+  background-color:var(--page-fill);
   color: #fff;
   box-shadow: 0 4px 0 #b8c7de;
-  transition: background-color 200ms, color 200ms, opacity 220ms, visibility 220ms;
+  transition: color 200ms, opacity 220ms, visibility 220ms;
 }
-.scroll-cue:is(:hover, :focus-visible) {
-  background: #fff;
-  color: var(--background);
+@media(hover:hover) {
+  .scroll-cue:hover svg {transform:translateY(2px)}
 }
 .scroll-cue:focus-visible {
   outline: 3px solid var(--accent);
@@ -104,7 +110,7 @@ section.scene {
   align-content: center;
   position: relative;
   grid-template-columns: minmax(0, 1fr);
-  padding-block: clamp(76px, 9svh, 104px) clamp(108px, 15svh, 152px);
+  padding-block: clamp(70px, 8svh, 96px) clamp(120px, 16svh, 168px);
 }
 section.scene h2 {
   font-size: clamp(2rem, 4vw, 3.5rem);
@@ -171,13 +177,13 @@ footer { position:absolute; bottom:2rem; inset-inline:6%; text-align:center; }
   color-scheme:light;
   --background:#97d5ff;
   --background-secondary:#a6ddff;
-  --sobre-mi-bg:#94d2fa;
-  --formacion-bg:#8dcef5;
-  --experiencia-bg:#88c9f0;
-  --competiciones-bg:#82c4ed;
-  --proyectos-bg:#80bde9;
-  --blog-bg:#7eb6e3;
-  --contacto-bg:#7cafe0;
+  --sobre-mi-bg:#9edaff;
+  --formacion-bg:#b0e3ff;
+  --experiencia-bg:#97cff5;
+  --competiciones-bg:#9eddeb;
+  --proyectos-bg:#a9d7fc;
+  --blog-bg:#91cfea;
+  --contacto-bg:#a9d6fa;
   --text-secondary:#142f4d;
   --accent:#123e65;
   --surface:#b5e5ff;
@@ -187,8 +193,8 @@ footer { position:absolute; bottom:2rem; inset-inline:6%; text-align:center; }
 .day { opacity:0; }
 [data-theme=light] .day { opacity:1; }
 [data-theme=light] :is(.night,.stars) { opacity:0; }
-[data-theme=light] .scroll-cue { background:var(--surface); color:#122d50; border-color:#122d50; box-shadow:0 3px #122d50; }
-[data-theme=light] .scroll-cue:hover {background:var(--accent);color:var(--surface)}
+[data-theme=light] .scroll-cue { color:#122d50; border-color:#122d50; box-shadow:0 3px #122d50; }
+
 
 
 .sleep {position:relative;}
@@ -202,7 +208,7 @@ footer { position:absolute; bottom:2rem; inset-inline:6%; text-align:center; }
 #contacto {padding-bottom:calc(var(--cue-offset) + 130px);}
 #contacto .cue-bar {background:transparent;}
 .scroll-cue.return svg {rotate:180deg;}
-#sobre-mi {align-content:start; padding-top:clamp(78px,12svh,146px);}
+#sobre-mi {align-content:start; padding-top:clamp(72px,10svh,124px);}
 .laptop {width:min(65vw,310px);margin:1rem auto;}
 @media(min-width:1000px) {
   #sobre-mi {grid-template-columns: 61% 36%;column-gap:3%;}
@@ -211,7 +217,7 @@ footer { position:absolute; bottom:2rem; inset-inline:6%; text-align:center; }
   #sobre-mi p {font-size:clamp(1rem,1.22vw,1.21rem);line-height:1.55;}
 }
 @media(max-width:760px) {
-  :root {--cue-offset:max(18px,env(safe-area-inset-bottom));}
+  :root {--cue-offset:max(clamp(28px,4.5svh,42px),env(safe-area-inset-bottom));}
   #sobre-mi p {font-size:1.025rem;line-height:1.55;}
   section.scene {padding-inline:clamp(16px,5vw,24px);}
   .intro {width:90%;}
@@ -221,7 +227,7 @@ footer { position:absolute; bottom:2rem; inset-inline:6%; text-align:center; }
 @media(prefers-reduced-motion:no-preference) {
   .day,.night,.stars,.face-glow {transition:opacity .42s ease-out;}
   body {transition:color .28s ease-out}
-  .theme-changing body {transition:background-color .4s ease-in-out,color .28s ease-out}
+  :root.theme-changing {transition:--page-fill .4s ease-in-out}
   .scene,.cue-bar,.scene li,.scene p,.scene small,summary,.intro span {transition:background-color .4s ease-in-out,color .28s ease-out,border-color .4s ease-in-out;}
   .scene.current .scroll-cue svg {animation:guide-down 4.8s ease-in-out infinite;}
   .scene.current.idle .scroll-cue svg {animation:reminder 4s ease-in-out infinite;}
@@ -237,7 +243,7 @@ footer { position:absolute; bottom:2rem; inset-inline:6%; text-align:center; }
 @media (max-height:500px) and (orientation:landscape) {
   .hero .intro {padding-top:54px;font-size:clamp(.9rem,2.2vw,1.2rem);}
   .hero h1 {font-size:min(9vw,16svh);}
-  :root {--cue-offset:14px;}
+  :root {--cue-offset:20px;}
 }
 
 [data-theme=light] .intro {color:#122d50}
@@ -272,13 +278,13 @@ footer { position:absolute; bottom:2rem; inset-inline:6%; text-align:center; }
     .scene-page.follow-link main {scroll-behavior:smooth}
     main #experiencia {height:100%}
   }
-  section.scene, #sobre-mi {align-content:start;padding-top:clamp(76px,9svh,96px)}
+  section.scene, #sobre-mi {align-content:start;padding-top:clamp(62px,7.5svh,84px)}
   section.scene {padding-bottom:calc(var(--cue-offset) + 84px)}
   #contacto {align-content:center}
 }
 @media(max-width:540px) and (orientation:portrait) {
-  .hero {--lift:10.666vw;padding-bottom:0}
-  .hero .intro {padding-top:max(60px,min(21svh,45vw))}
+  .hero {--lift:14.666vw;padding-bottom:0}
+  .hero .intro {padding-top:max(60px,min(19svh,42vw))}
   .hero h1 {font-size:15vw}
   .laptop {width:min(71vw,36svh);margin-block:.75rem 0}
   #sobre-mi p {font-size:clamp(1rem,3.9vw,1.05rem);line-height:1.46;margin-top:.75rem}
@@ -294,11 +300,14 @@ footer { position:absolute; bottom:2rem; inset-inline:6%; text-align:center; }
     scrollbar-width:none;
     scroll-padding-top:72px;
   }
+  @media(max-width:900px),(pointer:coarse) {
+    main #experiencia .experience-content {padding-top:clamp(62px,7.5svh,84px)}
+  }
   #experiencia::-webkit-scrollbar {display:none}
   #experiencia .experience-content {
     position:relative;
     min-height:100%;
-    padding:clamp(76px,9svh,104px) max(6vw,(100% - 1280px)/2) calc(var(--cue-offset) + 84px);
+    padding:clamp(70px,8svh,96px) max(6vw,(100% - 1280px)/2) calc(var(--cue-offset) + 84px);
   }
   @media(max-width:760px) {
     #experiencia .experience-content {padding-inline:clamp(16px,5vw,24px)}
@@ -317,4 +326,11 @@ footer { position:absolute; bottom:2rem; inset-inline:6%; text-align:center; }
 @media(prefers-reduced-motion:no-preference) {
   .hero .cue-track {animation:arrive .36s ease-out .55s backwards}
   .scene :is(.dates,.education span,article svg) {transition:color .32s,background-color .4s,stroke .4s}
+}
+
+/* El foco de teclado se ve dentro del título, sin enmarcar todo el panel. */
+#experiencia:focus, #sobre-mi:focus {outline:none}
+:is(#experiencia,#sobre-mi):focus-visible h2 {text-decoration:underline var(--accent);text-underline-offset:.18em}
+@media(prefers-reduced-motion:no-preference) {
+  #experiencia.below-start {overflow-y:hidden}
 }

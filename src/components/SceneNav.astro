@@ -146,7 +146,17 @@ import { scenes } from '../data/scenes';
     const color = second
       ? `color-mix(in srgb, ${start} ${(first.pixels / height * 100).toFixed(2)}%, var(--${second.section.id}-bg))`
       : start;
-    document.body.style.setProperty('--scene-color', color);
+    const root = document.documentElement;
+    if (root.style.getPropertyValue('--scene-color') !== color) {
+      root.style.setProperty('--scene-color', color);
+    }
+    // Desde Formación debe entrar primero el título. Desde Competiciones
+    // conservamos el final para que el lector pueda volver sobre sus pasos.
+    if (experience) {
+      const below = experience.getBoundingClientRect().top > 1;
+      experience.classList.toggle('below-start', below);
+      if (below && experience.scrollTop > 0) experience.scrollTop = 0;
+    }
     if (current === active?.id) return;
     document.querySelector('.scene.current')?.classList.remove('current');
     active?.classList.add('current');
