@@ -27,4 +27,8 @@ import { profile } from '../data/profile';
     li { transition: transform 200ms ease, border-color 200ms ease, color 200ms ease; }
     li:not(:last-child):hover { transform: translateY(-2px); }
   }
+  @media(max-width:540px) {
+    ul {display:grid;grid-template-columns:repeat(4,1fr);gap:.5rem}
+    li {width:auto;font-size:clamp(.85rem,3.8vw,1rem)}
+  }
 </style>

@@ -1,5 +1,6 @@
 ---
 import Companion from "../components/Companion.astro";
+import outfit from '@fontsource-variable/outfit/files/outfit-latin-wght-normal.woff2?url';
 import Library from '../components/Library.astro';
 import Competitions from '../components/Competitions.astro';
 import SceneArrow from '../components/SceneArrow.astro';
@@ -17,6 +18,7 @@ import { profile } from '../data/profile';
 <html lang="es" class="scene-page">
   <head>
     <meta charset="utf-8" />
+    <link rel="preload" href={outfit} as="font" type="font/woff2" crossorigin="anonymous" />
     <meta name="viewport" content="width=device-width" />
     <script is:inline>
       try { if (localStorage.getItem('theme') === 'light') document.documentElement.dataset.theme = 'light'; } catch {}
@@ -32,16 +34,23 @@ import { profile } from '../data/profile';
           const heroScene = document.currentScript.parentElement;
           heroScene.classList.add('loading-cat', 'loading-sky');
           document.addEventListener('DOMContentLoaded', () => {
-            const show = (part, selector) => {
+            const show = async (part, selector, after) => {
               const images = [...heroScene.querySelectorAll(selector)];
-              Promise.allSettled(images.map(img => img.decode())).then(() =>
-                heroScene.classList.remove('loading-' + part));
+              await Promise.allSettled([...images.map(img => img.decode()), after]);
+              heroScene.classList.remove('loading-' + part);
             };
-            show('cat', '.cat img');
-            show('sky', document.documentElement.dataset.theme === 'light' ? '.day img' : '.night img');
+            const sky = show('sky', document.documentElement.dataset.theme === 'light' ? '.day img' : '.night img');
+            const delay = ms => new Promise(resolve => setTimeout(resolve, ms));
+            show('cat', '.cat img', Promise.race([sky.then(() => delay(100)), delay(1200)]));
           }, {once:true});
         </script>
         <HeroLandscape />
+        <script is:inline>
+          const activeSky = document.documentElement.dataset.theme === 'light' ? '.day' : '.night';
+          heroScene.querySelectorAll('picture').forEach(picture => {
+            picture.querySelector('img').fetchPriority = picture.matches(activeSky) ? 'high' : 'low';
+          });
+        </script>
         <HeroCat />
         <div class="intro">
           <h1>{profile.alias}<span>.</span></h1>
@@ -55,9 +64,13 @@ import { profile } from '../data/profile';
         <div class="bio">
           {profile.description.es.split('\n\n').map(paragraph => <p>{paragraph}</p>)}
         </div>
-        <img class="laptop" src="/images/kernel-mac.webp?v=2" width="1536" height="1024" loading="lazy" alt="Kernel frente a su portátil." />
+        <img class="laptop" src="/images/kernel-mac.webp?v=3" width="1536" height="1024" loading="lazy" alt="Kernel frente a su portátil." />
+        <SceneArrow to="formacion" />
+      </section>
+      <section class="scene" id="formacion" aria-labelledby="study-title">
+        <h2 id="study-title">Formación</h2>
         <Certifications />
-        <details class="education">
+        <details class="education" open>
           <summary>Formación académica</summary>
           <ul>{profile.education.map(([title,school,date])=><li>{title} · {school} · {date}</li>)}</ul>
         </details>

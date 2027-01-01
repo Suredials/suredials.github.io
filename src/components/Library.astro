@@ -18,14 +18,12 @@ import SceneArrow from './SceneArrow.astro';
   <SceneArrow to="contacto" />
 </section>
 <style>
-  article {max-width:48rem;width:100%;margin:auto;}
-  article { padding:2rem 0; border-block:1px solid var(--border); }
-  svg { width:72px; fill:none; stroke:var(--primary); stroke-width:3; stroke-linejoin:round; stroke-linecap:round; margin-bottom:1rem; }
+  section.scene {align-content:start}
+  article {position:relative;}
+  svg {position:absolute;right:0;top:0;width:62px; fill:none; stroke:var(--primary); stroke-width:3; stroke-linejoin:round; stroke-linecap:round; margin-bottom:1rem; }
   #blog svg { stroke:var(--accent); }
   p { font:400 1.125rem/1.6 'DM Sans Variable',sans-serif; color:var(--text-secondary); margin-top:.75rem; }
   @media(max-width:700px) {
-
-    article {padding:1.25rem 0;border-bottom:0;}
     svg {width:48px;}
   }
 </style>

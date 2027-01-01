@@ -17,8 +17,8 @@ import Companion from './Companion.astro';
       </filter>
     </defs>
   </svg>
-  <img class="tail" src="/images/gato-cola.webp" width="1086" height="1448" alt="" />
-  <img class="body" src="/images/gato-cuerpo.webp" width="1254" height="1254"
+  <img fetchpriority="high" class="tail" src="/images/gato-cola.webp" width="1086" height="1448" alt="" />
+  <img fetchpriority="high" class="body" src="/images/gato-cuerpo.webp" width="1254" height="1254"
     alt="" />
   <svg class="eyes" viewBox="0 0 1254 1254" aria-hidden="true">
     <defs>
@@ -209,11 +209,16 @@ import Companion from './Companion.astro';
       const x = orbitX + (.137 - orbitX) * visit - .19 * visit * (1 - visit);
       const y = orbitY + (.215 - orbitY) * visit;
       fly.style.transform = `translate(${x * size}px, ${y * size}px) rotate(${12 * Math.cos(phase)}deg)`;
-      // Usar el centro de cada abertura en el mismo espacio que el abdomen luminoso.
+      // Rotar el centro visual entre las alas y el abdomen en el mismo plano que el SVG.
+      const angle = 12 * Math.cos(phase) * Math.PI / 180;
+      const scale = Math.min(92, Math.max(42, size * .15)) / Math.max(size, 1) * 1254;
+      const night = document.documentElement.dataset.theme !== 'light';
+      const targetX = x * 1254 + (night ? scale * (.08 * Math.cos(angle) + .10 * Math.sin(angle)) : 0);
+      const targetY = y * 1254 + (night ? scale * (.08 * Math.sin(angle) - .10 * Math.cos(angle)) : 0);
       eyes.forEach((eye, i) => {
-        const [cx, cy, travel] = i === 0 ? [378, 233, 11] : [509, 284, 15];
-        const dx = x * 1254 - cx;
-        const dy = y * 1254 - cy;
+        const [cx, cy, travel] = i === 0 ? [378, 233, 13] : [509, 284, 17];
+        const dx = targetX - cx;
+        const dy = targetY - cy;
         const factor = travel / Math.hypot(dx, dy);
         eye.setAttribute('transform', `translate(${dx * factor} ${dy * factor})`);
       });
@@ -263,6 +268,9 @@ import Companion from './Companion.astro';
       else invite?.removeAttribute('aria-pressed');
       sync();
     }
+    new MutationObserver(() => {
+      if (reduced.matches) draw(0);
+    }).observe(document.documentElement, {attributes:true,attributeFilter:['data-theme']});
     resetVisit();
     reduced.addEventListener('change', resetVisit);
     document.addEventListener('visibilitychange', sync);

@@ -26,13 +26,13 @@ const stars = [
       sizes="100vw"
       srcset="/images/lago.webp 1837w, /images/lago-2560.webp 2560w, /images/lago-3840.webp 3840w"
       alt=""
-      fetchpriority="high"
+      fetchpriority="auto"
     />
   </picture>
   <picture class:list={["day",{ground}]}>
     <source media="(max-width: 540px) and (orientation: portrait)" srcset="/images/dia-movil.webp" />
     <source media="(max-width: 960px), (orientation: portrait)" srcset="/images/dia-tablet.webp" />
-    <img src="/images/dia.webp" alt="" />
+    <img fetchpriority="auto" src="/images/dia.webp" alt="" />
   </picture>
   </>)}
   <div class="stars">
