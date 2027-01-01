@@ -17,7 +17,7 @@ import { scenes } from '../data/scenes';
 <style>
   button { pointer-events:auto; width:44px; height:44px; cursor:pointer; border-radius:50%; }
   button svg { margin:auto; }
-  button:hover { color:var(--accent); }
+  button:hover { color:var(--selection); }
   button[aria-pressed=true] .sun, button[aria-pressed=false] .moon { opacity:0; transform:rotate(-45deg) scale(.65); }
   button svg > * { transform-origin:center; }
   @media(prefers-reduced-motion:no-preference) {
@@ -53,13 +53,14 @@ import { scenes } from '../data/scenes';
     opacity: 0;
     transform: scaleX(.5);
   }
-  a[aria-current], a:hover { color: var(--accent); }
+  a {color:var(--text-secondary)}
+  a[aria-current], a:hover { color:var(--text); }
   a[aria-current]::after, a:hover::after { opacity: 1; transform: scaleX(1); }
   @media (prefers-reduced-motion: no-preference) {
     a { transition: color 180ms ease; }
     a::after { transition: opacity 180ms ease, transform 200ms ease; }
   }
-  a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  a:focus-visible { outline: 2px solid var(--selection); outline-offset: 3px; }
   details { display:none; pointer-events:auto; }
   nav > div { display:flex; gap:clamp(1rem, 2vw, 2rem); }
   summary { display:none; }
@@ -77,6 +78,7 @@ import { scenes } from '../data/scenes';
     a {justify-items:start;padding-inline:1rem;border-radius:10px}
     a::after {display:none}
     a[aria-current],a:hover {background:var(--surface)}
+    a[aria-current] {font-weight:800}
     details:not([open]) + div {visibility:hidden;opacity:0;transform:translateY(-8px)}
     @media(prefers-reduced-motion:no-preference) {
       nav > div {transition:opacity .22s,transform .25s,visibility .25s}
@@ -177,7 +179,33 @@ import { scenes } from '../data/scenes';
   }
   resetReminder();
   markCurrent();
-  experience?.addEventListener('scroll', resetReminder, { passive:true });
+  if (experience) {
+    // Mantener la inercia en la lista hasta que termine el gesto. En los
+    // extremos, el gesto siguiente puede pasar a la escena contigua.
+    let idleTimer: number;
+    function updateBoundary() {
+      if (!experience) return;
+      clearTimeout(idleTimer);
+      const remaining = experience.scrollHeight - experience.clientHeight - experience.scrollTop;
+      if (experience.scrollTop <= 1) {
+        experience.style.overscrollBehaviorY = 'auto';
+        return;
+      }
+      experience.style.overscrollBehaviorY = 'contain';
+      // La rueda y el trackpad pueden enviar varios impulsos después del último scroll.
+      if (remaining <= 1) {
+        idleTimer = window.setTimeout(() => {
+          experience.style.overscrollBehaviorY = 'auto';
+        }, 240);
+      }
+    }
+    experience.addEventListener('scroll', () => {
+      resetReminder();
+      updateBoundary();
+    }, { passive:true });
+    const content = experience.querySelector('.experience-content');
+    if (content) new ResizeObserver(updateBoundary).observe(content);
+  }
   // Solo la acción predeterminada del enlace inicia un desplazamiento suave.
   document.querySelectorAll<HTMLAnchorElement>('nav a, .scroll-cue').forEach(link => {
     link.addEventListener('click', event => {
