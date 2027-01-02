@@ -1,0 +1,135 @@
+---
+const en = Astro.url.pathname.startsWith('/en');
+import outfit from '@fontsource-variable/outfit/files/outfit-latin-wght-normal.woff2?url';
+import Library from './Library.astro';
+import Competitions from './Competitions.astro';
+import SocialLinks from './SocialLinks.astro';
+import KernelScene from './KernelScene.astro';
+import SceneArrow from './SceneArrow.astro';
+import Certifications from './Certifications.astro';
+import SceneNav from './SceneNav.astro';
+import Experience from './Experience.astro';
+import HeroCat from './HeroCat.astro';
+import HeroLandscape from './HeroLandscape.astro';
+import '@fontsource-variable/outfit';
+import '@fontsource-variable/dm-sans';
+import '../styles/global.css';
+import { profile } from '../data/profile';
+---
+<!doctype html>
+<html lang={en ? 'en' : 'es'} class="scene-page">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/kernel-icon.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="preload" href={outfit} as="font" type="font/woff2" crossorigin="anonymous" />
+    <meta name="viewport" content="width=device-width" />
+    <script is:inline>
+      try { if (localStorage.getItem('theme') === 'light') document.documentElement.dataset.theme = 'light'; } catch {}
+    </script>
+    <title>{profile.alias}, {profile.title}</title>
+    <meta name="description" content={profile.description[en ? 'en' : 'es']} />
+  </head>
+  <body>
+    <SceneNav />
+    <main>
+      <div id="inicio" class="hero scene">
+        <script is:inline>
+          const heroScene = document.currentScript.parentElement;
+          heroScene.classList.add('loading-cat', 'loading-sky');
+          document.addEventListener('DOMContentLoaded', () => {
+            const show = async (part, selector, after) => {
+              const images = [...heroScene.querySelectorAll(selector)];
+              await Promise.allSettled([...images.map(img => img.decode()), after]);
+              // Aplicar el primer encuadre y la mirada antes del fundido.
+              await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+              heroScene.classList.remove('loading-' + part);
+            };
+            const sky = show('sky', document.documentElement.dataset.theme === 'light' ? '.day img' : '.night img');
+            const delay = ms => new Promise(resolve => setTimeout(resolve, ms));
+            // El título se lee de inmediato. Dar tiempo al cielo sin bloquear a Kernel.
+            show('cat', '.cat img', Promise.race([sky.then(() => delay(180)), delay(1200)]));
+          }, {once:true});
+        </script>
+        <HeroLandscape />
+        <script is:inline>
+          const activeSky = document.documentElement.dataset.theme === 'light' ? '.day' : '.night';
+          heroScene.querySelectorAll('picture').forEach(picture => {
+            picture.querySelector('img').fetchPriority = picture.matches(activeSky) ? 'high' : 'low';
+          });
+        </script>
+        <HeroCat />
+        <div class="intro">
+          <h1>{profile.alias}<span>.</span></h1>
+          <p>{profile.name}</p>
+          <p>{profile.title}</p>
+        </div>
+        <SceneArrow to="sobre-mi" />
+      </div>
+      <section class="scene" id="sobre-mi" tabindex="-1" aria-labelledby="about-title">
+        <h2 id="about-title">{en ? 'About me' : 'Sobre mí'}</h2>
+        <div class="bio">
+          {profile.description[en ? 'en' : 'es'].split('\n\n').map(paragraph => <p>{paragraph}</p>)}
+        </div>
+        <KernelScene pose="laptop" />
+      </section>
+      <section class="scene" id="formacion" aria-labelledby="study-title">
+        <h2 id="study-title">{en ? 'Education' : 'Formación'}</h2>
+        <Certifications />
+        <div class="education">
+          <h3>{en ? 'Academic background' : 'Formación académica'}</h3>
+          <ul>{profile.education.map(([title,school,date],i)=>(
+            <li>
+              <div><strong>{en ? ['Master’s in Cybersecurity and Cyber Defense','Systems Engineering','Postgraduate Studies in Ethical Hacking and Cybersecurity'][i] : title}</strong><small>{school}</small></div>
+              <span>{en && date === 'En curso' ? 'In progress' : date}</span>
+            </li>
+          ))}</ul>
+        </div>
+        <KernelScene pose="study" />
+      </section>
+      <Experience />
+      <Competitions />
+      <Library />
+      <section class="scene" id="contacto" aria-labelledby="contact-title">
+        <div>
+          <h2 id="contact-title">{en ? 'Contact' : 'Contacto'}</h2>
+          <p>{en ? 'Thanks for stopping by!' : 'Gracias por llegar hasta aquí.'}</p>
+          <SocialLinks />
+        </div>
+        <KernelScene pose="sleep" />
+        <SceneArrow to="inicio" />
+        <footer>© {new Date().getFullYear()} {profile.name}</footer>
+      </section>
+    </main>
+    <script>
+      // Animar una vez, sin ocultar el contenido mientras se descarga el script.
+      const motion = matchMedia('(prefers-reduced-motion: reduce)');
+      if ('IntersectionObserver' in window && !motion.matches) {
+        const reveal = new IntersectionObserver(entries => {
+          for (const entry of entries) {
+            if (!entry.isIntersecting) continue;
+            reveal.unobserve(entry.target);
+            if (motion.matches) continue;
+            const items = entry.target.querySelectorAll(
+              ':scope > :not(.cue-track,footer)'
+            );
+            items.forEach((item, i) => {
+              item.animate([{opacity:.25,translate:'0 8px'}, {opacity:1,translate:'0 0'}], {
+                duration:360, delay:Math.min(i,3)*55, easing:'cubic-bezier(.2,.75,.3,1)', fill:'backwards'
+              });
+            });
+          }
+        }, {rootMargin:'0px 0px -12% 0px'});
+        document.querySelectorAll('section.scene:not(#experiencia)').forEach(section => reveal.observe(section));
+      }
+      const hero = document.querySelector(".hero");
+      if (hero && "IntersectionObserver" in window) {
+        const observer = new IntersectionObserver(([entry]) => {
+          hero.classList.toggle("offscreen", entry.intersectionRatio < .001);
+        }, { threshold: .001 });
+        observer.observe(hero);
+      }
+    </script>
+  </body>
+</html>

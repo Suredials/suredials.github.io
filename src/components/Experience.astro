@@ -1,18 +1,20 @@
 ---
-import { profile } from '../data/profile';
+const en = Astro.url.pathname.startsWith('/en');
+import { profile, englishJobs } from '../data/profile';
+const jobs = profile.experience.map((job,i) => en ? {...job,...englishJobs[i]} : job);
 const companies = [...new Set(profile.experience.map(job => job.company))];
-const date = (month: string) => new Intl.DateTimeFormat('es', {
+const date = (month: string) => new Intl.DateTimeFormat(en ? 'en' : 'es', {
   month: 'short', year: 'numeric', timeZone: 'UTC',
 }).format(new Date(month + '-01'));
 ---
 <section id="experiencia" class="scene" tabindex="0" aria-labelledby="experience-title">
   <div class="experience-content">
-    <h2 id="experience-title">Experiencia</h2>
+    <h2 id="experience-title">{en ? 'Experience' : 'Experiencia'}</h2>
     <ol>
       {companies.map(company => (
         <li>
           <h3>{company}</h3>
-          {profile.experience.filter(job => job.company === company).map(job => (
+          {jobs.filter(job => job.company === company).map(job => (
             <div class="position">
               <div>
                 <p>{job.role}</p>
@@ -21,11 +23,11 @@ const date = (month: string) => new Intl.DateTimeFormat('es', {
               <p class="dates">
                 <time datetime={job.start}>{date(job.start)}</time>
                 <span>—</span>
-                {job.end ? <time datetime={job.end}>{date(job.end)}</time> : <span>Actualidad</span>}
+                {job.end ? <time datetime={job.end}>{date(job.end)}</time> : <span>{en ? 'Present' : 'Actualidad'}</span>}
               </p>
               {job.duties.length > 0 && (
                 <details>
-                  <summary>Ver funciones<span class="sr-only"> en {company}, {date(job.start)}</span></summary>
+                  <summary>{en ? 'View duties' : 'Ver funciones'}<span class="sr-only">{en ? ' at ' : ' en '}{company}, {date(job.start)}</span></summary>
                   <ul>{job.duties.map(duty => <li>{duty}</li>)}</ul>
                 </details>
               )}

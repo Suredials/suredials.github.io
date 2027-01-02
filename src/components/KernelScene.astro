@@ -1,5 +1,11 @@
 ---
-const poses = {
+const en = Astro.url.pathname.startsWith('/en');
+const poses = en ? {
+  laptop: 'Kernel working on a laptop by the window.',
+  study: 'Kernel resting a paw on two books.',
+  reading: 'Kernel reading under a tree.',
+  sleep: 'Kernel sleeping on a blue cushion by the window.',
+} : {
   laptop:'Kernel trabajando en el portátil junto a la ventana.',
   study:'Kernel con una pata sobre dos libros.',
   reading:'Kernel leyendo a la sombra de un árbol.',

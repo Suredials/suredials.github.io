@@ -1,10 +1,11 @@
 ---
-import { scenes } from '../data/scenes';
+const en = Astro.url.pathname.startsWith('/en');
+import { scenes, englishScenes } from '../data/scenes';
 interface Props { to: keyof typeof scenes }
 const { to } = Astro.props;
 ---
 <div class="cue-track"><div class="cue-bar">
-<a class:list={['scroll-cue', { return: to === 'inicio' }]} href={'#' + to} aria-label={'Ir a ' + scenes[to]}>
+<a class:list={['scroll-cue', { return: to === 'inicio' }]} href={'#' + to} aria-label={en ? 'Go to ' + englishScenes[to] : 'Ir a ' + scenes[to]}>
   <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
     stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
     <path d="M12 4v15m-7-7 7 7 7-7" />

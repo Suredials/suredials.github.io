@@ -1,7 +1,8 @@
 ---
+const en = Astro.url.pathname.startsWith('/en');
 import Companion from './Companion.astro';
 ---
-<div class="cat" role="img" aria-label="Un gato blanco y negro mira a una luciérnaga junto al lago.">
+<div class="cat" role="img" aria-label={en ? 'A black and white cat watches a firefly by the lake.' : 'Un gato blanco y negro mira a una luciérnaga junto al lago.'}>
   <svg width="0" height="0" aria-hidden="true" style="position:absolute">
     <defs>
       <filter id="kernel-rim" color-interpolation-filters="sRGB">
@@ -56,7 +57,7 @@ import Companion from './Companion.astro';
   </svg>
   <div class="face-glow" aria-hidden="true"></div>
   <Companion />
-  <button type="button" hidden class="invite" aria-label="Acercar la luciérnaga al gato"></button>
+  <button type="button" hidden class="invite" aria-label={en ? 'Bring the firefly closer to the cat' : 'Acercar la luciérnaga al gato'}></button>
 </div>
 
 <style>

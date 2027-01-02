@@ -1,12 +1,14 @@
 ---
-import { scenes } from '../data/scenes';
+const en = Astro.url.pathname.startsWith('/en');
+import { scenes, englishScenes } from '../data/scenes';
 ---
-<nav aria-label="Principal">
+<nav aria-label={en ? 'Main' : 'Principal'}>
   <details>
-    <summary>Menú <i aria-hidden="true"></i></summary>
+    <summary>{en ? 'Menu' : 'Menú'} <i aria-hidden="true"></i></summary>
   </details>
-  <div>{Object.entries(scenes).map(([id,name])=><a href={'#'+id}>{name}</a>)}</div>
-  <button hidden type="button" aria-label="Tema claro" aria-pressed="false">
+  <div>{Object.entries(en ? englishScenes : scenes).map(([id,name])=><a href={'#'+id}>{name}</a>)}</div>
+  <a class="language" href={en ? '/' : '/en/'} hreflang={en ? 'es' : 'en'} aria-label={en ? 'Cambiar a español' : 'Switch to English'}>{en ? 'ES' : 'EN'}</a>
+  <button hidden type="button" aria-label={en ? 'Light theme' : 'Tema claro'} aria-pressed="false">
     <svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
       <g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g>
       <path class="moon" d="M20 15A9 9 0 0 1 9 3a9 9 0 1 0 11 12Z"/>
@@ -15,6 +17,7 @@ import { scenes } from '../data/scenes';
 </nav>
 
 <style>
+  .language {padding:0;justify-items:center;font-weight:700;color:var(--text);margin-inline:-.5rem}
   button { pointer-events:auto; width:44px; height:44px; cursor:pointer; border-radius:50%; }
   button svg { margin:auto; }
   button:hover { color:var(--selection); }
@@ -112,6 +115,12 @@ import { scenes } from '../data/scenes';
     const apply = (light: boolean) => {
       root.dataset.theme = light ? 'light' : 'dark';
       theme.setAttribute('aria-pressed', String(light));
+      if (root.lang === 'en') {
+        const insect = light ? 'butterfly' : 'firefly';
+        document.querySelector('.invite')?.setAttribute('aria-label', 'Bring the ' + insect + ' closer to Kernel');
+        document.querySelector('.cat')?.setAttribute('aria-label', 'Kernel watches a ' + insect + ' by the lake.');
+        return;
+      }
       const insect = light ? 'mariposa' : 'luciérnaga';
       document.querySelector('.invite')?.setAttribute('aria-label', 'Acercar la ' + insect + ' a Kernel');
       document.querySelector('.cat')?.setAttribute('aria-label', 'Kernel sigue a una ' + insect + ' junto al lago.');
@@ -155,6 +164,8 @@ import { scenes } from '../data/scenes';
     document.querySelector('.scene.current')?.classList.remove('current');
     active?.classList.add('current');
     current = active?.id;
+    const language = nav?.querySelector<HTMLAnchorElement>('.language');
+    if (language) language.hash = current && current !== 'inicio' ? current : '';
     for (const link of links) {
       if (link.hash === '#' + active?.id) link.setAttribute('aria-current', 'location');
       else link.removeAttribute('aria-current');
@@ -172,7 +183,7 @@ import { scenes } from '../data/scenes';
   resetReminder();
   markCurrent();
   // Solo la acción predeterminada del enlace inicia un desplazamiento suave.
-  document.querySelectorAll<HTMLAnchorElement>('nav a, .scroll-cue').forEach(link => {
+  document.querySelectorAll<HTMLAnchorElement>('nav > div a, .scroll-cue').forEach(link => {
     link.addEventListener('click', event => {
       if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       const root = document.documentElement;

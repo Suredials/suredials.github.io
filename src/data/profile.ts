@@ -9,7 +9,7 @@ export const profile = {
   },
   description: {
     es: 'Me apasiona la ciberseguridad, en especial las operaciones de Red Team y las pruebas de penetración en redes internas. Tengo experiencia en identificar y explotar rutas de ataque complejas, incluidas la escalada de privilegios y el movimiento lateral en entornos empresariales.\n\nEvalúo vulnerabilidades, simulo escenarios de ataque reales y propongo medidas concretas para mejorar las defensas.\n\nParticipo activamente en competiciones CTF, en las que he alcanzado los primeros puestos a nivel mundial. Sigo desarrollando mis habilidades técnicas mediante la práctica, la investigación en seguridad y la resolución de desafíos reales.',
-    en: 'Cybersecurity enthusiast with a strong focus on Red Team operations and internal penetration testing. Experienced in identifying and exploiting complex attack paths, including privilege escalation and lateral movement in enterprise environments. Skilled in assessing security weaknesses, simulating real-world attack scenarios, and providing actionable recommendations to improve defensive posture. Actively participates in CTF competitions, achieving top global rankings, and continuously develops technical skills through hands-on practice, security research, and real-world challenges.',
+    en: 'Cybersecurity enthusiast with a strong focus on Red Team operations and internal penetration testing. Experienced in identifying and exploiting complex attack paths, including privilege escalation and lateral movement in enterprise environments.\n\nSkilled in assessing security weaknesses, simulating real-world attack scenarios, and providing actionable recommendations to improve defensive posture.\n\nActively participates in CTF competitions, achieving top global rankings, and continuously develops technical skills through hands-on practice, security research, and real-world challenges.',
   },
   certifications: ['OSEP', 'OSWE', 'OSWA', 'CRTO', 'CRTE', 'CRTP', 'eWPT'],
   moreCertifications: [
@@ -80,15 +80,67 @@ export const profile = {
     ['Posgrado en Ethical Hacking y Ciberseguridad', 'Universidad Privada del Valle (UNIVALLE)', '2022'],
   ],
   competitions: [
-    { city: 'Buenos Aires', year: 2026, event: 'Ekoparty', results: [
+    { country: 'Argentina', year: 2026, event: 'Ekoparty', results: [
       ['MalwareSpace CTF', 1], ['Cloud Space CTF', 1], ['Kulkan CTF', 1], ['XSec.sh Code Review', 1], ['XSec.sh Privilege Escalation', 1],
     ] },
-    { city: 'La Paz', year: 2025, event: 'CITC', results: [['CITC CTF', 2]] },
-    { city: 'Buenos Aires', year: 2025, event: 'Ekoparty', results: [['Faraday CTF', 2], ['MalwareSpace CTF', 3]] },
-    { city: 'Ciudad de México', year: 2026, event: 'HackMex', results: [['Clasificatorio', 1]] },
-    { city: 'Ciudad de México', year: 2025, event: 'HackMex', results: [['Clasificatorio', 2], ['Presencial', 3]] },
-    { city: null, year: 2026, event: 'Online', results: [
+    { country: 'Bolivia', year: 2025, event: 'CITC', results: [['CITC CTF', 2]] },
+    { country: 'Argentina', year: 2025, event: 'Ekoparty', results: [['Faraday CTF', 2], ['MalwareSpace CTF', 3]] },
+    { country: 'México', year: 2026, event: 'HackMex', results: [['Clasificatorio', 1]] },
+    { country: 'México', year: 2025, event: 'HackMex', results: [['Clasificatorio', 2], ['Presencial', 3]] },
+    { country: null, year: 2026, event: 'Online', results: [
       ['OffSec The Gauntlet — Arctic Howl', 1], ['HTB GSCB (Global CyberSecurity Benchmark) — Project Nightfall', 1], ['HTB Cyber Apocalypse — The Salt Crown', 3],
     ] },
   ],
 } as const;
+
+export const englishJobs = [
+  {
+    role: 'Information Security Specialist', schedule: 'Full-time',
+    duties: [
+      'I conduct red team operations to assess the organization’s security from an attacker’s perspective.',
+      'I simulate attacks to test how prevention and detection controls respond.',
+      'I identify attack paths and assess the impact of weaknesses uncovered during exercises.',
+      'I document findings and recommend ways to strengthen defenses.',
+    ],
+  },
+  {
+    role: 'Information Security Officer', schedule: 'Full-time',
+    duties: [
+      'I led red team operations across Active Directory, web applications and enterprise infrastructure. I identified attack paths and worked with teams to address security weaknesses.',
+      'I performed penetration tests, privilege escalation, adversary simulation and malware analysis to assess the real impact of security issues across environments.',
+      'I planned and ran phishing and social engineering exercises to assess user exposure and improve awareness and incident response.',
+      'I coordinated security reviews of internal systems, infrastructure and applications to prioritize technical risks and remediation.',
+      'I worked with technical teams to improve controls, reduce the attack surface and strengthen the organization’s defenses.',
+    ],
+  },
+  {
+    role: 'Cybersecurity Consultant', schedule: 'Full-time',
+    duties: [
+      'I conducted internal penetration tests in enterprise environments and identified vulnerabilities, misconfigurations and attack paths.',
+      'I used privilege escalation and lateral movement to test how weaknesses could be chained together.',
+      'I performed post-exploitation assessments to measure the impact of compromised systems and the effectiveness of existing controls.',
+      'I reviewed Active Directory and internal infrastructure for weaknesses in authentication, permissions, network access and system configuration.',
+      'I documented technical findings and recommended practical changes to mitigate risks and reduce clients’ attack surfaces.',
+    ],
+  },
+  {
+    role: 'Junior Cybersecurity Consultant', schedule: 'Part-time · Project-based',
+    duties: [
+      'I tested clients’ web applications for vulnerabilities, misconfigurations and other weaknesses.',
+      'I gathered information to identify exposed assets, technologies, entry points and potential attack vectors.',
+      'I assessed authentication, authorization, session management, input validation and application logic.',
+      'I helped validate and exploit vulnerabilities to confirm their impact.',
+      'I wrote technical findings and remediation recommendations for client security assessments.',
+    ],
+  },
+  {
+    role: 'Junior Cybersecurity Consultant', schedule: 'Full-time · Internship',
+    duties: [
+      'I supported security audits and vulnerability assessments, documenting findings and reproduction steps.',
+      'I helped test web applications, infrastructure and exposed services.',
+      'I helped prepare and run phishing and social engineering exercises.',
+      'I reproduced vulnerabilities to verify their technical impact and shared the results with the team.',
+      'I prepared evidence and drafted recommendations for security reports.',
+    ],
+  },
+] as const;

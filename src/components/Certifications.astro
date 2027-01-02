@@ -1,11 +1,12 @@
 ---
+const en = Astro.url.pathname.startsWith('/en');
 import { profile } from '../data/profile';
 ---
 <div>
-  <h3>Certificaciones destacadas</h3>
+  <h3>{en ? 'Featured certifications' : 'Certificaciones destacadas'}</h3>
   <ul>
     {profile.certifications.map(item => <li>{item}</li>)}
-    <li><span aria-hidden="true">...</span><span class="sr-only">Más certificaciones</span></li>
+    <li><span aria-hidden="true">...</span><span class="sr-only">{en ? 'More certifications' : 'Más certificaciones'}</span></li>
   </ul>
 </div>
 <style>

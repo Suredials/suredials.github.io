@@ -1,43 +1,46 @@
 ---
 import { profile } from '../data/profile';
 
+const en = Astro.url.pathname.startsWith('/en');
+const online = en ? 'Online' : 'En línea';
+const label = (country:string|null) => country === 'México' && en ? 'Mexico' : country ?? online;
 const locations = [
-  { city: 'Buenos Aires', x: 64.20, y: 76.17 },
-  { city: 'La Paz', x: 56.28, y: 55.88 },
-  { city: 'Ciudad de México', x: 23.34, y: 16.83 },
-  { city: null, x: 78, y: 15 },
+  { country: 'México', x: 23.34, y: 16.83 },
+  { country: 'Argentina', x: 64.20, y: 76.17 },
+  { country: 'Bolivia', x: 56.28, y: 55.88 },
+  { country: null, x: 78, y: 15 },
 ];
 ---
 <section class="scene" id="competiciones" aria-labelledby="ctf-title">
-  <h2 id="ctf-title">Competiciones</h2>
+  <h2 id="ctf-title">{en ? 'Competitions' : 'Competiciones'}</h2>
   <fieldset>
-    <legend class="sr-only">Selecciona una sede para consultar los resultados</legend>
-    {locations.map(({city}, i) => (
+    <legend class="sr-only">{en ? 'Choose a country or online events to see results' : 'Elige un país o las competiciones en línea para ver los resultados'}</legend>
+    {locations.map(({country}, i) => (
       <>
         <input type="radio" name="sede" id={'sede-'+i} checked={i===0}/>
         <label class:list={['location-choice', `choice-${i}`]} for={'sede-'+i}>
-          <span>{city ?? 'En línea'}</span>
+          <span>{label(country)}</span>
         </label>
         <div class="results" aria-live="polite">
-          {profile.competitions.filter(event=>event.city===city).map(event=>(
+          {profile.competitions.filter(event=>event.country===country).map(event=>(
             <article>
-              <h3>{event.event === 'Online' ? 'En línea' : event.event} <span>· {event.year}</span></h3>
+              <h3>{event.event === 'Online' ? online : event.event} <span>· {event.year}</span></h3>
               <ul>{event.results.map(([name,rank])=>(
-                <li><strong>{rank}.º</strong><span>{name}</span></li>
+                <li><strong>{rank}{en ? ['th','st','nd','rd'][rank] ?? 'th' : '.º'}</strong><span>{en && name === 'Clasificatorio' ? 'Qualifier' : en && name === 'Presencial' ? 'In person' : name}</span></li>
               ))}</ul>
             </article>
           ))}
         </div>
       </>
     ))}
-    <div class="map" role="img" aria-label="Mapa desde México hasta Tierra del Fuego con sedes en Ciudad de México, La Paz y Buenos Aires, y un marcador para competencias en línea">
-      <span class="map-label label-mexico">México</span>
+    <div class="map" role="img" aria-label={en ? 'Competition map of Mexico, Argentina and Bolivia' : 'Mapa de competiciones en México, Argentina y Bolivia'}>
+      <span class="map-label label-mexico">{label('México')}</span>
       <span class="map-label label-bolivia">Bolivia</span>
       <span class="map-label label-argentina">Argentina</span>
-      {locations.map(({city,x,y},i)=>(
-        <label class="map-pin" for={'sede-'+i} style={{left:x+'%',top:y+'%'}} title={city ?? 'En línea'}>
+      {locations.map(({country,x,y},i)=>(
+        <label class="map-pin" for={'sede-'+i} style={{left:x+'%',top:y+'%'}} title={label(country)}>
           <svg viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor" fill="none" aria-hidden="true">
-            {city ? <>
+            {country ? <>
               <path d="M12 22C9 18 4 13 4 9a8 8 0 1 1 16 0c0 4-5 9-8 13Z" fill="currentColor"/>
               <circle cx="12" cy="9" r="3.2" stroke="none" fill="var(--marker-ink)"/>
             </> : <>

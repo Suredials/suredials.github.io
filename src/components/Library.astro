@@ -1,10 +1,11 @@
 ---
+const en = Astro.url.pathname.startsWith('/en');
 import KernelScene from './KernelScene.astro';
 ---
 <section class="scene" id="blog" aria-label="Blog">
   <article>
     <h2>Blog</h2>
-    <p>Aún no hay artículos publicados.</p>
+    <p>{en ? 'No posts published yet.' : 'Aún no hay artículos publicados.'}</p>
   </article>
   <KernelScene pose="reading" />
 </section>
