@@ -17,7 +17,7 @@ const {pose} = Astro.props;
 <style>
 .vista {
   position:absolute;bottom:0;right:0;pointer-events:none;
-  width:min(52vw,96svh);aspect-ratio:1024/758;
+  width:min(54vw,100svh);aspect-ratio:1024/758;
   mask-image:linear-gradient(transparent,#000 20%,#000 84%,transparent),linear-gradient(90deg,transparent,#000 22%);
   mask-composite:intersect;
 }
@@ -48,8 +48,12 @@ const {pose} = Astro.props;
   mask-image:radial-gradient(ellipse 24% 7% at 49.5% 74%,transparent 89%,black 100%);
 }
 @media(min-width:960px) {
-  .sleep {width:min(56vw,105svh);mask-image:linear-gradient(transparent,#000 20%),linear-gradient(90deg,transparent,#000 24%)}
-  .reading {width:min(57vw,105svh)}
+  .study .figure {left:56%}
+  .reading .figure {left:49%;width:58%}
+  .laptop .figure {left:47%}
+
+  .sleep {width:min(58vw,109svh);mask-image:linear-gradient(transparent,#000 20%),linear-gradient(90deg,transparent,#000 24%)}
+  .reading {width:min(61vw,112svh)}
 }
 @media(max-width:959px) {
   .vista,.laptop {

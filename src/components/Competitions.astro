@@ -74,7 +74,7 @@ const locations = [
   .map::before { content:""; position:absolute; inset:0; background:url('/images/america.svg') center/contain no-repeat; filter:brightness(1.28) saturate(.8); opacity:.96; }
   .map::after { content:""; position:absolute; inset:0; pointer-events:none; background:linear-gradient(180deg,transparent 66%,color-mix(in srgb,var(--background) 42%,transparent)); }
   :global([data-theme=light]) #competiciones { --marker:#fff; --marker-ink:#21496b; --map-color:#21496b; }
-  :global([data-theme=light]) .map { background:linear-gradient(164deg,#b9e8ff,#78c5ef); }
+  :global([data-theme=light]) .map { background:linear-gradient(165deg,#dcf4ff,#abdafa); }
   :global([data-theme=light]) .map::before { background-image:url('/images/america-dia.svg'); filter:none; opacity:.92; }
   .map-pin { position:absolute; z-index:2; display:grid; place-items:center; width:2rem; height:2rem; color:var(--marker); cursor:pointer; translate:-50% -50%; }
   .map-pin svg { width:1.35rem; overflow:visible; }
@@ -82,30 +82,33 @@ const locations = [
   .map-pin:not(:last-of-type) svg { stroke:var(--marker-ink); stroke-width:1.2; }
   .map-pin:last-of-type { width:2.25rem; height:2.25rem; border-radius:50%; color:var(--marker-ink); background:var(--marker); box-shadow:0 3px 0 rgb(8 22 50 / 25%); }
   .map-pin:last-of-type svg { width:1.45rem; }
-  .map-label { position:absolute; z-index:1; color:color-mix(in srgb,var(--text) 75%,transparent); font:600 .67rem/1 'DM Sans Variable',sans-serif; letter-spacing:.035em; }
+  .map-label { position:absolute; z-index:1; color:var(--text); font:600 .67rem/1 'DM Sans Variable',sans-serif; letter-spacing:.035em; }
   .label-mexico { left:17%; top:22%; }
-  .label-bolivia { left:53%; top:60%; }
-  .label-argentina { left:60%; top:77%; }
+  .label-bolivia { right:48%; top:57%; }
+  .label-argentina { left:54%; top:78%; }
   @media(hover:hover) {
     .location-choice:hover { border-color:var(--selection); }
     .map-pin:hover { scale:1.12; }
   }
   @media(min-width:901px) {
+    #competiciones {grid-template-rows:auto 1fr;align-content:stretch}
     fieldset {grid-template-columns:1fr repeat(2,minmax(0,.52fr));grid-template-rows:auto auto 1fr;gap:.7rem 1rem;margin-top:1rem}
     .choice-1,.choice-3 {grid-column:3}
     .choice-1 {grid-row:1}
     .choice-2,.choice-3 {grid-row:2}
-    .results {grid-column:2/-1;grid-row:3}
-    .map {grid-row:1/4;justify-self:center;max-width:min(32rem,56svh)}
+    .results {grid-column:2/-1;grid-row:3;align-self:center}
+    li {padding-block:clamp(.25rem,.65svh,.55rem)}
+    .map {grid-row:1/4;justify-self:center;max-width:min(36rem,62svh)}
   }
   @media(max-width:900px) {
-    #competiciones { align-content:start; }
+    #competiciones { align-content:stretch; grid-template-rows:auto 1fr; padding-bottom:max(2.5svh,env(safe-area-inset-bottom)); }
 
     fieldset { grid-template-columns:repeat(2,minmax(0,1fr)); grid-template-rows:auto auto auto 1fr; gap:.5rem .6rem; margin-top:.6rem; padding:.45rem; border-radius:1.1rem; }
-    .map { grid-column:1/-1; grid-row:1; justify-self:center; width:min(60vw,24svh,330px); aspect-ratio:1; margin:0 0 .2rem; }
+    .map { grid-column:1/-1; grid-row:1; justify-self:center; width:min(64vw,clamp(142px,calc(100svh - 558px),29svh),330px); aspect-ratio:1; margin:0 0 .2rem; }
     .choice-0,.choice-1,.choice-2,.choice-3 { grid-row:auto; }
     .location-choice { grid-column:auto;justify-content:center;min-height:44px; padding:.25rem; font-size:clamp(.8rem,3.5vw,.95rem); }
-    .results { grid-column:1/-1; grid-row:4; padding:.5rem .35rem .15rem; }
+    .results { grid-column:1/-1; grid-row:4; align-self:stretch; padding:.5rem .35rem .15rem; }
+    input:checked + .location-choice + .results {display:flex;flex-direction:column;justify-content:space-evenly}
     h3 { margin:.3rem 0 .38rem; font-size:1.08rem; }
     li { padding:.12rem .1rem; gap:.65rem; font-size:.92rem; }
     .results article + article { margin-top:.5rem; }
@@ -113,7 +116,7 @@ const locations = [
   }
   @media(max-width:380px) {
     fieldset { padding:.65rem; }
-    .map { width:min(58vw,26svh,275px); }
+    .map { width:min(58vw,20svh,275px); }
     .location-choice { min-height:2.6rem; }
   }
   @media(prefers-reduced-motion:no-preference) {
