@@ -2,6 +2,7 @@
 import outfit from '@fontsource-variable/outfit/files/outfit-latin-wght-normal.woff2?url';
 import Library from '../components/Library.astro';
 import Competitions from '../components/Competitions.astro';
+import SocialLinks from '../components/SocialLinks.astro';
 import KernelScene from '../components/KernelScene.astro';
 import SceneArrow from '../components/SceneArrow.astro';
 import Certifications from '../components/Certifications.astro';
@@ -93,7 +94,7 @@ import { profile } from '../data/profile';
         <div>
           <h2 id="contact-title">Contacto</h2>
           <p>Gracias por llegar hasta aquí.</p>
-          <small>Los canales de contacto aún no están disponibles.</small>
+          <SocialLinks />
         </div>
         <KernelScene pose="sleep" />
         <SceneArrow to="inicio" />

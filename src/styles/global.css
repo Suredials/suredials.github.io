@@ -167,7 +167,7 @@ section.scene h2 {
 
 }
 #contacto p { color:var(--accent); margin-block:1rem; }
-#contacto small, footer { font:400 1rem/1.6 'DM Sans Variable',sans-serif; color:var(--text-secondary); }
+footer { font:400 1rem/1.6 'DM Sans Variable',sans-serif; color:var(--text-secondary); }
 footer { position:absolute; bottom:2rem; inset-inline:6%; text-align:center; }
 @media(max-width:760px) {
   #contacto {grid-template-columns:1fr;text-align:center;}
@@ -360,8 +360,8 @@ footer { position:absolute; bottom:2rem; inset-inline:6%; text-align:center; }
   #formacion .education {margin-top:.85rem}
   #formacion .education li {padding:.45rem 0}
   #formacion .education h3 {margin-bottom:.25rem}
-  #contacto {gap:1rem;padding-bottom:calc(var(--art-width) * .74 + var(--cue-offset) + 8px)}
-  #contacto footer {position:static}
+  #contacto {text-align:center;gap:1.5rem;padding-bottom:calc(var(--art-width) * .74 + var(--cue-offset) + 8px)}
+  #contacto footer {position:static;font-size:.875rem}
 }
 @media(max-width:959px) {
   #sobre-mi {padding-bottom:calc(var(--art-width) * .74 + 6px)}
