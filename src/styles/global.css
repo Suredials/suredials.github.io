@@ -51,10 +51,10 @@ body {
   overflow-x: clip;
   padding-bottom: min(18vw, 20svh);
 }
-.intro { width: min(88%, 1280px); margin-inline: auto; }
+.intro { width: min(88%, 80rem); margin-inline: auto; }
 .intro { padding-top: max(58px, min(8vw, 14svh)); }
 h1 { font-size: min(8.3vw, 9rem); line-height: 1.1; letter-spacing: -.045em; font-weight: 800; }
-.intro span, .intro p:first-of-type { color: var(--accent); }
+.intro span, .intro p:first-of-type { color: var(--selection); }
 
 @media (max-width: 960px), (orientation: portrait) {
   .hero {
@@ -107,7 +107,7 @@ h1 { font-size: min(8.3vw, 9rem); line-height: 1.1; letter-spacing: -.045em; fon
 
 section.scene {
   display: grid;
-  padding-inline: max(6vw, (100% - 1280px) / 2);
+  padding-inline: max(6vw, (100% - 80rem) / 2);
   align-content: center;
   position: relative;
   grid-template-columns: minmax(0, 1fr);
@@ -246,7 +246,6 @@ footer { position:absolute; bottom:2rem; inset-inline:6%; text-align:center; }
 }
 
 [data-theme=light] .intro {color:#122d50}
-[data-theme=light] .intro :is(span,p:first-of-type) {color:#21496b}
 @media (prefers-reduced-motion:no-preference) {
   .intro {transition:color .32s ease-out}
   .intro > * {animation:arrive .38s cubic-bezier(.22,.8,.3,1) backwards}
@@ -314,7 +313,7 @@ footer { position:absolute; bottom:2rem; inset-inline:6%; text-align:center; }
   #experiencia .experience-content {
     position:relative;
     min-height:100dvh;
-    padding:clamp(70px,8svh,96px) max(6vw,(100% - 1280px)/2) calc(var(--cue-offset) + 84px);
+    padding:clamp(70px,8svh,96px) max(6vw,(100% - 80rem)/2) calc(var(--cue-offset) + 84px);
   }
   @media(max-width:760px) {
     #experiencia .experience-content {padding-inline:clamp(16px,5vw,24px)}
@@ -346,7 +345,11 @@ footer { position:absolute; bottom:2rem; inset-inline:6%; text-align:center; }
   #sobre-mi > :not(.vista,.cue-track) {grid-column:2}
   #formacion {grid-template-columns:53% 1fr}
   #formacion > :not(.vista,.cue-track) {grid-column:1}
-  #contacto footer {right:52%}
+  html {font-size:clamp(16px,min(1vw,1.82svh),32px)}
+  #contacto {row-gap:1.4rem;padding-bottom:10svh}
+  #contacto footer {position:static;grid-column:1;text-align:left}
+  #competiciones {padding-block:max(5rem,9svh) 4svh}
+  #experiencia .experience-content {display:grid;align-content:center;padding-block:max(5rem,9svh) 5svh}
 }
 @media(max-width:959px) {
   #sobre-mi,#formacion,#blog,#contacto {
@@ -355,12 +358,12 @@ footer { position:absolute; bottom:2rem; inset-inline:6%; text-align:center; }
     padding-bottom:calc(var(--art-width) * .74);
   }
   #sobre-mi,#formacion {--art-width:min(100vw,56svh);padding-bottom:calc(var(--art-width) * .67)}
-  #blog {align-content:start;padding-top:clamp(76px,14svh,140px)}
+  #blog {align-content:start;padding-top:clamp(62px,7.5svh,84px)}
   #sobre-mi p {margin-top:.55rem}
   #formacion .education {margin-top:.85rem}
   #formacion .education li {padding:.45rem 0}
   #formacion .education h3 {margin-bottom:.25rem}
-  #contacto {text-align:center;gap:1.5rem;padding-bottom:calc(var(--art-width) * .74 + var(--cue-offset) + 8px)}
+  #contacto {--art-width:min(115vw,86svh);--cue-offset:clamp(10px, 5vw - 7px, 20px);text-align:center;gap:1.5rem}
   #contacto footer {position:static;font-size:.875rem}
 }
 @media(max-width:959px) {

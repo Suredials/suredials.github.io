@@ -54,15 +54,12 @@ const locations = [
 
   fieldset { position:relative; isolation:isolate; display:grid; grid-template-columns:minmax(0,1.08fr) minmax(20rem,.92fr); grid-template-rows:repeat(4,auto) 1fr; align-items:start; gap:.72rem 1.4rem; margin:1.7rem 0 0; min-width:0; padding:1.15rem; border:1px solid color-mix(in srgb,var(--sky) 22%,transparent); border-radius:1.35rem; background:linear-gradient(145deg,color-mix(in srgb,var(--surface) 60%,transparent),color-mix(in srgb,var(--background-secondary) 78%,transparent)); }
   input { position:absolute; width:1px; height:1px; clip-path:inset(50%); overflow:hidden; white-space:nowrap; }
-  .location-choice { grid-column:2; display:flex; align-items:center; gap:.72rem; min-height:2.8rem; padding:.55rem .82rem; color:#153451; border:1px solid rgb(255 255 255 / 58%); border-radius:.85rem; background:#d7efff; box-shadow:0 2px 0 rgb(16 47 80 / 12%); cursor:pointer; font:650 clamp(.92rem,1.15vw,1.03rem)/1.25 'Outfit Variable',sans-serif; }
+  .location-choice { grid-column:2; display:flex; align-items:center; justify-content:center; gap:.42rem; min-height:46px; padding:.65rem .95rem; color:var(--text); border:1px solid var(--border); border-radius:.75rem; background:var(--surface); cursor:pointer; font:600 1rem 'DM Sans Variable',sans-serif; }
   .choice-0 { grid-row:1; }
   .choice-1 { grid-row:2; }
   .choice-2 { grid-row:3; }
   .choice-3 { grid-row:4; }
-  input + .choice-1 { background:#d9e9ff; }
-  input + .choice-2 { background:#e8e3ff; }
-  input + .choice-3 { background:#d9f0f1; }
-  #competiciones fieldset input:checked + .location-choice { color:var(--background); background:var(--selection); border-color:var(--selection);font-weight:800;outline:2px solid var(--selection);outline-offset:1px; }
+  #competiciones fieldset input:checked + .location-choice { color:var(--background); background:var(--selection); border-color:var(--selection); }
   input:focus-visible + .location-choice { outline:3px solid var(--accent); outline-offset:3px; }
   .results { display:none; grid-column:2; grid-row:5; min-width:0; padding:.1rem .2rem .15rem; }
   input:checked + .location-choice + .results { display:block; }
@@ -91,6 +88,14 @@ const locations = [
   @media(hover:hover) {
     .location-choice:hover { border-color:var(--selection); }
     .map-pin:hover { scale:1.12; }
+  }
+  @media(min-width:901px) {
+    fieldset {grid-template-columns:1fr repeat(2,minmax(0,.52fr));grid-template-rows:auto auto 1fr;gap:.7rem 1rem;margin-top:1rem}
+    .choice-1,.choice-3 {grid-column:3}
+    .choice-1 {grid-row:1}
+    .choice-2,.choice-3 {grid-row:2}
+    .results {grid-column:2/-1;grid-row:3}
+    .map {grid-row:1/4;justify-self:center;max-width:min(32rem,56svh)}
   }
   @media(max-width:900px) {
     #competiciones { align-content:start; }

@@ -12,11 +12,12 @@ const {pose} = Astro.props;
   <div class="sky" aria-hidden="true"></div>
   {['night','day'].map(time => <img alt="" class:list={['land',time]} src={`/images/scenes/${pose}-${time}.webp`} width="1024" height="758" loading="lazy" decoding="async"/>)}
   <div class="figure"><img src={`/images/poses/${pose}.webp?v=4`} alt={poses[pose]} loading="lazy" decoding="async"/></div>
+  {pose === 'sleep' && ['night','day'].map(time => <img alt="" class:list={['land','rim',time]} src={`/images/scenes/sleep-${time}.webp`} width="1024" height="758" loading="lazy" decoding="async"/>)}
 </div>
 <style>
 .vista {
   position:absolute;bottom:0;right:0;pointer-events:none;
-  width:min(50vw,91svh);aspect-ratio:1024/758;
+  width:min(52vw,96svh);aspect-ratio:1024/758;
   mask-image:linear-gradient(transparent,#000 20%,#000 84%,transparent),linear-gradient(90deg,transparent,#000 22%);
   mask-composite:intersect;
 }
@@ -35,15 +36,28 @@ const {pose} = Astro.props;
 .laptop .figure {left:45%;bottom:15%}
 .study .figure {width:52%;height:70%;bottom:14%}
 .reading .figure {left:47%;width:62%;bottom:16%}
-.sleep .figure {left:49.5%;bottom:18.6%;width:39%;height:36%}
-.sleep .figure img {transform:rotate(9deg);transform-origin:50% 90%}
-.sleep .figure::before {inset:60% -5% -3%;background:radial-gradient(ellipse 33% 26% at 75% 48%,#041227ae,transparent),radial-gradient(ellipse,#041227cc,transparent 72%)}
+.sleep .figure {left:49.5%;bottom:19%;width:40%;height:38%}
+.sleep .figure img {transform:rotate(10deg);transform-origin:50% 90%}
+.sleep .figure::before {
+  inset:70% -8% -5%;
+  background:radial-gradient(ellipse 24% 24% at 77% 40%,#02091ce6,transparent),
+    radial-gradient(ellipse 50% 45% at 48% 61%,#02091cf0 32%,transparent);
+}
+.sleep .rim {
+  clip-path:ellipse(20% 3.5% at 49.5% 83%);
+  mask-image:radial-gradient(ellipse 24% 7% at 49.5% 74%,transparent 89%,black 100%);
+}
+@media(min-width:960px) {
+  .sleep {width:min(56vw,105svh);mask-image:linear-gradient(transparent,#000 20%),linear-gradient(90deg,transparent,#000 24%)}
+  .reading {width:min(57vw,105svh)}
+}
 @media(max-width:959px) {
   .vista,.laptop {
     width:min(100%,var(--art-width));inset-inline:0;margin:auto;
     mask-image:linear-gradient(transparent,#000 20%,#000 85%,transparent);
   }
-  .sleep {bottom:calc(var(--cue-offset) + 8px)}
+  .sleep .figure {bottom:19%}
+  .vista.sleep {width:var(--art-width);left:50%;right:auto;margin:0;transform:translateX(-50%);mask-image:linear-gradient(transparent,#000 20%)}
 }
 @media(max-width:959px) and (min-aspect-ratio: 14/25) {
   .vista,.laptop {mask-image:linear-gradient(transparent,#000 22%,#000 84%,transparent),linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
