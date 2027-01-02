@@ -60,6 +60,7 @@ const locations = [
   .choice-2 { grid-row:3; }
   .choice-3 { grid-row:4; }
   #competiciones fieldset input:checked + .location-choice { color:var(--background); background:var(--selection); border-color:var(--selection); }
+  :global([data-theme=light]) #competiciones fieldset input:checked + .location-choice { background:var(--surface);color:var(--text);border-color:var(--border);text-decoration:underline;text-underline-offset:.24em; }
   input:focus-visible + .location-choice { outline:3px solid var(--accent); outline-offset:3px; }
   .results { display:none; grid-column:2; grid-row:5; min-width:0; padding:.1rem .2rem .15rem; }
   input:checked + .location-choice + .results { display:block; }
