@@ -71,7 +71,6 @@ import { profile } from '../data/profile';
           {profile.description.es.split('\n\n').map(paragraph => <p>{paragraph}</p>)}
         </div>
         <KernelScene pose="laptop" />
-        <SceneArrow to="formacion" />
       </section>
       <section class="scene" id="formacion" aria-labelledby="study-title">
         <h2 id="study-title">Formación</h2>
@@ -86,7 +85,6 @@ import { profile } from '../data/profile';
           ))}</ul>
         </div>
         <KernelScene pose="study" />
-        <SceneArrow to="experiencia" />
       </section>
       <Experience />
       <Competitions />

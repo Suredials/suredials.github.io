@@ -1,5 +1,4 @@
 ---
-import SceneArrow from './SceneArrow.astro';
 import { profile } from '../data/profile';
 const companies = [...new Set(profile.experience.map(job => job.company))];
 const date = (month: string) => new Intl.DateTimeFormat('es', {
@@ -35,7 +34,6 @@ const date = (month: string) => new Intl.DateTimeFormat('es', {
         </li>
       ))}
     </ol>
-    <SceneArrow to="competiciones" />
   </div>
 </section>
 
