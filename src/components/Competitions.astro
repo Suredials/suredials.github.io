@@ -39,7 +39,7 @@ const locations = [
           <svg viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor" fill="none" aria-hidden="true">
             {city ? <>
               <path d="M12 22C9 18 4 13 4 9a8 8 0 1 1 16 0c0 4-5 9-8 13Z" fill="currentColor"/>
-              <circle cx="12" cy="9" r="3.2" stroke="none" fill="var(--map-color)"/>
+              <circle cx="12" cy="9" r="3.2" stroke="none" fill="var(--marker-ink)"/>
             </> : <>
               <circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/>
             </>}
@@ -50,7 +50,7 @@ const locations = [
   </fieldset>
 </section>
 <style>
-  #competiciones { --marker:var(--accent); --marker-ink:var(--background); --map-color:var(--marker-ink); }
+  #competiciones { --marker:var(--competiciones-bg); --marker-ink:#fff; --marker-base:#b8c7de; }
 
   fieldset { position:relative; isolation:isolate; display:grid; grid-template-columns:minmax(0,1.08fr) minmax(20rem,.92fr); grid-template-rows:repeat(4,auto) 1fr; align-items:start; gap:.72rem 1.4rem; margin:1.7rem 0 0; min-width:0; padding:1.15rem; border:1px solid color-mix(in srgb,var(--sky) 22%,transparent); border-radius:1.35rem; background:linear-gradient(145deg,color-mix(in srgb,var(--surface) 60%,transparent),color-mix(in srgb,var(--background-secondary) 78%,transparent)); }
   input { position:absolute; width:1px; height:1px; clip-path:inset(50%); overflow:hidden; white-space:nowrap; }
@@ -72,15 +72,18 @@ const locations = [
   strong { flex:0 0 auto; min-width:2rem; color:var(--accent); font-weight:700; }
   .map { position:relative; grid-column:1; grid-row:1 / span 5; width:100%; max-width:510px; aspect-ratio:1; align-self:center; }
   .map::before { content:""; position:absolute; inset:0; background:url('/images/america.svg') center/contain no-repeat; filter:brightness(1.28) saturate(.8); opacity:.96; }
-  :global([data-theme=light]) #competiciones { --marker:var(--surface); --marker-ink:#21496b; --map-color:#21496b; }
+  :global([data-theme=light]) #competiciones { --marker-ink:var(--text); --marker-base:var(--text); }
   :global([data-theme=light]) fieldset {background:color-mix(in srgb,var(--surface) 62%,white);border-color:var(--border)}
   :global([data-theme=light]) .map::before { background-image:url('/images/america-dia.svg'); filter:none; opacity:1; }
   .map-pin { position:absolute; z-index:2; display:grid; place-items:center; width:2rem; height:2rem; color:var(--marker); cursor:pointer; translate:-50% -50%; }
   .map-pin svg { width:1.35rem; overflow:visible; }
   .map-pin:not(:last-of-type) { translate:-50% calc(-50% - .56rem); }
-  .map-pin:not(:last-of-type) svg { stroke:var(--marker-ink); stroke-width:1.2; }
-  .map-pin:last-of-type { width:2.25rem; height:2.25rem; border-radius:50%; color:var(--marker-ink); background:var(--marker); box-shadow:0 3px 0 rgb(8 22 50 / 25%); }
-  .map-pin:last-of-type svg { width:1.45rem; }
+  .map-pin:not(:last-of-type) svg { stroke:var(--marker-ink); stroke-width:1.6; filter:drop-shadow(0 2px 0 var(--marker-base)); }
+  .map-pin:last-of-type { width:2.25rem; height:2.25rem; border-radius:50%; color:var(--marker-ink); background:var(--marker); border:2px solid var(--marker-ink); box-shadow:0 3px 0 var(--marker-base); }
+  .map-pin:last-of-type svg { width:1.35rem; }
+  .map-pin:active { transform:translateY(2px); }
+  .map-pin:active:last-of-type { box-shadow:0 1px var(--marker-base); }
+  .map-pin:active:not(:last-of-type) svg { filter:none; }
   .map-label { position:absolute; z-index:1; color:var(--text); font:600 .67rem/1 'DM Sans Variable',sans-serif; letter-spacing:.035em; }
   .label-mexico { right:73%; top:22%; }
   .label-bolivia { right:49%; top:56%; }
