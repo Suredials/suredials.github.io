@@ -54,7 +54,8 @@ body {
 .intro { width: min(88%, 80rem); margin-inline: auto; }
 .intro { padding-top: max(58px, min(8vw, 14svh)); }
 h1 { font-size: min(8.3vw, 9rem); line-height: 1.1; letter-spacing: -.045em; font-weight: 800; }
-.intro span, .intro p:first-of-type { color: var(--selection); }
+.intro span, .intro p:first-of-type { color: var(--accent); }
+[data-theme=light] .intro :is(span,p:first-of-type) {color:#005d62}
 
 @media (max-width: 960px), (orientation: portrait) {
   .hero {
