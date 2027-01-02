@@ -11,8 +11,7 @@ const {pose} = Astro.props;
 <div class:list={['vista',pose]}>
   <div class="sky" aria-hidden="true"></div>
   {['night','day'].map(time => <img alt="" class:list={['land',time]} src={`/images/scenes/${pose}-${time}.webp`} width="1024" height="758" loading="lazy" decoding="async"/>)}
-  <div class="figure"><img src={`/images/poses/${pose}.webp?v=4`} alt={poses[pose]} loading="lazy" decoding="async"/></div>
-  {pose === 'sleep' && ['night','day'].map(time => <img alt="" class:list={['land','rim',time]} src={`/images/scenes/sleep-${time}.webp`} width="1024" height="758" loading="lazy" decoding="async"/>)}
+  <div class="figure"><img src={`/images/poses/${pose === 'sleep' ? 'rest' : pose}.webp?v=4`} alt={poses[pose]} loading="lazy" decoding="async"/></div>
 </div>
 <style>
 .vista {
@@ -36,17 +35,8 @@ const {pose} = Astro.props;
 .laptop .figure {left:45%;bottom:15%}
 .study .figure {width:52%;height:70%;bottom:14%}
 .reading .figure {left:47%;width:62%;bottom:16%}
-.sleep .figure {left:49.5%;bottom:19%;width:40%;height:38%}
-.sleep .figure img {transform:rotate(10deg);transform-origin:50% 90%}
-.sleep .figure::before {
-  inset:70% -8% -5%;
-  background:radial-gradient(ellipse 24% 24% at 77% 40%,#02091ce6,transparent),
-    radial-gradient(ellipse 50% 45% at 48% 61%,#02091cf0 32%,transparent);
-}
-.sleep .rim {
-  clip-path:ellipse(20% 3.5% at 49.5% 83%);
-  mask-image:radial-gradient(ellipse 24% 7% at 49.5% 74%,transparent 89%,black 100%);
-}
+.sleep .figure {left:49.5%;bottom:15%;width:53%;height:39%}
+.sleep .figure::before {inset:87% -4% -6%;background:radial-gradient(ellipse,#041227bf 25%,transparent 72%)}
 @media(min-width:960px) {
   .study .figure {left:56%}
   .reading .figure {left:49%;width:58%}
@@ -60,8 +50,7 @@ const {pose} = Astro.props;
     width:min(100%,var(--art-width));inset-inline:0;margin:auto;
     mask-image:linear-gradient(transparent,#000 20%,#000 85%,transparent);
   }
-  .sleep .figure {bottom:19%}
-  .vista.sleep {width:var(--art-width);left:50%;right:auto;margin:0;transform:translateX(-50%);mask-image:linear-gradient(transparent,#000 20%)}
+  .vista.sleep {bottom:max(16px,calc(72px - var(--art-width) * .11));width:var(--art-width);left:50%;right:auto;margin:0;transform:translateX(-50%);mask-image:linear-gradient(transparent,#000 20%,#000 90%,transparent)}
 }
 @media(max-width:959px) and (min-aspect-ratio: 14/25) {
   .vista,.laptop {mask-image:linear-gradient(transparent,#000 22%,#000 84%,transparent),linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
