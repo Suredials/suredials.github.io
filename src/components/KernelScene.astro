@@ -1,110 +1,53 @@
 ---
 const poses = {
-  laptop:'Kernel trabajando en el portátil.',
+  laptop:'Kernel trabajando en el portátil junto a la ventana.',
   study:'Kernel con una pata sobre dos libros.',
-  reading:'Kernel leyendo en el muelle.',
-  sleep:'Kernel dormido sobre la alfombra.',
+  reading:'Kernel leyendo a la sombra de un árbol.',
+  sleep:'Kernel dormido en el alféizar sobre un cojín azul.',
 };
 interface Props { pose: keyof typeof poses }
 const {pose} = Astro.props;
-const lake = pose==='reading';
-const meadow = pose==='study';
-const seed = Object.keys(poses).indexOf(pose)+1;
-const pine = 'M0 0 Q-1 13 -8 18 L-4 17 Q-7 24 -13 28 L-7 27 Q-11 35 -18 39 L-10 38 Q-14 45 -21 50 Q0 46 21 50 L10 38 L18 39 L7 27 L13 28 L4 17 L8 18 Q1 13 0 0';
 ---
 <div class:list={['vista',pose]}>
-  <div class="sky" aria-hidden="true">
-    {[0,1,2].map(i=><svg viewBox="0 0 200 40">
-      <path fill="currentColor" d="M0 35Q15 32 34 31Q47 22 65 24Q90 -6 117 16Q140 11 154 27L200 34Q105 40 0 35"/>
-      <path fill="currentColor" opacity=".6" d="M22 39L96 32L155 38Z"/>
-    </svg>)}
-  </div>
-  {pose==='sleep' ? <img class="balcony" src="/images/balcon-nubes.webp" alt="" loading="lazy"/> :
-  <svg class="terrain" aria-hidden="true" viewBox="0 0 1000 300" preserveAspectRatio="none">
-    <defs>
-      <linearGradient id={pose+'-water'} x2="0" y2="1">
-        <stop stop-color="var(--water)"/><stop offset="1" stop-color="var(--near)"/>
-      </linearGradient>
-      <linearGradient id={pose+'-floor'} x2="0" y2="1">
-        <stop stop-color="var(--board)"/><stop offset="1" stop-color="var(--shade)"/>
-      </linearGradient>
-    </defs>
-    <g transform={seed%2?'':'translate(1000 0) scale(-1 1)'}>
-      <path fill="var(--far)" d="M0 62 85 85 165 45 242 76 365 26 472 74 534 58 677 95 770 61 818 76 913 36 1000 77V160H0Z"/>
-      <path fill="var(--snow)" d="M313 47 365 26 426 53 372 35 391 48 362 36 346 42 357 34ZM871 54 913 36 961 59 917 43 924 51 905 43Z"/>
-      <path fill="var(--mid)" d="M0 84Q80 53 210 97T460 94Q540 70 690 104T1000 71V151H0Z"/>
-      {Array.from({length:108},(_,i)=> <path d={pine} fill="var(--near)" transform={`translate(${i*9.5} 138) scale(${.27+.24*Math.sin(i*seed*.043)**2+.46*Math.sin(i*38)**2}) translate(0 -48)`}/>)}
-    </g>
-    <path fill={`url(#${pose}-water)`} d="M0 134H1000V300H0Z"/>
-    {Array.from({length:30},(_,i)=><path stroke="var(--snow)" opacity=".42" d={`M${i*173%1000} ${135+i*23%93}h${12+i*17%75}`}/>)}
-    {meadow ? <path fill="var(--meadow)" d="M0 171Q250 212 535 161T1000 155V300H0Z"/> :
-    <g>
-      {!lake && <path stroke="var(--shade)" stroke-width="10" d="M0 112H1000M55 105V192M300 105V192M700 105V192M945 105V192"/>}
-      <path fill={`url(#${pose}-floor)`} d={lake?'M150 106H850L1020 300H-20Z':'M0 167H1000V300H0Z'}/>
-      <path stroke="var(--shade)" stroke-width="2" opacity=".65" d={lake?'M116 138H884M87 176H913M157 204H843M89 241H911':'M0 182H1000M0 205H1000M0 239H1000'}/>
-    </g>}
-    {meadow && Array.from({length:45},(_,i)=><path fill="var(--near)" opacity=".52" transform={`translate(${i*137%997} ${182+(i*i*41)%75})`} d="M0 0Q-4 -11 -10 -12L0 -5Q1 -16 7 -18L4 -4L13 -10Z"/>)}
-    {!meadow && Array.from({length:22},(_,i)=><path fill="none" stroke="var(--board)" opacity=".6" d={`M${(lake?230:0)+i*127%(lake?530:900)} ${180+i*29%77}q35 -2 80 0`}/>)}
-  </svg>}
-  <div class="figure"><img src={`/images/poses/${pose}.webp?v=3`} alt={poses[pose]} loading="lazy" decoding="async"/></div>
+  <div class="sky" aria-hidden="true"></div>
+  {['night','day'].map(time => <img alt="" class:list={['land',time]} src={`/images/scenes/${pose}-${time}.webp`} width="1024" height="758" loading="lazy" decoding="async"/>)}
+  <div class="figure"><img src={`/images/poses/${pose}.webp?v=4`} alt={poses[pose]} loading="lazy" decoding="async"/></div>
 </div>
 <style>
 .vista {
-  --far:#214e78;--snow:#6eabc6;--mid:#113961;--near:#07233e;--water:#14608a;
-  --board:#344766;--shade:#101e35;--meadow:#134650;
-  position:absolute;inset:auto 0 0;height:var(--vista-height,min(53svh,44vw));pointer-events:none;
+  position:absolute;bottom:0;right:0;pointer-events:none;
+  width:min(50vw,91svh);aspect-ratio:1024/758;
+  mask-image:linear-gradient(transparent,#000 20%,#000 84%,transparent),linear-gradient(90deg,transparent,#000 22%);
+  mask-composite:intersect;
 }
-:global([data-theme=light]) .vista {
-  --far:#6faacc;--snow:#d4f3ff;--mid:#4789a7;--near:#215c77;--water:#5ec9d1;
-  --board:#e4ba8b;--shade:#986757;--meadow:#68b794;
+.sky,.land {position:absolute;inset:0;width:100%;height:100%}
+.sky {
+  background:radial-gradient(circle at 29% 29%,#fff7e9 1px,transparent 2px) 0 0/153px 117px,
+    radial-gradient(circle at 68% 40%,#d4e4fa 1px,transparent 1.5px) 0 0/97px 141px;
 }
-.terrain {position:absolute;bottom:0;width:100%;height:60%;mask-image:linear-gradient(#000 65%,transparent)}
-.figure {position:absolute;bottom:19%;left:50%;translate:-50%;width:78%;height:77%}
-.figure::before {content:"";position:absolute;bottom:-4%;inset-inline:10%;height:12%;background:radial-gradient(ellipse,#06142bd9,transparent 70%)}
+.day,:global([data-theme=light]) :is(.night,.sky) {opacity:0}
+:global([data-theme=light]) .day {opacity:1}
+.figure {position:absolute;left:54%;bottom:17%;width:58%;height:64%;translate:-50%}
+.figure::before {content:"";position:absolute;inset:92% 4% -5%;background:radial-gradient(ellipse,#041227b0,transparent 70%)}
 .figure img {position:relative;width:100%;height:100%;object-fit:contain;object-position:center bottom;filter:brightness(.87)}
-:global([data-theme=light]) .figure img {filter:brightness(1.03)}
-@media(max-width:959px){
- .vista {--clearance:clamp(48px,7svh,72px)}
- .terrain {height:calc(var(--clearance) * 2.65)}
- .figure {bottom:var(--clearance);height:calc(100% - var(--clearance));width:71%}
+:global([data-theme=light]) .figure img {filter:brightness(1.02)}
+.laptop {right:auto;left:0;mask-image:linear-gradient(transparent,#000 22%,#000 85%,transparent),linear-gradient(270deg,transparent,#000 22%)}
+.laptop .figure {left:45%;bottom:15%}
+.study .figure {width:52%;height:70%;bottom:14%}
+.reading .figure {left:47%;width:62%;bottom:16%}
+.sleep .figure {left:50%;bottom:21%;width:43%}
+@media(max-width:959px) {
+  .vista,.laptop {
+    width:min(100%,var(--art-width));inset-inline:0;margin:auto;
+    mask-image:linear-gradient(transparent,#000 20%,#000 85%,transparent);
+  }
+  .sleep {bottom:calc(var(--cue-offset) + 8px)}
 }
-@media(min-width:960px){
- .vista {width:59%;left:auto;mask-image:linear-gradient(90deg,transparent,#000 29%)}
- .figure {left:60%;width:64%}
- .reading .terrain {width:125%;left:-3%}
+@media(max-width:959px) and (min-aspect-ratio: 14/25) {
+  .vista,.laptop {mask-image:linear-gradient(transparent,#000 22%,#000 84%,transparent),linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
 }
 @media(prefers-reduced-motion:no-preference){
- svg,svg * {transition:fill .42s,stroke .42s,stop-color .42s}
- img {transition:filter .42s}
- .reading svg path[opacity] {animation:water 7s ease-in-out infinite alternate}
- @keyframes water {to{transform:translateX(12px)}}
-}
-
-.sky {position:absolute;inset:0;overflow:hidden;color:#91bde6;opacity:.24}
-:global([data-theme=light]) .sky {color:#fff;opacity:.54}
-.sky svg {position:absolute;width:30%;top:24%;left:2%}
-.sky svg:nth-child(2) {left:72%;top:9%;width:23%}
-.sky svg:nth-child(3) {left:63%;top:32%;width:42%;opacity:.65}
-.laptop {--water:#238eb2;--far:#33689b}
-:global([data-theme=light]) .laptop {--water:#4cd1dc;--far:#59a4cf}
-.reading .figure {width:47%;height:65%}
-.sleep {height:auto;aspect-ratio:3/2}
-.balcony {width:100%;display:block;mask-image:linear-gradient(#000 84%,transparent);filter:brightness(.55) saturate(.78)}
-:global([data-theme=light]) .balcony {filter:none}
-.sleep .figure {width:48%;height:56%;bottom:14%;left:50%}
-.sleep .sky {top:-32%}
-@media(max-width:959px) {
- .study .figure,.laptop .figure {height:73%;bottom:20%}
- .reading .figure {bottom:19%}
- .terrain {height:62%}
- .sleep {max-width:73svh;margin:auto;bottom:calc(var(--cue-offset) + 34px)}
- .balcony {mask-image:linear-gradient(#000 85%,transparent)}
- .sleep .figure {bottom:12%;width:44%}
-}
-@media(prefers-reduced-motion:no-preference) {
- .balcony {transition:filter .42s}
- .sky svg {animation:drift 18s ease-in-out infinite alternate}
- .sky svg:nth-child(2) {animation-direction:alternate-reverse}
- @keyframes drift {to{transform:translateX(14%)}}
+ .land,.sky {transition:opacity .45s ease}
+ .figure img {transition:filter .45s ease}
 }
 </style>
