@@ -33,12 +33,8 @@ const motion = {
   <div style={{"--stars":stars}} class="sky" aria-hidden="true"></div>
   {['night','day'].map(time => <img alt="" class:list={['land',time]} src={`/images/scenes/${pose}-${time}.webp`} width="1024" height="758" loading="lazy" decoding="async"/>)}
   <div class="figure">
-    {pose === 'sleep' ? (
-      <div class="rest" role="img" aria-label={poses.sleep} style={{'--sprite':`url("${sprite}")`}}>
-        <span></span><span></span>
-      </div>
-    ) : <img src={sprite} alt={poses[pose]} loading="lazy" decoding="async"/>}
-    {pose !== 'sleep' && <img class="tail" src={sprite} alt="" loading="lazy" decoding="async"/>}
+    <img src={sprite} alt={poses[pose]} loading="lazy" decoding="async"/>
+    <canvas aria-hidden="true" data-pose={pose}></canvas>
     {pose === 'sleep' && <span class="dream" aria-hidden="true"><i>z</i><i>z</i><i>Z</i></span>}
     {motion.eyes.length > 0 && <svg class="eyes" aria-hidden="true" viewBox={`0 0 200 ${motion.height}`} preserveAspectRatio="xMidYMax meet">
       {motion.eyes.map(([x,y,rx,ry,angle]) => (
@@ -68,38 +64,20 @@ const motion = {
 :global([data-theme=light]) .day {opacity:1}
 .figure {position:absolute;left:54%;bottom:17%;width:58%;height:64%;translate:-50%}
 .figure::before {content:"";position:absolute;inset:92% 4% -5%;background:radial-gradient(ellipse,#041227b0,transparent 70%)}
+.figure canvas {filter:brightness(.87)}
 .figure img {position:relative;width:100%;height:100%;object-fit:contain;object-position:center bottom;filter:brightness(.87)}
-:global([data-theme=light]) :is(.figure img,.rest) {filter:brightness(1.02)}
-.figure .tail,.eyes {position:absolute;inset:0;width:100%;height:100%;display:none}
+:global([data-theme=light]) :is(.figure img,.figure canvas) {filter:brightness(1.02)}
+.figure canvas {position:absolute;inset:0 -10%;width:120%;height:100%;display:none}
+.figure canvas.ready {display:block}
+.figure:has(canvas.ready) img {opacity:0}
+.eyes {position:absolute;inset:0;width:100%;height:100%;display:none}
+.laptop .figure {width:49.5%;height:auto;aspect-ratio:1236/1182}
+.vista.study .figure {width:45.5%;height:auto;aspect-ratio:507/577}
+.reading .figure {height:auto;aspect-ratio:1735/874}
 @media(prefers-reduced-motion:reduce) {.dream {display:none}}
 @media(prefers-reduced-motion:no-preference) {
-  .figure .tail,.eyes {display:block}
-  .rest span:first-child {transform-origin:center 50%;animation:inhale 3.8s ease-in-out infinite paused}
-  .visible .rest span:first-child {animation-play-state:running}
-  @keyframes inhale {50% {transform:scaleY(1.03)}}
-  .laptop,.study {--tail-direction:-1}
-  /* Recortes en el marco exacto de cada pose. Solo se solapan en la raíz. */
-  .laptop .figure {
-    width:49.5%;height:auto;aspect-ratio:1236/1182;
-    --body:polygon(31% 0,100% 0,100% 100%,0 100%,0 76%,13% 76%,19% 61%,29% 48%);
-    --tail:polygon(0 20%,30% 20%,35% 53%,29% 66%,19% 78%,0 78%);
-    --pivot:17% 74%;
-  }
-  .study .figure {
-    width:45.5%;height:auto;aspect-ratio:507/577;
-    --body:polygon(0 0,100% 0,100% 100%,0 100%,0 84%,20% 84%,25% 72%,35% 61%,34% 41%,0 41%);
-    --tail:polygon(0 40%,33% 40%,40% 60%,34% 76%,23% 86%,0 86%);
-    --pivot:19% 83%;
-  }
-  .reading .figure {
-    height:auto;aspect-ratio:1735/874;
-    --body:polygon(0 0,71% 0,73% 43%,79% 55%,83% 69%,80% 86%,80% 100%,0 100%);
-    --tail:polygon(72% 5%,100% 5%,100% 88%,78% 88%,71% 65%,69% 43%);
-    --pivot:80% 74%;
-  }
-  .vista:not(.sleep) .figure img:first-child {clip-path:var(--body);z-index:1}
-  .figure .tail {clip-path:var(--tail);transform-origin:var(--pivot)}
-  .eyes {z-index:2}
+  .eyes {display:block}
+    .eyes {z-index:2}
   .dream {position:absolute;left:79%;top:6%;color:#fff;font:700 clamp(19px,1.65vw,38px)/1 'Outfit Variable',sans-serif}
   .dream i {position:absolute;font-style:normal;opacity:0;animation:drift 4.8s ease-in-out infinite paused}
   .dream i:first-child {font-size:.86em}
@@ -122,14 +100,9 @@ const motion = {
 }
 .laptop {right:auto;left:0;mask-image:linear-gradient(transparent,#000 22%,#000 85%,transparent),linear-gradient(270deg,transparent,#000 22%)}
 .laptop .figure {left:45%;bottom:15%}
-.study .figure {width:52%;height:70%;bottom:14%}
+.study .figure {bottom:14%}
 .reading .figure {left:47%;width:62%;bottom:16%}
 .sleep .figure {left:49.5%;bottom:15%;width:53%;height:auto;aspect-ratio:1729/852}
-/* Dos franjas contiguas de la misma ilustración. El cojín queda en la fija. */
-.rest {position:absolute;inset:0;filter:brightness(.87)}
-.rest span {position:absolute;inset:0;background:var(--sprite) center/contain no-repeat}
-.rest span:first-child {clip-path:inset(0 0 50%)}
-.rest span:last-child {clip-path:inset(calc(50% - 2px) 0 0)}
 .sleep .figure::before {inset:87% -4% -6%;background:radial-gradient(ellipse,#041227bf 25%,transparent 72%)}
 @media(min-width:960px) {
   /* El paisaje puede entrar bajo la columna de texto sin difuminar a Kernel. */
@@ -175,20 +148,9 @@ const motion = {
 }
 @media(prefers-reduced-motion:no-preference){
  .land,.sky {transition:opacity .45s ease}
- :is(.figure img,.rest) {transition:filter .45s ease}
+ :is(.figure img,.figure canvas) {transition:filter .45s ease}
 }
 </style>
 <script>
-  // Las imágenes diferidas pueden empezar a animarse en fotogramas distintos.
-  const syncTails = () => {
-    for (const animation of document.getAnimations()) {
-      if (animation instanceof CSSAnimation && animation.animationName === "kernel-sway") animation.startTime = 0;
-    }
-  };
-  syncTails();
-  matchMedia("(prefers-reduced-motion: reduce)").addEventListener("change", syncTails);
-  const observer = new IntersectionObserver(entries => {
-    for (const entry of entries) entry.target.classList.toggle('visible', entry.isIntersecting);
-  });
-  document.querySelectorAll('.vista').forEach(scene => observer.observe(scene));
+  import '../scripts/kernel-motion';
 </script>
