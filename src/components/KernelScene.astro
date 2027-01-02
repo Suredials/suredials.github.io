@@ -22,6 +22,14 @@ const stars = Array.from({length:52}, (_,i) => {
 }).join(',');
 const sprite = `/images/poses/${pose === 'sleep' ? 'rest' : pose}.webp?v=4`;
 // Centros, radios y ángulo de cada párpado en coordenadas de la ilustración.
+// Cada cola tiene su propio contorno y articulación en el lienzo de 200 unidades.
+// El límite del cuerpo sigue el pelaje de la cadera, lejos de las orejas.
+const joint = {
+  laptop: {pivot:'18% 78%', tail:'0,39 56,39 60,76 76,99 80,120 62,149 43,178 38,186 0,186', body:'0,0 200,0 200,192 0,192 0,183 39,179 40,161 45,143 54,125 63,113 60,88 59,39 0,39'},
+  study: {pivot:'22% 86%', tail:'0,96 65,96 68,116 84,145 68,178 54,198 62,225 0,225', body:'0,0 200,0 200,228 0,228 0,223 60,220 49,205 47,189 51,172 60,158 71,146 67,96 0,96'},
+  reading: {pivot:'79% 75%', tail:'142,9 200,9 200,91 153,87 138,75 132,55 138,39', body:'0,0 136,0 136,39 145,46 152,54 157,67 157,80 151,89 151,101 0,101'},
+  sleep: null,
+}[pose];
 const motion = {
   laptop: {height:191.26, eyes:[[109,49,7,6,12],[128,54,4,5,12]]},
   study: {height:227.61, eyes:[[102,54,8,6,-21],[125,44,6,6,-21]]},
@@ -34,7 +42,17 @@ const motion = {
   {['night','day'].map(time => <img alt="" class:list={['land',time]} src={`/images/scenes/${pose}-${time}.webp`} width="1024" height="758" loading="lazy" decoding="async"/>)}
   <div class="figure">
     <img src={sprite} alt={poses[pose]} loading="lazy" decoding="async"/>
-    <canvas aria-hidden="true" data-pose={pose}></canvas>
+    {joint ? (
+      <svg class="puppet" aria-hidden="true" viewBox={`0 0 200 ${motion.height}`} style={{'--pivot':joint.pivot}}>
+        <defs>
+          <image id={pose+'-art'} href={sprite} width="200" height={motion.height}/>
+          <clipPath id={pose+'-tail'}><polygon points={joint.tail}/></clipPath>
+          <clipPath id={pose+'-body'}><polygon points={joint.body}/></clipPath>
+        </defs>
+        <g class="tail"><use href={'#'+pose+'-art'} clip-path={`url(#${pose}-tail)`}/></g>
+        <use href={'#'+pose+'-art'} clip-path={`url(#${pose}-body)`}/>
+      </svg>
+    ) : <canvas aria-hidden="true" data-pose={pose}></canvas>}
     {pose === 'sleep' && <span class="dream" aria-hidden="true"><i>z</i><i>z</i><i>Z</i></span>}
     {motion.eyes.length > 0 && <svg class="eyes" aria-hidden="true" viewBox={`0 0 200 ${motion.height}`} preserveAspectRatio="xMidYMax meet">
       {motion.eyes.map(([x,y,rx,ry,angle]) => (
@@ -52,7 +70,14 @@ const motion = {
 .vista {
   position:absolute;bottom:0;right:0;pointer-events:none;
   width:min(54vw,100svh);aspect-ratio:1024/758;
-  mask-image:linear-gradient(transparent,#000 20%,#000 84%,transparent),linear-gradient(90deg,transparent,#000 22%);
+  --offset:0px;
+  --fade:min(14svh,18%);
+}
+.land,.sky {
+  --base:calc(100% - var(--offset));
+  --top:max(0%,calc(var(--base) - 92svh));
+  mask-image:linear-gradient(transparent var(--top),#000 calc(var(--top) + var(--fade)),#000 calc(var(--base) - var(--fade)),transparent var(--base)),
+    linear-gradient(90deg,transparent,#000 var(--fade),#000 calc(100% - var(--fade)),transparent);
   mask-composite:intersect;
 }
 .sky,.land {position:absolute;inset:0;width:100%;height:100%}
@@ -64,10 +89,11 @@ const motion = {
 :global([data-theme=light]) .day {opacity:1}
 .figure {position:absolute;left:54%;bottom:17%;width:58%;height:64%;translate:-50%}
 .figure::before {content:"";position:absolute;inset:92% 4% -5%;background:radial-gradient(ellipse,#041227b0,transparent 70%)}
-.figure canvas {filter:brightness(.87)}
+.puppet {display:none;position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.puppet,.figure canvas {filter:brightness(.87)}
 .figure img {position:relative;width:100%;height:100%;object-fit:contain;object-position:center bottom;filter:brightness(.87)}
-:global([data-theme=light]) :is(.figure img,.figure canvas) {filter:brightness(1.02)}
-.figure canvas {position:absolute;inset:0 -10%;width:120%;height:100%;display:none}
+:global([data-theme=light]) :is(.figure img,.figure canvas,.puppet) {filter:brightness(1.02)}
+.figure canvas {position:absolute;inset:-5% 0;width:100%;height:110%;display:none}
 .figure canvas.ready {display:block}
 .figure:has(canvas.ready) img {opacity:0}
 .eyes {position:absolute;inset:0;width:100%;height:100%;display:none}
@@ -76,8 +102,11 @@ const motion = {
 .reading .figure {height:auto;aspect-ratio:1735/874}
 @media(prefers-reduced-motion:reduce) {.dream {display:none}}
 @media(prefers-reduced-motion:no-preference) {
-  .eyes {display:block}
-    .eyes {z-index:2}
+  .eyes {display:block;z-index:2}
+  .puppet {display:block}
+  .vista:not(.sleep) .figure img {opacity:0}
+  .puppet .tail {transform-origin:var(--pivot);transform-box:view-box}
+  .laptop,.study {--tail-direction:-1}
   .dream {position:absolute;left:79%;top:6%;color:#fff;font:700 clamp(19px,1.65vw,38px)/1 'Outfit Variable',sans-serif}
   .dream i {position:absolute;font-style:normal;opacity:0;animation:drift 4.8s ease-in-out infinite paused}
   .dream i:first-child {font-size:.86em}
@@ -98,7 +127,7 @@ const motion = {
     39.5%,40.5% {transform:scaleY(1)}
   }
 }
-.laptop {right:auto;left:0;mask-image:linear-gradient(transparent,#000 22%,#000 85%,transparent),linear-gradient(270deg,transparent,#000 22%)}
+.laptop {right:auto;left:0}
 .laptop .figure {left:45%;bottom:15%}
 .study .figure {bottom:14%}
 .reading .figure {left:47%;width:62%;bottom:16%}
@@ -108,22 +137,15 @@ const motion = {
   /* El paisaje puede entrar bajo la columna de texto sin difuminar a Kernel. */
   .vista {
     width:min(65vw,130svh);
-    mask-image:none;
-    --edge:linear-gradient(90deg,transparent 24%,#000 43%);
-    --vertical:linear-gradient(transparent 6%,#000 22%,#000 90%,transparent);
   }
   .vista {clip-path:inset(0 0 0 2px)}
   .laptop {clip-path:inset(0 2px 0 0)}
-  .land,.sky {mask-image:var(--edge),var(--vertical);mask-repeat:no-repeat;mask-composite:intersect}
-  .laptop {--edge:linear-gradient(270deg,transparent 24%,#000 42%)}
   .laptop .figure {left:40%}
   .study .figure {left:62%}
   .reading,.sleep {
     width:100%;
     clip-path:none;
-    --edge:linear-gradient(#000,#000);
-    bottom:-4vw;
-    --vertical:linear-gradient(transparent max(6%,calc(100% - 90svh - 4vw)),#000 max(36%,calc(100% - 45svh - 4vw)),#000 92%,transparent);
+    --offset:4vw;bottom:calc(-1 * var(--offset));
   }
   .reading .figure {left:55%;width:min(47%,88svh)}
   .sleep .figure {bottom:max(15%,calc(10% + 80px))}
@@ -134,21 +156,18 @@ const motion = {
   }
 }
 @media(min-width:960px) and (min-aspect-ratio:2/1) {
-  .sleep,.reading {width:200svh;right:50%;translate:50%;bottom:-8svh;--edge:linear-gradient(90deg,transparent,#000 17%,#000 83%,transparent)}
+  .sleep,.reading {width:200svh;right:50%;translate:50%;--offset:8svh}
 }
 @media(max-width:959px) {
   .vista,.laptop {
     width:min(100%,var(--art-width));inset-inline:0;margin:auto;
-    mask-image:linear-gradient(transparent,#000 20%,#000 85%,transparent);
   }
-  .vista.sleep {bottom:max(16px,calc(72px - var(--art-width) * .11));width:var(--art-width);left:50%;right:auto;margin:0;transform:translateX(-50%);mask-image:linear-gradient(transparent,#000 20%,#000 90%,transparent)}
+  .vista.sleep {bottom:max(16px,calc(72px - var(--art-width) * .11));width:var(--art-width);left:50%;right:auto;margin:0;transform:translateX(-50%)}
 }
-@media(max-width:959px) and (min-aspect-ratio: 14/25) {
-  .vista,.laptop {mask-image:linear-gradient(transparent,#000 22%,#000 84%,transparent),linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
-}
+
 @media(prefers-reduced-motion:no-preference){
  .land,.sky {transition:opacity .45s ease}
- :is(.figure img,.figure canvas) {transition:filter .45s ease}
+ :is(.figure img,.figure canvas,.puppet) {transition:filter .45s ease}
 }
 </style>
 <script>

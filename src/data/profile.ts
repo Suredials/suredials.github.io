@@ -86,11 +86,13 @@ export const profile = {
     ] },
     { country: 'Bolivia', year: 2025, event: 'CITC', results: [['CITC CTF', 2]] },
     { country: 'Argentina', year: 2025, event: 'Ekoparty', results: [['Faraday CTF', 2], ['MalwareSpace CTF', 3]] },
-    { country: 'México', year: 2026, event: 'HackMex', results: [['Clasificatorio', 1], ['Presencial', 1]] },
-    { country: 'México', year: 2025, event: 'HackMex', results: [['Clasificatorio', 2], ['Presencial', 3]] },
+    { country: 'México', year: 2026, event: 'HackMex', results: [['Presencial', 1]] },
+    { country: 'México', year: 2025, event: 'HackMex', results: [['Presencial', 3]] },
     { country: null, year: 2026, event: 'Online', results: [
       ['OffSec The Gauntlet — Arctic Howl', 1], ['HTB GSCB (Global CyberSecurity Benchmark) — Project Nightfall', 1], ['HTB Cyber Apocalypse — The Salt Crown', 3],
     ] },
+    { country: null, year: 2026, event: 'HackMex', results: [['Clasificatorio', 1]] },
+    { country: null, year: 2025, event: 'HackMex', results: [['Clasificatorio', 2]] },
   ],
 } as const;
 
