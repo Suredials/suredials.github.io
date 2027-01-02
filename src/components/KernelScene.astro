@@ -13,6 +13,13 @@ const poses = en ? {
 };
 interface Props { pose: keyof typeof poses }
 const {pose} = Astro.props;
+// Distribución estable sin mosaicos ni cambios al hidratar.
+const stars = Array.from({length:52}, (_,i) => {
+  const n = i + Object.keys(poses).indexOf(pose) * 52;
+  const x = (n * 61.8034) % 100;
+  const y = (n * 37.31 + n * n * .137) % 48;
+  return `${x.toFixed(2)}cqw ${(y+12).toFixed(2)}cqw 0 #d4e4fa${['99','cc','ff'][i%3]}`;
+}).join(',');
 const sprite = `/images/poses/${pose === 'sleep' ? 'rest' : pose}.webp?v=4`;
 // Centros, radios y ángulo de cada párpado en coordenadas de la ilustración.
 const motion = {
@@ -23,10 +30,14 @@ const motion = {
 }[pose];
 ---
 <div class:list={['vista',pose]}>
-  <div class="sky" aria-hidden="true"></div>
+  <div style={{"--stars":stars}} class="sky" aria-hidden="true"></div>
   {['night','day'].map(time => <img alt="" class:list={['land',time]} src={`/images/scenes/${pose}-${time}.webp`} width="1024" height="758" loading="lazy" decoding="async"/>)}
   <div class="figure">
-    <img src={sprite} alt={poses[pose]} loading="lazy" decoding="async"/>
+    {pose === 'sleep' ? (
+      <div class="rest" role="img" aria-label={poses.sleep} style={{'--sprite':`url("${sprite}")`}}>
+        <span></span><span></span>
+      </div>
+    ) : <img src={sprite} alt={poses[pose]} loading="lazy" decoding="async"/>}
     {pose !== 'sleep' && <img class="tail" src={sprite} alt="" loading="lazy" decoding="async"/>}
     {pose === 'sleep' && <span class="dream" aria-hidden="true"><i>z</i><i>z</i><i>Z</i></span>}
     {motion.eyes.length > 0 && <svg class="eyes" aria-hidden="true" viewBox={`0 0 200 ${motion.height}`} preserveAspectRatio="xMidYMax meet">
@@ -58,15 +69,14 @@ const motion = {
 .figure {position:absolute;left:54%;bottom:17%;width:58%;height:64%;translate:-50%}
 .figure::before {content:"";position:absolute;inset:92% 4% -5%;background:radial-gradient(ellipse,#041227b0,transparent 70%)}
 .figure img {position:relative;width:100%;height:100%;object-fit:contain;object-position:center bottom;filter:brightness(.87)}
-:global([data-theme=light]) .figure img {filter:brightness(1.02)}
+:global([data-theme=light]) :is(.figure img,.rest) {filter:brightness(1.02)}
 .figure .tail,.eyes {position:absolute;inset:0;width:100%;height:100%;display:none}
 @media(prefers-reduced-motion:reduce) {.dream {display:none}}
 @media(prefers-reduced-motion:no-preference) {
   .figure .tail,.eyes {display:block}
-  .figure {
-    transform-origin:50% 96%;
-    animation:kernel-breathe 3.8s ease-in-out infinite paused;
-  }
+  .rest span:first-child {transform-origin:center 50%;animation:inhale 3.8s ease-in-out infinite paused}
+  .visible .rest span:first-child {animation-play-state:running}
+  @keyframes inhale {50% {transform:scaleY(1.03)}}
   .laptop,.study {--tail-direction:-1}
   /* Recortes en el marco exacto de cada pose. Solo se solapan en la raíz. */
   .laptop .figure {
@@ -77,7 +87,7 @@ const motion = {
   }
   .study .figure {
     width:45.5%;height:auto;aspect-ratio:507/577;
-    --body:polygon(33% 0,100% 0,100% 100%,0 100%,0 84%,20% 84%,25% 72%,35% 61%);
+    --body:polygon(0 0,100% 0,100% 100%,0 100%,0 84%,20% 84%,25% 72%,35% 61%,34% 41%,0 41%);
     --tail:polygon(0 40%,33% 40%,40% 60%,34% 76%,23% 86%,0 86%);
     --pivot:19% 83%;
   }
@@ -104,8 +114,7 @@ const motion = {
   .lid {animation:close-eyes 6.4s linear infinite paused;transform:scaleY(0)}
   .study .lid {animation-duration:5.7s}
   .reading .lid {animation-duration:7.2s}
-  .vista.visible .figure,.vista.visible :is(.lid,.dream i) {animation-play-state:running}
-  .sleep .figure {--inhale:1.016}
+  .vista.visible :is(.lid,.dream i) {animation-play-state:running}
   @keyframes close-eyes {
     0%,38%,42%,100% {transform:scaleY(0)}
     39.5%,40.5% {transform:scaleY(1)}
@@ -115,7 +124,12 @@ const motion = {
 .laptop .figure {left:45%;bottom:15%}
 .study .figure {width:52%;height:70%;bottom:14%}
 .reading .figure {left:47%;width:62%;bottom:16%}
-.sleep .figure {left:49.5%;bottom:15%;width:53%;height:39%}
+.sleep .figure {left:49.5%;bottom:15%;width:53%;height:auto;aspect-ratio:1729/852}
+/* Dos franjas contiguas de la misma ilustración. El cojín queda en la fija. */
+.rest {position:absolute;inset:0;filter:brightness(.87)}
+.rest span {position:absolute;inset:0;background:var(--sprite) center/contain no-repeat}
+.rest span:first-child {clip-path:inset(0 0 50%)}
+.rest span:last-child {clip-path:inset(calc(50% - 2px) 0 0)}
 .sleep .figure::before {inset:87% -4% -6%;background:radial-gradient(ellipse,#041227bf 25%,transparent 72%)}
 @media(min-width:960px) {
   /* El paisaje puede entrar bajo la columna de texto sin difuminar a Kernel. */
@@ -135,18 +149,19 @@ const motion = {
     width:100%;
     clip-path:none;
     --edge:linear-gradient(#000,#000);
-    --vertical:linear-gradient(transparent calc(100% - 76svh),#000 calc(100% - 44svh),#000 92%,transparent);
+    bottom:-4vw;
+    --vertical:linear-gradient(transparent max(6%,calc(100% - 90svh - 4vw)),#000 max(36%,calc(100% - 45svh - 4vw)),#000 92%,transparent);
   }
-  .reading {bottom:-4vw;--vertical:linear-gradient(transparent 22%,#000 53%,#000 92%,transparent)}
   .reading .figure {left:55%;width:min(47%,88svh)}
-  .sleep {
-    bottom:min(0px,calc(max(12svh,88px) - 11vw));
-    --vertical:linear-gradient(transparent 48%,#000 71%);
+  .sleep .figure {bottom:max(15%,calc(10% + 80px))}
+  .sky {background:none;container-type:inline-size}
+  .sky::before {
+    content:"";position:absolute;width:2px;height:2px;border-radius:50%;
+    box-shadow:var(--stars)
   }
 }
 @media(min-width:960px) and (min-aspect-ratio:2/1) {
-  .sleep {width:200svh;right:50%;translate:50%;bottom:-10svh;--edge:linear-gradient(90deg,transparent,#000 17%,#000 83%,transparent)}
-  .reading {--vertical:linear-gradient(transparent calc(100% - 91svh - 4vw),#000 calc(100% - 46svh - 4vw),#000 92%,transparent)}
+  .sleep,.reading {width:200svh;right:50%;translate:50%;bottom:-8svh;--edge:linear-gradient(90deg,transparent,#000 17%,#000 83%,transparent)}
 }
 @media(max-width:959px) {
   .vista,.laptop {
@@ -160,7 +175,7 @@ const motion = {
 }
 @media(prefers-reduced-motion:no-preference){
  .land,.sky {transition:opacity .45s ease}
- .figure img {transition:filter .45s ease}
+ :is(.figure img,.rest) {transition:filter .45s ease}
 }
 </style>
 <script>

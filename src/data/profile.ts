@@ -26,7 +26,8 @@ export const profile = {
         'Realizo operaciones de Red Team para evaluar la seguridad de la organización desde la perspectiva de un atacante.',
         'Simulo escenarios de ataque para comprobar cómo responden los controles de prevención y detección.',
         'Identifico rutas de ataque y evalúo el impacto de las debilidades que encuentro durante los ejercicios.',
-        'Documento los hallazgos y propongo medidas para mejorar las defensas.',
+        'Documento los hallazgos de los ejercicios de Red Team.',
+        'Propongo medidas para mitigar las debilidades identificadas.',
       ],
     },
     {
@@ -85,7 +86,7 @@ export const profile = {
     ] },
     { country: 'Bolivia', year: 2025, event: 'CITC', results: [['CITC CTF', 2]] },
     { country: 'Argentina', year: 2025, event: 'Ekoparty', results: [['Faraday CTF', 2], ['MalwareSpace CTF', 3]] },
-    { country: 'México', year: 2026, event: 'HackMex', results: [['Clasificatorio', 1]] },
+    { country: 'México', year: 2026, event: 'HackMex', results: [['Clasificatorio', 1], ['Presencial', 1]] },
     { country: 'México', year: 2025, event: 'HackMex', results: [['Clasificatorio', 2], ['Presencial', 3]] },
     { country: null, year: 2026, event: 'Online', results: [
       ['OffSec The Gauntlet — Arctic Howl', 1], ['HTB GSCB (Global CyberSecurity Benchmark) — Project Nightfall', 1], ['HTB Cyber Apocalypse — The Salt Crown', 3],
@@ -100,7 +101,8 @@ export const englishJobs = [
       'I conduct red team operations to assess the organization’s security from an attacker’s perspective.',
       'I simulate attacks to test how prevention and detection controls respond.',
       'I identify attack paths and assess the impact of weaknesses uncovered during exercises.',
-      'I document findings and recommend ways to strengthen defenses.',
+      'I document findings from red team exercises.',
+      'I recommend measures to mitigate the weaknesses identified.',
     ],
   },
   {
