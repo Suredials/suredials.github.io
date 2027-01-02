@@ -21,7 +21,7 @@ const motion = {
   {['night','day'].map(time => <img alt="" class:list={['land',time]} src={`/images/scenes/${pose}-${time}.webp`} width="1024" height="758" loading="lazy" decoding="async"/>)}
   <div class="figure">
     <img src={sprite} alt={poses[pose]} loading="lazy" decoding="async"/>
-    <img class="breath" src={sprite} alt="" loading="lazy" decoding="async"/>
+    <img class={pose === 'sleep' ? 'breath' : 'tail'} src={sprite} alt="" loading="lazy" decoding="async"/>
     {pose === 'sleep' && <span class="dream" aria-hidden="true"><i>z</i><i>z</i><i>Z</i></span>}
     {motion.eyes.length > 0 && <svg class="eyes" aria-hidden="true" viewBox={`0 0 200 ${motion.height}`} preserveAspectRatio="xMidYMax meet">
       {motion.eyes.map(([x,y,rx,ry,angle]) => (
@@ -53,34 +53,47 @@ const motion = {
 .figure::before {content:"";position:absolute;inset:92% 4% -5%;background:radial-gradient(ellipse,#041227b0,transparent 70%)}
 .figure img {position:relative;width:100%;height:100%;object-fit:contain;object-position:center bottom;filter:brightness(.87)}
 :global([data-theme=light]) .figure img {filter:brightness(1.02)}
-.figure .breath,.eyes {position:absolute;inset:0;width:100%;height:100%;display:none}
+.figure .tail,.figure .breath,.eyes {position:absolute;inset:0;width:100%;height:100%;display:none}
 @media(prefers-reduced-motion:reduce) {.dream {display:none}}
 @media(prefers-reduced-motion:no-preference) {
-  .figure .breath,.eyes {display:block}
+  .figure .tail,.figure .breath,.eyes {display:block}
   .sleep .figure .breath {
     mask-image:radial-gradient(ellipse var(--patch),black 48%,transparent 100%);
     animation:lift 4.8s ease-in-out infinite paused;
   }
   .laptop,.study {--tail-direction:-1}
-  .laptop {--patch:21% 34% at 12% 39%;--pivot:25% 73%}
-  .study {--patch:25% 29% at 12% 55%;--pivot:28% 84%}
-  .reading {--patch:23% 31% at 94% 58%;--pivot:76% 84%}
-  .vista:not(.sleep) .figure img:first-child {
-    mask-image:radial-gradient(ellipse var(--patch),transparent 55%,black 77%);
+  /* Recortes en el marco exacto de cada pose. Solo se solapan en la raíz. */
+  .laptop .figure {
+    width:49.5%;height:auto;aspect-ratio:1236/1182;
+    --body:polygon(31% 0,100% 0,100% 100%,0 100%,0 76%,13% 76%,19% 61%,29% 48%);
+    --tail:polygon(0 20%,30% 20%,35% 53%,29% 66%,19% 78%,0 78%);
+    --pivot:17% 74%;
   }
-  .vista:not(.sleep) .figure .breath {
-    mask-image:radial-gradient(ellipse var(--patch),black 78%,transparent 98%);
-    transform-origin:var(--pivot);
+  .study .figure {
+    width:45.5%;height:auto;aspect-ratio:507/577;
+    --body:polygon(33% 0,100% 0,100% 100%,0 100%,0 84%,20% 84%,25% 72%,35% 61%);
+    --tail:polygon(0 40%,33% 40%,40% 60%,34% 76%,23% 86%,0 86%);
+    --pivot:19% 83%;
   }
-  .dream {position:absolute;left:79%;top:6%;color:var(--accent);font:700 clamp(15px,1.4vw,26px)/1 'Outfit Variable',sans-serif}
+  .reading .figure {
+    height:auto;aspect-ratio:1735/874;
+    --body:polygon(0 0,71% 0,73% 43%,79% 55%,83% 69%,80% 86%,80% 100%,0 100%);
+    --tail:polygon(72% 5%,100% 5%,100% 88%,78% 88%,71% 65%,69% 43%);
+    --pivot:80% 74%;
+  }
+  .vista:not(.sleep) .figure img:first-child {clip-path:var(--body);z-index:1}
+  .figure .tail {clip-path:var(--tail);transform-origin:var(--pivot)}
+  .eyes {z-index:2}
+  .dream {position:absolute;left:79%;top:6%;color:#fff;font:700 clamp(19px,1.65vw,38px)/1 'Outfit Variable',sans-serif}
   .dream i {position:absolute;font-style:normal;opacity:0;animation:drift 4.8s ease-in-out infinite paused}
+  .dream i:first-child {font-size:.86em}
   .dream i:nth-child(2) {animation-delay:-1.6s}
-  .dream i:last-child {animation-delay:-3.2s}
+  .dream i:last-child {font-size:1.12em;animation-delay:-3.2s}
   @keyframes drift {
     0% {transform:translate(0,.35em) scale(.65)}
-    24%,65% {opacity:.86}
+    24%,65% {opacity:1}
     48% {transform:translate(.55em,-1.1em) rotate(9deg)}
-    100% {transform:translate(1.45em,-3em) scale(1.25);opacity:0}
+    100% {transform:translate(1.35em,-2.65em) scale(1.25);opacity:0}
   }
   .sleep {--patch:26% 44% at 36% 19%}
   .sleep .figure .breath {animation-duration:3.8s}
