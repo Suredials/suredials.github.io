@@ -61,22 +61,20 @@ const motion = {
     mask-image:radial-gradient(ellipse var(--patch),black 48%,transparent 100%);
     animation:lift 4.8s ease-in-out infinite paused;
   }
-  .laptop {--patch:21% 34% at 12% 39%;--pivot:25% 73%;--swing:-6deg;--period:4.6s}
-  .study {--patch:25% 29% at 12% 55%;--pivot:28% 84%;--swing:-7deg;--period:5.2s}
-  .reading {--patch:23% 31% at 94% 58%;--pivot:76% 84%;--swing:7deg;--period:4.2s}
+  .laptop,.study {--tail-direction:-1}
+  .laptop {--patch:21% 34% at 12% 39%;--pivot:25% 73%}
+  .study {--patch:25% 29% at 12% 55%;--pivot:28% 84%}
+  .reading {--patch:23% 31% at 94% 58%;--pivot:76% 84%}
   .vista:not(.sleep) .figure img:first-child {
     mask-image:radial-gradient(ellipse var(--patch),transparent 55%,black 77%);
   }
   .vista:not(.sleep) .figure .breath {
     mask-image:radial-gradient(ellipse var(--patch),black 78%,transparent 98%);
     transform-origin:var(--pivot);
-    animation-name:tail-sway;
-    animation-duration:var(--period);
+    animation:var(--kernel-sway) paused;
   }
-  @keyframes tail-sway {
-    0%,70%,100% {rotate:0deg}
-    32% {rotate:var(--swing)}
-    84% {rotate:calc(var(--swing) * -.35)}
+  .vista.visible:not(.sleep) .figure .breath {
+    animation-play-state:running;
   }
   .dream {position:absolute;left:79%;top:6%;color:var(--accent);font:700 clamp(15px,1.4vw,26px)/1 'Outfit Variable',sans-serif}
   .dream i {position:absolute;font-style:normal;opacity:0;animation:drift 4.8s ease-in-out infinite paused}

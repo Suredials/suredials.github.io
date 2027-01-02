@@ -5,7 +5,13 @@
   inherits: true;
   initial-value: #081632;
 }
+@keyframes kernel-sway {
+  0%,100% {rotate:calc(-3deg * var(--tail-direction,1))}
+  48% {rotate:calc(7deg * var(--tail-direction,1))}
+  75% {rotate:calc(1deg * var(--tail-direction,1))}
+}
 :root {
+  --kernel-sway:kernel-sway 5.6s ease-in-out infinite;
   --inicio-bg:var(--background);
   --page-fill:var(--scene-color,var(--background));
   background-color:var(--page-fill);
