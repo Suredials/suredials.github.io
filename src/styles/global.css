@@ -355,7 +355,7 @@ footer { position:absolute; bottom:2rem; inset-inline:6%; text-align:center; }
     padding-bottom:calc(var(--art-width) * .74);
   }
   #sobre-mi,#formacion {--art-width:min(100vw,56svh);padding-bottom:calc(var(--art-width) * .67)}
-  #blog {grid-template-rows:auto;align-content:center}
+  #blog {align-content:start;padding-top:clamp(76px,14svh,140px)}
   #sobre-mi p {margin-top:.55rem}
   #formacion .education {margin-top:.85rem}
   #formacion .education li {padding:.45rem 0}
