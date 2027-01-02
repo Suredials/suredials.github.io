@@ -22,26 +22,6 @@ const stars = Array.from({length:52}, (_,i) => {
 }).join(',');
 const sprite = `/images/poses/${pose === 'sleep' ? 'rest' : pose}.webp?v=4`;
 // Centros, radios y ángulo de cada párpado en coordenadas de la ilustración.
-// Cada cola tiene su propio contorno y articulación en el lienzo de 200 unidades.
-// El límite del cuerpo sigue el pelaje de la cadera, lejos de las orejas.
-const joint = {
-  laptop: {
-    pivot:'18% 78%',
-    tail:'0,40 56,40 56,67 59,71 58,78 57,88 53,94 53,100 54,106 59,115 58,130 44,157 37,181 0,181',
-    body:'0,0 200,0 200,192 0,192 0,179 31,177 35,156 42,134 49,118 50,102 53,94 57,88 58,78 59,71 59,40 0,40',
-  },
-  study: {
-    pivot:'22% 86%',
-    tail:'0,96 57,96 60,111 67,118 68,125 66,135 64,145 58,165 52,186 54,213 0,225',
-    body:'0,0 200,0 200,228 0,228 0,220 49,211 43,193 45,176 52,157 59,145 64,135 68,125 69,118 66,110 66,96 0,96',
-  },
-  reading: {
-    pivot:'79% 75%',
-    tail:'144,9 200,9 200,91 155,87 148,76 150,61 146,50 145,45 144,44',
-    body:'0,0 144,0 144,44 148,48 155,57 160,70 159,79 151,90 151,101 0,101',
-  },
-  sleep: null,
-}[pose];
 const motion = {
   laptop: {height:191.26, eyes:[[109,49,7,6,12],[128,54,4,5,12]]},
   study: {height:227.61, eyes:[[102,54,8,6,-21],[125,44,6,6,-21]]},
@@ -54,17 +34,7 @@ const motion = {
   {['night','day'].map(time => <img alt="" class:list={['land',time]} src={`/images/scenes/${pose}-${time}.webp`} width="1024" height="758" loading="lazy" decoding="async"/>)}
   <div class="figure">
     <img src={sprite} alt={poses[pose]} loading="lazy" decoding="async"/>
-    {joint ? (
-      <svg class="puppet" aria-hidden="true" viewBox={`0 0 200 ${motion.height}`} style={{'--pivot':joint.pivot}}>
-        <defs>
-          <image id={pose+'-art'} href={sprite} width="200" height={motion.height}/>
-          <clipPath id={pose+'-tail'}><polygon points={joint.tail}/></clipPath>
-          <clipPath id={pose+'-body'}><polygon points={joint.body}/></clipPath>
-        </defs>
-        <g class="tail"><use href={'#'+pose+'-art'} clip-path={`url(#${pose}-tail)`}/></g>
-        <use href={'#'+pose+'-art'} clip-path={`url(#${pose}-body)`}/>
-      </svg>
-    ) : <canvas aria-hidden="true" data-pose={pose}></canvas>}
+    <canvas aria-hidden="true" data-pose={pose}></canvas>
     {pose === 'sleep' && <span class="dream" aria-hidden="true"><i>z</i><i>z</i><i>Z</i></span>}
     {motion.eyes.length > 0 && <svg class="eyes" aria-hidden="true" viewBox={`0 0 200 ${motion.height}`} preserveAspectRatio="xMidYMax meet">
       {motion.eyes.map(([x,y,rx,ry,angle]) => (
@@ -101,11 +71,10 @@ const motion = {
 :global([data-theme=light]) .day {opacity:1}
 .figure {position:absolute;left:54%;bottom:17%;width:58%;height:64%;translate:-50%}
 .figure::before {content:"";position:absolute;inset:92% 4% -5%;background:radial-gradient(ellipse,#041227b0,transparent 70%)}
-.puppet {display:none;position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.puppet,.figure canvas {filter:brightness(.87)}
+.figure canvas {filter:brightness(.87)}
 .figure img {position:relative;width:100%;height:100%;object-fit:contain;object-position:center bottom;filter:brightness(.87)}
-:global([data-theme=light]) :is(.figure img,.figure canvas,.puppet) {filter:brightness(1.02)}
-.figure canvas {position:absolute;inset:-5% 0;width:100%;height:110%;display:none}
+:global([data-theme=light]) :is(.figure img,.figure canvas) {filter:brightness(1.02)}
+.figure canvas {position:absolute;inset:-5% -10%;width:120%;height:110%;display:none}
 .figure canvas.ready {display:block}
 .figure:has(canvas.ready) img {opacity:0}
 .eyes {position:absolute;inset:0;width:100%;height:100%;display:none}
@@ -115,10 +84,6 @@ const motion = {
 @media(prefers-reduced-motion:reduce) {.dream {display:none}}
 @media(prefers-reduced-motion:no-preference) {
   .eyes {display:block;z-index:2}
-  .puppet {display:block}
-  .vista:not(.sleep) .figure img {opacity:0}
-  .puppet .tail {transform-origin:var(--pivot);transform-box:view-box}
-  .laptop,.study {--tail-direction:-1}
   .dream {position:absolute;left:79%;top:6%;color:#fff;font:700 clamp(19px,1.65vw,38px)/1 'Outfit Variable',sans-serif}
   .dream i {position:absolute;font-style:normal;opacity:0;animation:drift 4.8s ease-in-out infinite paused}
   .dream i:first-child {font-size:.86em}
@@ -179,7 +144,7 @@ const motion = {
 
 @media(prefers-reduced-motion:no-preference){
  .land,.sky {transition:opacity .45s ease}
- :is(.figure img,.figure canvas,.puppet) {transition:filter .45s ease}
+ :is(.figure img,.figure canvas) {transition:filter .45s ease}
 }
 </style>
 <script>
