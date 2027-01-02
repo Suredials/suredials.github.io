@@ -11,7 +11,6 @@
   75% {rotate:calc(1deg * var(--tail-direction,1))}
 }
 :root {
-  --kernel-sway:kernel-sway 5.6s ease-in-out infinite;
   --inicio-bg:var(--background);
   --page-fill:var(--scene-color,var(--background));
   background-color:var(--page-fill);
@@ -132,7 +131,7 @@ section.scene h2 {
   font: 400 clamp(1.125rem, 1.6vw, 1.375rem)/1.65 'DM Sans Variable', sans-serif;
 }
 
-.hero.offscreen * { animation-play-state: paused !important; }
+.hero.offscreen :not(.tail) { animation-play-state: paused !important; }
 
 @media (prefers-reduced-motion: no-preference) {
   @keyframes guide-down {
@@ -381,4 +380,21 @@ footer { position:absolute; bottom:2rem; inset-inline:6%; text-align:center; }
   #formacion .education li {font-size:.88rem;padding:.32rem 0;gap:.45rem}
   #formacion .education small {font-size:.83rem}
   #formacion .education span {font-size:.8rem;padding:.27rem .38rem}
+}
+
+/* Las cuatro colas comparten la misma línea de tiempo aunque cambie la escena. */
+@media (prefers-reduced-motion:no-preference) {
+  .hero .tail, .vista:not(.sleep) .figure .breath {
+    animation:kernel-sway 5.6s ease-in-out infinite;
+  }
+}
+@media(min-width:960px) and (max-height:700px) {
+  #sobre-mi,#formacion,#competiciones,#experiencia .experience-content {padding-block:72px 16px}
+  #sobre-mi p {font-size:1rem;line-height:1.45;margin-top:.65rem}
+  #formacion .education {margin-top:1rem}
+  #competiciones fieldset {margin-top:.5rem;padding:.75rem}
+  #competiciones li {padding-block:.15rem}
+  #experiencia ol > li {padding-bottom:.25rem}
+  #experiencia .position {line-height:1.25;margin-top:.1rem}
+  #experiencia small {display:inline;margin-left:.4rem}
 }

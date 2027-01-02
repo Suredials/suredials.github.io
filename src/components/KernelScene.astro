@@ -57,7 +57,7 @@ const motion = {
 @media(prefers-reduced-motion:reduce) {.dream {display:none}}
 @media(prefers-reduced-motion:no-preference) {
   .figure .breath,.eyes {display:block}
-  .figure .breath {
+  .sleep .figure .breath {
     mask-image:radial-gradient(ellipse var(--patch),black 48%,transparent 100%);
     animation:lift 4.8s ease-in-out infinite paused;
   }
@@ -71,10 +71,6 @@ const motion = {
   .vista:not(.sleep) .figure .breath {
     mask-image:radial-gradient(ellipse var(--patch),black 78%,transparent 98%);
     transform-origin:var(--pivot);
-    animation:var(--kernel-sway) paused;
-  }
-  .vista.visible:not(.sleep) .figure .breath {
-    animation-play-state:running;
   }
   .dream {position:absolute;left:79%;top:6%;color:var(--accent);font:700 clamp(15px,1.4vw,26px)/1 'Outfit Variable',sans-serif}
   .dream i {position:absolute;font-style:normal;opacity:0;animation:drift 4.8s ease-in-out infinite paused}
@@ -91,7 +87,7 @@ const motion = {
   .lid {animation:close-eyes 6.4s linear infinite paused;transform:scaleY(0)}
   .study .lid {animation-duration:5.7s}
   .reading .lid {animation-duration:7.2s}
-  .vista.visible :is(.lid,.breath,.dream i) {animation-play-state:running}
+  .vista.visible.sleep .figure .breath,.vista.visible :is(.lid,.dream i) {animation-play-state:running}
   @keyframes lift {50% {translate:0 -1.8%}}
   @keyframes close-eyes {
     0%,38%,42%,100% {transform:scaleY(0)}

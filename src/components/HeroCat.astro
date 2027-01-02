@@ -64,7 +64,7 @@ import Companion from './Companion.astro';
     aspect-ratio:1;
     position: absolute;
     width: min(max(32vw, 44svh), 44vw, 58svh, 45rem);
-    right: max(clamp(4vw, 12vw - 77px, 7vw), (100% - 1440px) / 2);
+    right: max(clamp(4vw, 12vw - 77px, 7vw), (100% - 90rem) / 2);
     bottom: min(8%, clamp(4vw, 12svh - 2vw, 6vw));
     pointer-events: none;
   }
@@ -154,7 +154,6 @@ import Companion from './Companion.astro';
     }
   }
   @media (prefers-reduced-motion: no-preference) {
-    .tail { animation: var(--kernel-sway); }
     :global([data-theme=light]) .face-glow::before {opacity:.12}
   .lids { animation: blink 6.8s linear infinite; }
     @keyframes blink {
