@@ -63,9 +63,9 @@ const motion = {
 @media(prefers-reduced-motion:reduce) {.dream {display:none}}
 @media(prefers-reduced-motion:no-preference) {
   .figure .tail,.eyes {display:block}
-  .sleep .figure img {
+  .figure {
     transform-origin:50% 96%;
-    animation:breathe 3.8s ease-in-out infinite paused;
+    animation:kernel-breathe 3.8s ease-in-out infinite paused;
   }
   .laptop,.study {--tail-direction:-1}
   /* Recortes en el marco exacto de cada pose. Solo se solapan en la raíz. */
@@ -104,8 +104,8 @@ const motion = {
   .lid {animation:close-eyes 6.4s linear infinite paused;transform:scaleY(0)}
   .study .lid {animation-duration:5.7s}
   .reading .lid {animation-duration:7.2s}
-  .vista.visible.sleep .figure img,.vista.visible :is(.lid,.dream i) {animation-play-state:running}
-  @keyframes breathe {50% {scale:1 1.016}}
+  .vista.visible .figure,.vista.visible :is(.lid,.dream i) {animation-play-state:running}
+  .sleep .figure {--inhale:1.016}
   @keyframes close-eyes {
     0%,38%,42%,100% {transform:scaleY(0)}
     39.5%,40.5% {transform:scaleY(1)}
@@ -131,16 +131,22 @@ const motion = {
   .laptop {--edge:linear-gradient(270deg,transparent 24%,#000 42%)}
   .laptop .figure {left:40%}
   .study .figure {left:62%}
-  .reading {
-    width:min(78vw,133svh);
-    --edge:linear-gradient(90deg,transparent,#000 39%);
+  .reading,.sleep {
+    width:100%;
+    clip-path:none;
+    --edge:linear-gradient(#000,#000);
+    --vertical:linear-gradient(transparent calc(100% - 76svh),#000 calc(100% - 44svh),#000 92%,transparent);
   }
-  .reading .figure {left:54%;width:55%}
+  .reading {bottom:-4vw;--vertical:linear-gradient(transparent 22%,#000 53%,#000 92%,transparent)}
+  .reading .figure {left:55%;width:min(47%,88svh)}
   .sleep {
-    width:min(72vw,135svh);
-    --edge:linear-gradient(90deg,transparent 20%,#000 40%);
-    --vertical:linear-gradient(transparent 8%,#000 25%);
+    bottom:min(0px,calc(max(12svh,88px) - 11vw));
+    --vertical:linear-gradient(transparent 48%,#000 71%);
   }
+}
+@media(min-width:960px) and (min-aspect-ratio:2/1) {
+  .sleep {width:200svh;right:50%;translate:50%;bottom:-10svh;--edge:linear-gradient(90deg,transparent,#000 17%,#000 83%,transparent)}
+  .reading {--vertical:linear-gradient(transparent calc(100% - 91svh - 4vw),#000 calc(100% - 46svh - 4vw),#000 92%,transparent)}
 }
 @media(max-width:959px) {
   .vista,.laptop {
@@ -158,6 +164,14 @@ const motion = {
 }
 </style>
 <script>
+  // Las imágenes diferidas pueden empezar a animarse en fotogramas distintos.
+  const syncTails = () => {
+    for (const animation of document.getAnimations()) {
+      if (animation instanceof CSSAnimation && animation.animationName === "kernel-sway") animation.startTime = 0;
+    }
+  };
+  syncTails();
+  matchMedia("(prefers-reduced-motion: reduce)").addEventListener("change", syncTails);
   const observer = new IntersectionObserver(entries => {
     for (const entry of entries) entry.target.classList.toggle('visible', entry.isIntersecting);
   });

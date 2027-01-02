@@ -110,13 +110,14 @@ import { profile } from '../data/profile';
           for (const entry of entries) {
             if (!entry.isIntersecting) continue;
             reveal.unobserve(entry.target);
-            if (motion.matches) continue;
+            // No volver a ocultar la escena ya visible al abrir un enlace directo.
+            if (motion.matches || entry.target.id === location.hash.slice(1)) continue;
             const items = entry.target.querySelectorAll(
-              ':scope > :not(.cue-track,footer)'
+              ':scope > :not(.cue-track,.vista)'
             );
             items.forEach((item, i) => {
-              item.animate([{opacity:.25,translate:'0 8px'}, {opacity:1,translate:'0 0'}], {
-                duration:360, delay:Math.min(i,3)*55, easing:'cubic-bezier(.2,.75,.3,1)', fill:'backwards'
+              item.animate([{opacity:.55,translate:'0 6px'}, {opacity:1,translate:'0 0'}], {
+                duration:280, delay:Math.min(i,3)*40, easing:'cubic-bezier(.2,.75,.3,1)', fill:'backwards'
               });
             });
           }

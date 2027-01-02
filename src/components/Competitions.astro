@@ -95,6 +95,8 @@ const locations = [
     .map-pin:hover { scale:1.12; }
   }
   @media(min-width:901px) {
+    .map-pin:last-of-type {width:2.85rem;height:2.85rem}
+    .map-pin:last-of-type svg {width:1.85rem}
     #competiciones {grid-template-rows:auto 1fr;align-content:stretch}
     fieldset {grid-template-columns:1fr repeat(2,minmax(0,.52fr));grid-template-rows:auto auto 1fr;gap:.7rem 1rem;margin-top:1rem}
     .choice-1,.choice-3 {grid-column:3}
