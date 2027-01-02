@@ -27,7 +27,7 @@ const motion = {
   {['night','day'].map(time => <img alt="" class:list={['land',time]} src={`/images/scenes/${pose}-${time}.webp`} width="1024" height="758" loading="lazy" decoding="async"/>)}
   <div class="figure">
     <img src={sprite} alt={poses[pose]} loading="lazy" decoding="async"/>
-    <img class={pose === 'sleep' ? 'breath' : 'tail'} src={sprite} alt="" loading="lazy" decoding="async"/>
+    {pose !== 'sleep' && <img class="tail" src={sprite} alt="" loading="lazy" decoding="async"/>}
     {pose === 'sleep' && <span class="dream" aria-hidden="true"><i>z</i><i>z</i><i>Z</i></span>}
     {motion.eyes.length > 0 && <svg class="eyes" aria-hidden="true" viewBox={`0 0 200 ${motion.height}`} preserveAspectRatio="xMidYMax meet">
       {motion.eyes.map(([x,y,rx,ry,angle]) => (
@@ -59,13 +59,13 @@ const motion = {
 .figure::before {content:"";position:absolute;inset:92% 4% -5%;background:radial-gradient(ellipse,#041227b0,transparent 70%)}
 .figure img {position:relative;width:100%;height:100%;object-fit:contain;object-position:center bottom;filter:brightness(.87)}
 :global([data-theme=light]) .figure img {filter:brightness(1.02)}
-.figure .tail,.figure .breath,.eyes {position:absolute;inset:0;width:100%;height:100%;display:none}
+.figure .tail,.eyes {position:absolute;inset:0;width:100%;height:100%;display:none}
 @media(prefers-reduced-motion:reduce) {.dream {display:none}}
 @media(prefers-reduced-motion:no-preference) {
-  .figure .tail,.figure .breath,.eyes {display:block}
-  .sleep .figure .breath {
-    mask-image:radial-gradient(ellipse var(--patch),black 48%,transparent 100%);
-    animation:lift 4.8s ease-in-out infinite paused;
+  .figure .tail,.eyes {display:block}
+  .sleep .figure img {
+    transform-origin:50% 96%;
+    animation:breathe 3.8s ease-in-out infinite paused;
   }
   .laptop,.study {--tail-direction:-1}
   /* Recortes en el marco exacto de cada pose. Solo se solapan en la raíz. */
@@ -101,13 +101,11 @@ const motion = {
     48% {transform:translate(.55em,-1.1em) rotate(9deg)}
     100% {transform:translate(1.35em,-2.65em) scale(1.25);opacity:0}
   }
-  .sleep {--patch:26% 44% at 36% 19%}
-  .sleep .figure .breath {animation-duration:3.8s}
   .lid {animation:close-eyes 6.4s linear infinite paused;transform:scaleY(0)}
   .study .lid {animation-duration:5.7s}
   .reading .lid {animation-duration:7.2s}
-  .vista.visible.sleep .figure .breath,.vista.visible :is(.lid,.dream i) {animation-play-state:running}
-  @keyframes lift {50% {translate:0 -1.8%}}
+  .vista.visible.sleep .figure img,.vista.visible :is(.lid,.dream i) {animation-play-state:running}
+  @keyframes breathe {50% {scale:1 1.016}}
   @keyframes close-eyes {
     0%,38%,42%,100% {transform:scaleY(0)}
     39.5%,40.5% {transform:scaleY(1)}
@@ -120,12 +118,29 @@ const motion = {
 .sleep .figure {left:49.5%;bottom:15%;width:53%;height:39%}
 .sleep .figure::before {inset:87% -4% -6%;background:radial-gradient(ellipse,#041227bf 25%,transparent 72%)}
 @media(min-width:960px) {
-  .study .figure {left:56%}
-  .reading .figure {left:49%;width:58%}
-  .laptop .figure {left:47%}
-
-  .sleep {width:min(58vw,109svh);mask-image:linear-gradient(transparent,#000 20%),linear-gradient(90deg,transparent,#000 24%)}
-  .reading {width:min(61vw,112svh)}
+  /* El paisaje puede entrar bajo la columna de texto sin difuminar a Kernel. */
+  .vista {
+    width:min(65vw,130svh);
+    mask-image:none;
+    --edge:linear-gradient(90deg,transparent 24%,#000 43%);
+    --vertical:linear-gradient(transparent 6%,#000 22%,#000 90%,transparent);
+  }
+  .vista {clip-path:inset(0 0 0 2px)}
+  .laptop {clip-path:inset(0 2px 0 0)}
+  .land,.sky {mask-image:var(--edge),var(--vertical);mask-repeat:no-repeat;mask-composite:intersect}
+  .laptop {--edge:linear-gradient(270deg,transparent 24%,#000 42%)}
+  .laptop .figure {left:40%}
+  .study .figure {left:62%}
+  .reading {
+    width:min(78vw,133svh);
+    --edge:linear-gradient(90deg,transparent,#000 39%);
+  }
+  .reading .figure {left:54%;width:55%}
+  .sleep {
+    width:min(72vw,135svh);
+    --edge:linear-gradient(90deg,transparent 20%,#000 40%);
+    --vertical:linear-gradient(transparent 8%,#000 25%);
+  }
 }
 @media(max-width:959px) {
   .vista,.laptop {

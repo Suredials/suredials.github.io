@@ -347,6 +347,7 @@ footer { position:absolute; bottom:2rem; inset-inline:6%; text-align:center; }
 
 :is(#sobre-mi,#formacion,#blog,#contacto) {overflow-x:clip}
 @media(min-width:960px) {
+  :is(#sobre-mi,#formacion,#blog,#contacto) > :not(.vista,.cue-track) {z-index:1}
   #sobre-mi {grid-template-columns:1fr 49%;align-content:center}
   #sobre-mi > :not(.vista,.cue-track) {grid-column:2}
   #formacion {grid-template-columns:53% 1fr}
