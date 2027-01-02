@@ -2,6 +2,7 @@
 import outfit from '@fontsource-variable/outfit/files/outfit-latin-wght-normal.woff2?url';
 import Library from '../components/Library.astro';
 import Competitions from '../components/Competitions.astro';
+import KernelScene from '../components/KernelScene.astro';
 import SceneArrow from '../components/SceneArrow.astro';
 import Certifications from '../components/Certifications.astro';
 import SceneNav from '../components/SceneNav.astro';
@@ -69,7 +70,7 @@ import { profile } from '../data/profile';
         <div class="bio">
           {profile.description.es.split('\n\n').map(paragraph => <p>{paragraph}</p>)}
         </div>
-        <div class="laptop illustration"><img src="/images/terraza.webp?v=2" width="1024" height="758" loading="lazy" alt="Kernel frente a su portátil." /></div>
+        <KernelScene pose="laptop" />
         <SceneArrow to="formacion" />
       </section>
       <section class="scene" id="formacion" aria-labelledby="study-title">
@@ -84,6 +85,7 @@ import { profile } from '../data/profile';
             </li>
           ))}</ul>
         </div>
+        <KernelScene pose="study" />
         <SceneArrow to="experiencia" />
       </section>
       <Experience />
@@ -95,9 +97,7 @@ import { profile } from '../data/profile';
           <p>Gracias por llegar hasta aquí.</p>
           <small>Los canales de contacto aún no están disponibles.</small>
         </div>
-        <div class="sleep illustration" role="img" aria-label="Kernel duerme acurrucado.">
-          <img src="/images/balcon.webp?v=2" width="1024" height="758" fetchpriority="low" alt="" />
-        </div>
+        <KernelScene pose="sleep" />
         <SceneArrow to="inicio" />
         <footer>© {new Date().getFullYear()} {profile.name}</footer>
       </section>

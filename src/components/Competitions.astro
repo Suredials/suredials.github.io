@@ -2,7 +2,6 @@
 import { profile } from '../data/profile';
 import SceneArrow from './SceneArrow.astro';
 
-
 const locations = [
   { city: 'Buenos Aires', x: 67.53, y: 72.48 },
   { city: 'La Paz', x: 57.81, y: 54.48 },
@@ -13,27 +12,32 @@ const locations = [
 <section class="scene" id="competiciones" aria-labelledby="ctf-title">
   <h2 id="ctf-title">Competiciones</h2>
   <fieldset>
-    <legend class="sr-only">Filtrar resultados por sede</legend>
+    <legend class="sr-only">Selecciona una sede para consultar los resultados</legend>
     {locations.map(({city}, i) => (
       <>
         <input type="radio" name="sede" id={'sede-'+i} checked={i===0}/>
-        <label for={'sede-'+i}>{city ?? 'En línea'}</label>
-        <div class="results">
+        <label class:list={['location-choice', `choice-${i}`]} for={'sede-'+i}>
+          <span>{city ?? 'En línea'}</span>
+        </label>
+        <div class="results" aria-live="polite">
           {profile.competitions.filter(event=>event.city===city).map(event=>(
             <article>
-              <h3>{event.event === 'Online' ? 'En línea' : event.event} · {event.year}</h3>
+              <h3>{event.event === 'Online' ? 'En línea' : event.event} <span>· {event.year}</span></h3>
               <ul>{event.results.map(([name,rank])=>(
-                <li><strong>{rank}.º</strong>{name}</li>
+                <li><strong>{rank}.º</strong><span>{name}</span></li>
               ))}</ul>
             </article>
           ))}
         </div>
       </>
     ))}
-    <div class="map" aria-hidden="true">
+    <div class="map" role="img" aria-label="Mapa de América con sedes en Ciudad de México, La Paz y Buenos Aires, y un marcador para competencias en línea">
+      <span class="map-label label-mexico">México</span>
+      <span class="map-label label-bolivia">Bolivia</span>
+      <span class="map-label label-argentina">Argentina</span>
       {locations.map(({city,x,y},i)=>(
-        <label for={'sede-'+i} style={{left:x+'%',top:y+'%'}} title={city ?? 'En línea'}>
-          <svg viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor" fill="none">
+        <label class="map-pin" for={'sede-'+i} style={{left:x+'%',top:y+'%'}} title={city ?? 'En línea'}>
+          <svg viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor" fill="none" aria-hidden="true">
             {city ? <>
               <path d="M12 22C9 18 4 13 4 9a8 8 0 1 1 16 0c0 4-5 9-8 13Z" fill="currentColor"/>
               <circle cx="12" cy="9" r="3.2" stroke="none" fill="var(--map-color)"/>
@@ -48,48 +52,70 @@ const locations = [
   <SceneArrow to="blog" />
 </section>
 <style>
-  fieldset { --marker:var(--selection); --marker-ink:var(--background); --map-color:var(--marker-ink); --land-filter:brightness(1.28); margin-top: 1.5rem; display:flex; flex-wrap:wrap; gap:.5rem; position:relative; padding-left:46%; min-height:min(38vw,510px); align-content:start;min-width:0; font:500 1rem/1.5 'DM Sans Variable',sans-serif; }
-  input { position:absolute; clip-path:inset(50%); width:1px; height:1px; }
-  label { cursor:pointer; display:grid; place-items:center; min-height:44px; min-width:44px; }
-  fieldset > label { text-align:center; border:1px solid var(--border); background:var(--surface);font:600 1rem "Outfit Variable",sans-serif;border-radius:.65rem;padding:.45rem .75rem; }
-  #competiciones fieldset input:checked + label { background:var(--selection);color:var(--background);border-color:var(--selection); }
-  input:focus-visible + label { outline:2px solid var(--selection); outline-offset:2px; }
-  .results { display:none; width:100%; order:2; }
-  input:checked + label + .results { display:block; }
-  h3 { margin:1.25rem 0 .5rem; font:700 1.35rem 'Outfit Variable',sans-serif; }
-  li { display:flex; gap:1rem; padding:.5rem 0; border-bottom:1px solid var(--border); }
-  strong { color:var(--accent); }
-  .map { position:absolute; left:0; top:50%; translate:0 -50%; width:min(43%,510px); aspect-ratio:1;  }
-  .map::before {
-    content:"";position:absolute;inset:0;background:url('/images/america.svg') center/contain no-repeat;
-    filter:var(--land-filter);
-  }
-  :global([data-theme=light]) fieldset {--marker:#fff;--marker-ink:#103959;--map-color:var(--text);--land-filter:none}
-  :global([data-theme=light]) .map::before {background-image:url('/images/america-dia.svg')}
+  #competiciones { --marker:var(--selection); --marker-ink:var(--background); --map-color:var(--marker-ink); }
 
-
-  .map label {position:absolute;translate:-50% -50%;color:var(--marker)}
-  /* La punta está en y=22 del viewBox de 24, a 10 unidades del centro. */
-  .map svg {width:21px}
-  .map label:not(:last-child) {translate:-50% calc(-50% - 8.75px)}
-  .map label:not(:last-child) svg {stroke:var(--marker-ink);stroke-width:1.2}
-  .map label:last-child svg {color:var(--marker-ink);width:28px;padding:4px;border-radius:50%;filter:none}
-  .map label:last-child::before {content:"";position:absolute;inset:8px;border-radius:50%;background:var(--marker);box-shadow:0 3px #102747;z-index:-1}
-  fieldset > label:hover {border-color:var(--selection)}
-  @media(max-width:900px){
-    fieldset {padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:.5rem;}
-    .results,.map {grid-column:1/-1}
-    .results {min-height:14rem}
-    h3 {margin:.75rem 0 .25rem;font-size:1.18rem}
-    li {padding:.12rem 0;gap:.65rem;font-size:.95rem}
-    .map {position:relative;translate:none;top:auto;width:min(60vw,23svh,330px);order:-1;margin-inline:auto;}
-    fieldset > label {font-size:clamp(.84rem,3.7vw,1rem);padding:.4rem .15rem;}
+  fieldset { position:relative; isolation:isolate; display:grid; grid-template-columns:minmax(0,1.08fr) minmax(20rem,.92fr); grid-template-rows:repeat(4,auto) 1fr; align-items:start; gap:.72rem 1.4rem; margin:1.7rem 0 0; min-width:0; padding:1.15rem; border:1px solid color-mix(in srgb,var(--sky) 22%,transparent); border-radius:1.35rem; background:linear-gradient(145deg,color-mix(in srgb,var(--surface) 60%,transparent),color-mix(in srgb,var(--background-secondary) 78%,transparent)); }
+  input { position:absolute; width:1px; height:1px; clip-path:inset(50%); overflow:hidden; white-space:nowrap; }
+  .location-choice { grid-column:2; display:flex; align-items:center; gap:.72rem; min-height:2.8rem; padding:.55rem .82rem; color:#153451; border:1px solid rgb(255 255 255 / 58%); border-radius:.85rem; background:#d7efff; box-shadow:0 2px 0 rgb(16 47 80 / 12%); cursor:pointer; font:650 clamp(.92rem,1.15vw,1.03rem)/1.25 'Outfit Variable',sans-serif; }
+  .choice-0 { grid-row:1; }
+  .choice-1 { grid-row:2; }
+  .choice-2 { grid-row:3; }
+  .choice-3 { grid-row:4; }
+  input + .choice-1 { background:#d9e9ff; }
+  input + .choice-2 { background:#e8e3ff; }
+  input + .choice-3 { background:#d9f0f1; }
+  #competiciones fieldset input:checked + .location-choice { color:var(--background); background:var(--selection); border-color:var(--selection);font-weight:800;outline:2px solid var(--selection);outline-offset:1px; }
+  input:focus-visible + .location-choice { outline:3px solid var(--accent); outline-offset:3px; }
+  .results { display:none; grid-column:2; grid-row:5; min-width:0; padding:.1rem .2rem .15rem; }
+  input:checked + .location-choice + .results { display:block; }
+  .results article + article { margin-top:1.2rem; }
+  h3 { margin:.15rem 0 .55rem; color:var(--text); font:700 clamp(1.1rem,1.55vw,1.38rem)/1.25 'Outfit Variable',sans-serif; }
+  h3 span { color:var(--text-secondary); font-weight:500; }
+  ul { margin:0; padding:0; list-style:none; }
+  li { display:flex; align-items:baseline; gap:.8rem; padding:.25rem .1rem; border-bottom:1px solid color-mix(in srgb,var(--border) 75%,transparent); color:var(--text-secondary); font:400 clamp(.95rem,1.2vw,1.05rem)/1.4 'DM Sans Variable',sans-serif; }
+  strong { flex:0 0 auto; min-width:2rem; color:var(--accent); font-weight:700; }
+  .map { position:relative; grid-column:1; grid-row:1 / span 5; width:100%; max-width:510px; aspect-ratio:1; align-self:center; overflow:hidden; border-radius:48% 52% 46% 54% / 51% 44% 56% 49%; background:linear-gradient(164deg,color-mix(in srgb,var(--sky) 14%,var(--background-secondary)),color-mix(in srgb,#176184 30%,var(--background))); }
+  .map::before { content:""; position:absolute; inset:0; background:url('/images/america.svg') center/contain no-repeat; filter:brightness(1.28) saturate(.8); opacity:.96; }
+  .map::after { content:""; position:absolute; inset:0; pointer-events:none; background:linear-gradient(180deg,transparent 66%,color-mix(in srgb,var(--background) 42%,transparent)); }
+  :global([data-theme=light]) #competiciones { --marker:#fff; --marker-ink:#21496b; --map-color:#21496b; }
+  :global([data-theme=light]) .map { background:linear-gradient(164deg,#b9e8ff,#78c5ef); }
+  :global([data-theme=light]) .map::before { background-image:url('/images/america-dia.svg'); filter:none; opacity:.92; }
+  .map-pin { position:absolute; z-index:2; display:grid; place-items:center; width:2rem; height:2rem; color:var(--marker); cursor:pointer; translate:-50% -50%; }
+  .map-pin svg { width:1.35rem; overflow:visible; }
+  .map-pin:not(:last-of-type) { translate:-50% calc(-50% - 8px); }
+  .map-pin:not(:last-of-type) svg { stroke:var(--marker-ink); stroke-width:1.2; }
+  .map-pin:last-of-type { width:2.25rem; height:2.25rem; border-radius:50%; color:var(--marker-ink); background:var(--marker); box-shadow:0 3px 0 rgb(8 22 50 / 25%); }
+  .map-pin:last-of-type svg { width:1.45rem; }
+  .map-label { position:absolute; z-index:1; color:color-mix(in srgb,var(--text) 75%,transparent); font:600 .67rem/1 'DM Sans Variable',sans-serif; letter-spacing:.035em; }
+  .label-mexico { left:17%; top:22%; }
+  .label-bolivia { left:53%; top:60%; }
+  .label-argentina { left:60%; top:77%; }
+  @media(hover:hover) {
+    .location-choice:hover { border-color:var(--selection); }
+    .map-pin:hover { scale:1.12; }
   }
-  strong {white-space:nowrap}
+  @media(max-width:900px) {
+    #competiciones { align-content:start; }
+
+    fieldset { grid-template-columns:repeat(2,minmax(0,1fr)); grid-template-rows:auto auto auto 1fr; gap:.5rem .6rem; margin-top:.6rem; padding:.45rem; border-radius:1.1rem; }
+    .map { grid-column:1/-1; grid-row:1; justify-self:center; width:min(60vw,24svh,330px); aspect-ratio:1; margin:0 0 .2rem; }
+    .choice-0,.choice-1,.choice-2,.choice-3 { grid-row:auto; }
+    .location-choice { grid-column:auto;justify-content:center;min-height:44px; padding:.25rem; font-size:clamp(.8rem,3.5vw,.95rem); }
+    .results { grid-column:1/-1; grid-row:4; padding:.5rem .35rem .15rem; }
+    h3 { margin:.3rem 0 .38rem; font-size:1.08rem; }
+    li { padding:.12rem .1rem; gap:.65rem; font-size:.92rem; }
+    .results article + article { margin-top:.5rem; }
+    .map-label { font-size:.58rem; }
+  }
+  @media(max-width:380px) {
+    fieldset { padding:.65rem; }
+    .map { width:min(58vw,26svh,275px); }
+    .location-choice { min-height:2.6rem; }
+  }
   @media(prefers-reduced-motion:no-preference) {
-    fieldset > label {transition:background-color .2s,color .2s,border-color .2s;}
-    .map label {transition:color .2s;}
-    .results article {animation: reveal-results .26s ease-out;}
-    @keyframes reveal-results {from {opacity:0;transform:translateY(6px)}}
+    .location-choice { transition:background-color .2s,color .2s,border-color .2s; }
+    .map-pin { transition:scale .18s ease-out; }
+    .results article { animation:reveal-results .22s ease-out; }
+    @keyframes reveal-results { from { opacity:0; transform:translateY(4px); } }
   }
 </style>

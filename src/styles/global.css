@@ -171,7 +171,6 @@ section.scene h2 {
 footer { position:absolute; bottom:2rem; inset-inline:6%; text-align:center; }
 @media(max-width:760px) {
   #contacto {grid-template-columns:1fr;text-align:center;}
-  #contacto img {width:min(100%,420px);margin:auto;}
 }
 
 :root[data-theme=light] {
@@ -200,9 +199,6 @@ footer { position:absolute; bottom:2rem; inset-inline:6%; text-align:center; }
 
 
 
-.sleep {position:relative;}
-.sleep {width:min(100%,560px);margin:auto}
-
 
 @media(prefers-reduced-motion:no-preference) {
 
@@ -212,11 +208,11 @@ footer { position:absolute; bottom:2rem; inset-inline:6%; text-align:center; }
 #contacto .cue-bar {background:transparent;}
 .scroll-cue.return svg {rotate:180deg;}
 #sobre-mi {align-content:start; padding-top:clamp(72px,10svh,124px);}
-.laptop {width:min(65vw,310px);margin:1rem auto;}
+
 @media(min-width:1000px) {
   #sobre-mi {grid-template-columns: 61% 36%;column-gap:3%;}
-  #sobre-mi > :not(.laptop,.cue-track) {grid-column:1;}
-  .laptop {grid-column:2;grid-row:1/4;width:100%;align-self:center;}
+  #sobre-mi > :not(.vista,.cue-track) {grid-column:1;}
+
   #sobre-mi p {font-size:clamp(1rem,1.22vw,1.21rem);line-height:1.55;}
 }
 @media(max-width:760px) {
@@ -289,7 +285,7 @@ footer { position:absolute; bottom:2rem; inset-inline:6%; text-align:center; }
   .hero {--lift:14.666vw;padding-bottom:0}
   .hero .intro {padding-top:max(60px,min(19svh,42vw))}
   .hero h1 {font-size:15vw}
-  .laptop {width:min(71vw,36svh);margin-block:.75rem 0}
+
   #sobre-mi p {font-size:clamp(1rem,3.9vw,1.05rem);line-height:1.46;margin-top:.75rem}
 }
 
@@ -331,7 +327,7 @@ footer { position:absolute; bottom:2rem; inset-inline:6%; text-align:center; }
 .scroll-cue:active {transform:translateY(2px)}
 @media(max-width:540px) {
   #sobre-mi p {line-height:1.42}
-  .laptop {width:min(68vw,34svh);margin-block:1.15rem 0}
+
   .education li {font-size:.94rem;padding:.63rem 0}
 }
 @media(prefers-reduced-motion:no-preference) {
@@ -343,51 +339,22 @@ footer { position:absolute; bottom:2rem; inset-inline:6%; text-align:center; }
 #experiencia:focus, #sobre-mi:focus {outline:none}
 :is(#experiencia,#sobre-mi):focus-visible h2 {text-decoration:underline var(--accent);text-underline-offset:.18em}
 
-.illustration {
-  position:relative;isolation:isolate;aspect-ratio:1024/758;
-  mask-image:linear-gradient(transparent,#000 26%,#000 88%,transparent);
-}
-.illustration img,#contacto .illustration img {display:block;width:100%;height:auto}
-.illustration::after {content:"";position:absolute;inset:0;background:center/cover var(--day-art);opacity:0}
-[data-theme=light] .illustration::after {opacity:1}
-.laptop {--day-art:url('/images/terraza-dia.webp?v=2')}
-.reading {--day-art:url('/images/muelle-lectura-dia.webp?v=3')}
-.sleep {--day-art:url('/images/balcon-dia.webp?v=2')}
-@media(prefers-reduced-motion:no-preference) {
-  .illustration::after {transition:opacity .42s ease}
-}
 
-:is(#sobre-mi,#blog,#contacto) .illustration {
-  position:absolute;bottom:0;right:0;margin:0;
-  width:min(49vw,100svh);
-  mask-image:linear-gradient(transparent 3%,#000 23%,#000 85%,transparent),linear-gradient(90deg,transparent,#000 16%);
-  mask-composite:intersect;
-}
-#sobre-mi .laptop {grid-area:auto}
-@media(max-width:959px) {
-  #sobre-mi,#blog,#contacto {
-    --art-height:min(74.0234375vw,62svh);
-    grid-template-columns:minmax(0,1fr);overflow-x:clip;
-    padding-bottom:var(--art-height);
-  }
-  #sobre-mi p {margin-top:.55rem}
-  #sobre-mi {padding-bottom:calc(var(--art-height) * .87)}
-  #contacto {gap:1rem}
-  #contacto footer {position:static}
-  :is(#sobre-mi,#blog,#contacto) .illustration {
-    width:min(100%,83.75svh);height:auto;inset-inline:0;margin-inline:auto;
-    mask-image:linear-gradient(transparent 3%,#000 23%,#000 85%,transparent);
-  }
-
-}
+:is(#sobre-mi,#formacion,#blog,#contacto) {overflow-x:clip}
 @media(min-width:960px) {
-  #sobre-mi {grid-template-columns:55% 1fr}
-  #sobre-mi .laptop {width:min(45vw,100svh)}
+  #sobre-mi,#formacion {grid-template-columns:53% 1fr}
+  #sobre-mi > :not(.vista,.cue-track),#formacion > :not(.vista,.cue-track) {grid-column:1}
   #contacto footer {right:52%}
 }
-@media(max-width:959px) and (min-aspect-ratio: 84/100) {
-  :is(#sobre-mi,#blog,#contacto) .illustration {
-    mask-image:linear-gradient(transparent 3%,#000 23%,#000 85%,transparent),linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);
-    mask-composite:intersect;
+@media(max-width:959px) {
+  #sobre-mi,#formacion,#blog,#contacto {
+    --vista-height:min(86vw,46svh);
+    grid-template-columns:minmax(0,1fr);
+    padding-bottom:var(--vista-height);
   }
+  #sobre-mi,#formacion {--vista-height:min(72vw,35svh)}
+  #formacion {padding-bottom:calc(var(--vista-height) + 12px)}
+  #sobre-mi p {margin-top:.55rem}
+  #contacto {gap:1rem}
+  #contacto footer {position:static}
 }
