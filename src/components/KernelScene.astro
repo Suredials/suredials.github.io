@@ -22,6 +22,7 @@ const motion = {
   <div class="figure">
     <img src={sprite} alt={poses[pose]} loading="lazy" decoding="async"/>
     <img class="breath" src={sprite} alt="" loading="lazy" decoding="async"/>
+    {pose === 'sleep' && <span class="dream" aria-hidden="true"><i>z</i><i>z</i><i>Z</i></span>}
     {motion.eyes.length > 0 && <svg class="eyes" aria-hidden="true" viewBox={`0 0 200 ${motion.height}`} preserveAspectRatio="xMidYMax meet">
       {motion.eyes.map(([x,y,rx,ry,angle]) => (
         <g transform={`translate(${x} ${y}) rotate(${angle}) scale(${rx} ${ry})`}>
@@ -53,21 +54,46 @@ const motion = {
 .figure img {position:relative;width:100%;height:100%;object-fit:contain;object-position:center bottom;filter:brightness(.87)}
 :global([data-theme=light]) .figure img {filter:brightness(1.02)}
 .figure .breath,.eyes {position:absolute;inset:0;width:100%;height:100%;display:none}
+@media(prefers-reduced-motion:reduce) {.dream {display:none}}
 @media(prefers-reduced-motion:no-preference) {
   .figure .breath,.eyes {display:block}
   .figure .breath {
     mask-image:radial-gradient(ellipse var(--patch),black 48%,transparent 100%);
     animation:lift 4.8s ease-in-out infinite paused;
   }
-  .laptop {--patch:24% 32% at 10% 38%}
-  .study {--patch:24% 25% at 8% 56%}
-  .reading {--patch:24% 31% at 91% 34%}
+  .laptop {--patch:21% 34% at 12% 39%;--pivot:25% 73%;--swing:-6deg;--period:4.6s}
+  .study {--patch:25% 29% at 12% 55%;--pivot:28% 84%;--swing:-7deg;--period:5.2s}
+  .reading {--patch:23% 31% at 94% 58%;--pivot:76% 84%;--swing:7deg;--period:4.2s}
+  .vista:not(.sleep) .figure img:first-child {
+    mask-image:radial-gradient(ellipse var(--patch),transparent 55%,black 77%);
+  }
+  .vista:not(.sleep) .figure .breath {
+    mask-image:radial-gradient(ellipse var(--patch),black 78%,transparent 98%);
+    transform-origin:var(--pivot);
+    animation-name:tail-sway;
+    animation-duration:var(--period);
+  }
+  @keyframes tail-sway {
+    0%,70%,100% {rotate:0deg}
+    32% {rotate:var(--swing)}
+    84% {rotate:calc(var(--swing) * -.35)}
+  }
+  .dream {position:absolute;left:79%;top:6%;color:var(--accent);font:700 clamp(15px,1.4vw,26px)/1 'Outfit Variable',sans-serif}
+  .dream i {position:absolute;font-style:normal;opacity:0;animation:drift 4.8s ease-in-out infinite paused}
+  .dream i:nth-child(2) {animation-delay:-1.6s}
+  .dream i:last-child {animation-delay:-3.2s}
+  @keyframes drift {
+    0% {transform:translate(0,.35em) scale(.65)}
+    24%,65% {opacity:.86}
+    48% {transform:translate(.55em,-1.1em) rotate(9deg)}
+    100% {transform:translate(1.45em,-3em) scale(1.25);opacity:0}
+  }
   .sleep {--patch:26% 44% at 36% 19%}
   .sleep .figure .breath {animation-duration:3.8s}
   .lid {animation:close-eyes 6.4s linear infinite paused;transform:scaleY(0)}
   .study .lid {animation-duration:5.7s}
   .reading .lid {animation-duration:7.2s}
-  .vista.visible :is(.lid,.breath) {animation-play-state:running}
+  .vista.visible :is(.lid,.breath,.dream i) {animation-play-state:running}
   @keyframes lift {50% {translate:0 -1.8%}}
   @keyframes close-eyes {
     0%,38%,42%,100% {transform:scaleY(0)}
