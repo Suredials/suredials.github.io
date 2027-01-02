@@ -7,11 +7,32 @@ const poses = {
 };
 interface Props { pose: keyof typeof poses }
 const {pose} = Astro.props;
+const sprite = `/images/poses/${pose === 'sleep' ? 'rest' : pose}.webp?v=4`;
+// Centros, radios y ángulo de cada párpado en coordenadas de la ilustración.
+const motion = {
+  laptop: {height:191.26, eyes:[[109,49,7,6,12],[128,54,4,5,12]]},
+  study: {height:227.61, eyes:[[102,54,8,6,-21],[125,44,6,6,-21]]},
+  reading: {height:100.75, eyes:[[51,40,3.5,4,-12],[65,37,6,5,-12]]},
+  sleep: {height:98.55, eyes:[]},
+}[pose];
 ---
 <div class:list={['vista',pose]}>
   <div class="sky" aria-hidden="true"></div>
   {['night','day'].map(time => <img alt="" class:list={['land',time]} src={`/images/scenes/${pose}-${time}.webp`} width="1024" height="758" loading="lazy" decoding="async"/>)}
-  <div class="figure"><img src={`/images/poses/${pose === 'sleep' ? 'rest' : pose}.webp?v=4`} alt={poses[pose]} loading="lazy" decoding="async"/></div>
+  <div class="figure">
+    <img src={sprite} alt={poses[pose]} loading="lazy" decoding="async"/>
+    <img class="breath" src={sprite} alt="" loading="lazy" decoding="async"/>
+    {motion.eyes.length > 0 && <svg class="eyes" aria-hidden="true" viewBox={`0 0 200 ${motion.height}`} preserveAspectRatio="xMidYMax meet">
+      {motion.eyes.map(([x,y,rx,ry,angle]) => (
+        <g transform={`translate(${x} ${y}) rotate(${angle}) scale(${rx} ${ry})`}>
+          <g class="lid">
+            <ellipse rx="1" ry="1" fill="#201e26"/>
+            <path d="M-1 0 Q0 .55 1 0" fill="none" stroke="#090911" stroke-width=".22"/>
+          </g>
+        </g>
+      ))}
+    </svg>}
+  </div>
 </div>
 <style>
 .vista {
@@ -31,6 +52,28 @@ const {pose} = Astro.props;
 .figure::before {content:"";position:absolute;inset:92% 4% -5%;background:radial-gradient(ellipse,#041227b0,transparent 70%)}
 .figure img {position:relative;width:100%;height:100%;object-fit:contain;object-position:center bottom;filter:brightness(.87)}
 :global([data-theme=light]) .figure img {filter:brightness(1.02)}
+.figure .breath,.eyes {position:absolute;inset:0;width:100%;height:100%;display:none}
+@media(prefers-reduced-motion:no-preference) {
+  .figure .breath,.eyes {display:block}
+  .figure .breath {
+    mask-image:radial-gradient(ellipse var(--patch),black 48%,transparent 100%);
+    animation:lift 4.8s ease-in-out infinite paused;
+  }
+  .laptop {--patch:24% 32% at 10% 38%}
+  .study {--patch:24% 25% at 8% 56%}
+  .reading {--patch:24% 31% at 91% 34%}
+  .sleep {--patch:26% 44% at 36% 19%}
+  .sleep .figure .breath {animation-duration:3.8s}
+  .lid {animation:close-eyes 6.4s linear infinite paused;transform:scaleY(0)}
+  .study .lid {animation-duration:5.7s}
+  .reading .lid {animation-duration:7.2s}
+  .vista.visible :is(.lid,.breath) {animation-play-state:running}
+  @keyframes lift {50% {translate:0 -1.8%}}
+  @keyframes close-eyes {
+    0%,38%,42%,100% {transform:scaleY(0)}
+    39.5%,40.5% {transform:scaleY(1)}
+  }
+}
 .laptop {right:auto;left:0;mask-image:linear-gradient(transparent,#000 22%,#000 85%,transparent),linear-gradient(270deg,transparent,#000 22%)}
 .laptop .figure {left:45%;bottom:15%}
 .study .figure {width:52%;height:70%;bottom:14%}
@@ -60,3 +103,9 @@ const {pose} = Astro.props;
  .figure img {transition:filter .45s ease}
 }
 </style>
+<script>
+  const observer = new IntersectionObserver(entries => {
+    for (const entry of entries) entry.target.classList.toggle('visible', entry.isIntersecting);
+  });
+  document.querySelectorAll('.vista').forEach(scene => observer.observe(scene));
+</script>

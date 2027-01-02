@@ -2,10 +2,10 @@
 import { profile } from '../data/profile';
 
 const locations = [
-  { city: 'Buenos Aires', x: 72.04, y: 84.34 },
-  { city: 'La Paz', x: 67.36, y: 71.99 },
-  { city: 'Ciudad de México', x: 45.95, y: 46.81 },
-  { city: null, x: 84, y: 32 },
+  { city: 'Buenos Aires', x: 64.20, y: 76.17 },
+  { city: 'La Paz', x: 56.28, y: 55.88 },
+  { city: 'Ciudad de México', x: 23.34, y: 16.83 },
+  { city: null, x: 78, y: 15 },
 ];
 ---
 <section class="scene" id="competiciones" aria-labelledby="ctf-title">
@@ -30,7 +30,7 @@ const locations = [
         </div>
       </>
     ))}
-    <div class="map" role="img" aria-label="Mapa de América con sedes en Ciudad de México, La Paz y Buenos Aires, y un marcador para competencias en línea">
+    <div class="map" role="img" aria-label="Mapa desde México hasta Tierra del Fuego con sedes en Ciudad de México, La Paz y Buenos Aires, y un marcador para competencias en línea">
       <span class="map-label label-mexico">México</span>
       <span class="map-label label-bolivia">Bolivia</span>
       <span class="map-label label-argentina">Argentina</span>
@@ -82,9 +82,9 @@ const locations = [
   .map-pin:last-of-type { width:2.25rem; height:2.25rem; border-radius:50%; color:var(--marker-ink); background:var(--marker); box-shadow:0 3px 0 rgb(8 22 50 / 25%); }
   .map-pin:last-of-type svg { width:1.45rem; }
   .map-label { position:absolute; z-index:1; color:var(--text); font:600 .67rem/1 'DM Sans Variable',sans-serif; letter-spacing:.035em; }
-  .label-mexico { right:56%; top:49%; }
-  .label-bolivia { right:39%; top:70%; }
-  .label-argentina { right:39%; top:84%; }
+  .label-mexico { right:73%; top:22%; }
+  .label-bolivia { right:49%; top:56%; }
+  .label-argentina { right:50%; top:76%; }
   @media(hover:hover) {
     .location-choice:hover { border-color:var(--selection); }
     .map-pin:hover { scale:1.12; }
